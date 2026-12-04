@@ -145,13 +145,13 @@ export const site: SiteContent = {
     eyebrow: "人物 · Profile",
     title: "Hanashiro Yuriku",
     portrait: illustrations.portrait,
-    role: "Backend developer · Go & .NET",
+    role: "PM",
     facts: [
-      { label: "Role", kanji: "役", value: "Backend developer (Go, .NET)" },
-      { label: "Likes", kanji: "好", value: "[Placeholder] Jasmine tea, tidy APIs, evening walks" },
-      { label: "Dislikes", kanji: "苦", value: "[Placeholder] Flaky tests, rushing" },
+      { label: "Role", kanji: "役", value: "PM" },
+      { label: "Likes", kanji: "好", value: "Coffee, matcha, tea, the moon" },
+      { label: "Dislikes", kanji: "苦", value: "Flaky tests, rushing" },
       { label: "Colours", kanji: "色", value: "Jasmine white, dusk violet, jade" },
-      { label: "Birthday", kanji: "誕", value: "[Placeholder] Month Day" },
+      { label: "Birthday", kanji: "誕", value: "May 20" },
     ],
     motto: {
       text: "[Placeholder] 静かに、美しく。",
