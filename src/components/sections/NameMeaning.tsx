@@ -14,7 +14,7 @@ const motifs: Record<NameMotif, ReactNode> = {
   castle: <CastleRoof size={40} className="text-violet" />,
   grace: <Ribbon size={40} className="text-lavender" />,
   jasmine: <Jasmine size={42} detailed color="#fff" outline="var(--color-gold)" />,
-  jewel: <CrestTile size={36} />,
+  jewel: <CrestTile size={36} tone="soft" />,
 };
 
 /** Each card is washed in its own colour from the bottom up, with a faint scene behind the words. */
