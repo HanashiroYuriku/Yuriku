@@ -197,87 +197,93 @@ function ProjectCard({
         )}
       />
 
-      {/* number, circled in ink, and the status, stamped */}
-      <div className="flex items-start justify-between gap-3">
-        <span
-          lang="ja"
-          aria-hidden="true"
-          className="relative grid h-12 min-w-12 place-items-center px-1.5 font-mincho text-lg font-bold text-violet"
-        >
-          <InkCircle className="absolute inset-0 size-full text-violet/55 transition-transform duration-700 ease-(--ease-soft) group-hover:rotate-12" />
-          {number}
-        </span>
-        {project.status && (
-          <StatusStamp
-            status={project.status}
-            kanji={labels.stamps[project.status.toLowerCase()]}
-          />
+      {/* the card's own notes; set aside while the highlights are written on the same sheet */}
+      <div className="flex flex-col transition-opacity duration-300 group-has-[[open]]:invisible group-has-[[open]]:opacity-0">
+        {/* number, circled in ink, and the status, stamped */}
+        <div className="flex items-start justify-between gap-3">
+          <span
+            lang="ja"
+            aria-hidden="true"
+            className="relative grid h-12 min-w-12 place-items-center px-1.5 font-mincho text-lg font-bold text-violet"
+          >
+            <InkCircle className="absolute inset-0 size-full text-violet/55 transition-transform duration-700 ease-(--ease-soft) group-hover:rotate-12" />
+            {number}
+          </span>
+          {project.status && (
+            <StatusStamp
+              status={project.status}
+              kanji={labels.stamps[project.status.toLowerCase()]}
+            />
+          )}
+        </div>
+
+        {project.image && (
+          <div className="relative isolate mt-5 overflow-hidden rounded-lg border border-gold/30">
+            <Image
+              src={project.image.src}
+              alt={project.image.alt}
+              placeholder="blur"
+              sizes="(min-width: 1024px) 352px, (min-width: 640px) 45vw, 90vw"
+              className="aspect-[16/10] h-auto w-full object-cover mix-blend-multiply"
+            />
+          </div>
         )}
+
+        {/* kind and date, name, links */}
+        {(project.category || project.date) && (
+          <p className="mt-4 text-xs tracking-[0.12em] text-ink-soft uppercase">
+            {project.category && <span className="text-jade-deep">{project.category}</span>}
+            {project.category && project.date && <span aria-hidden="true"> · </span>}
+            {project.date}
+          </p>
+        )}
+        <h3 className="mt-1 font-hand text-[1.65rem] leading-snug text-twilight">
+          {project.title}
+        </h3>
+        {project.subtitle && <p className="mt-1 text-sm text-ink-soft">{project.subtitle}</p>}
+        {!!project.links?.length && (
+          <div className="flex flex-wrap gap-x-5">
+            {project.links.map((link) => (
+              <a
+                key={link.href + link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-violet underline decoration-gold/60 decoration-wavy underline-offset-4 transition hover:text-twilight hover:decoration-gold"
+              >
+                {link.label}
+                <span aria-hidden="true">↗</span>
+                <span className="sr-only"> ({opensInNewTab})</span>
+              </a>
+            ))}
+          </div>
+        )}
+
+        <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-soft">{project.summary}</p>
+        {project.role && (
+          <p className="mt-3 text-sm text-ink">
+            <span className="text-jade-deep">{labels.role}</span> · {project.role}
+          </p>
+        )}
+
+        <ul aria-label={labels.tags} className="mt-5 flex flex-wrap gap-1.5">
+          {project.tags.map((tag) => (
+            <li
+              key={tag}
+              className="rounded-sm border border-dashed border-jade/45 px-2 py-0.5 text-xs text-jade-deep"
+            >
+              {tag}
+            </li>
+          ))}
+        </ul>
       </div>
 
-      {project.image && (
-        <div className="relative isolate mt-5 overflow-hidden rounded-lg border border-gold/30">
-          <Image
-            src={project.image.src}
-            alt={project.image.alt}
-            placeholder="blur"
-            sizes="(min-width: 1024px) 352px, (min-width: 640px) 45vw, 90vw"
-            className="aspect-[16/10] h-auto w-full object-cover mix-blend-multiply"
-          />
-        </div>
-      )}
-
-      {/* kind and date, name, links */}
-      {(project.category || project.date) && (
-        <p className="mt-4 text-xs tracking-[0.12em] text-ink-soft uppercase">
-          {project.category && <span className="text-jade-deep">{project.category}</span>}
-          {project.category && project.date && <span aria-hidden="true"> · </span>}
-          {project.date}
-        </p>
-      )}
-      <h3 className="mt-1 font-hand text-[1.65rem] leading-snug text-twilight">{project.title}</h3>
-      {project.subtitle && <p className="mt-1 text-sm text-ink-soft">{project.subtitle}</p>}
-      {!!project.links?.length && (
-        <div className="flex flex-wrap gap-x-5">
-          {project.links.map((link) => (
-            <a
-              key={link.href + link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-violet underline decoration-gold/60 decoration-wavy underline-offset-4 transition hover:text-twilight hover:decoration-gold"
-            >
-              {link.label}
-              <span aria-hidden="true">↗</span>
-              <span className="sr-only"> ({opensInNewTab})</span>
-            </a>
-          ))}
-        </div>
-      )}
-
-      <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-soft">{project.summary}</p>
-      {project.role && (
-        <p className="mt-3 text-sm text-ink">
-          <span className="text-jade-deep">{labels.role}</span> · {project.role}
-        </p>
-      )}
-
-      <ul aria-label={labels.tags} className="mt-5 flex flex-wrap gap-1.5">
-        {project.tags.map((tag) => (
-          <li
-            key={tag}
-            className="rounded-sm border border-dashed border-jade/45 px-2 py-0.5 text-xs text-jade-deep"
-          >
-            {tag}
-          </li>
-        ))}
-      </ul>
-
       {hasFeatures && (
-        // The list opens as a sheet over this card only, so the cards beside it keep their
-        // height. The panel is positioned against the card (the nearest positioned ancestor);
-        // the toggle stays above it so it can close it again, and the list scrolls in its own
-        // box that ends above the toggle, so the two never overlap.
+        // The highlights are written on this same sheet: while they are open the card's notes
+        // above are set aside, so nothing is stacked on the paper and the cards beside keep
+        // their height. The panel is positioned against the card (the nearest positioned
+        // ancestor); the toggle stays above it so it can close it again, and the list scrolls
+        // in its own box that ends above the toggle, so the two never overlap.
         <details className="group/feat mt-auto pt-4">
           <summary className="relative z-10 ml-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 px-1 font-hand text-base text-violet transition select-none hover:text-twilight [&::-webkit-details-marker]:hidden">
             <span className="group-open/feat:hidden">
@@ -291,7 +297,7 @@ function ProjectCard({
               +
             </span>
           </summary>
-          <div className="absolute inset-1.5 z-[5] flex flex-col bg-[#f8f3e8] washi px-6 pt-8 pb-20 sm:px-7 sm:pt-9">
+          <div className="absolute inset-0 z-[5] flex animate-rise flex-col px-6 pt-8 pb-20 sm:px-7 sm:pt-9">
             <p className="flex flex-col gap-0.5 border-b border-dashed border-gold/50 pb-3">
               <span className="font-hand text-xl text-twilight">
                 {labels.features}
