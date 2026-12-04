@@ -1,6 +1,7 @@
 import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
 import { JasmineVine } from "@/components/ornaments/JasmineVine";
 import { Moon } from "@/components/ornaments/Moon";
+import { Fireflies, ShootingStars } from "@/components/ornaments/NightLife";
 import { Petals } from "@/components/ornaments/Petals";
 import { Stars } from "@/components/ornaments/Stars";
 import { TalkingSeal } from "@/components/ui/TalkingSeal";
@@ -19,6 +20,8 @@ export function Footer({ footer, name, opensInNewTab, seal }: FooterProps) {
   return (
     <footer className="relative isolate overflow-hidden bg-linear-to-b from-night via-night to-[#120e24] px-5 pt-16 pb-10 text-jasmine sm:px-6">
       <Stars className="opacity-70" />
+      <ShootingStars />
+      <Fireflies />
       <Petals count={6} className="opacity-40" />
       {/* the page opens under a full moon and closes under a young crescent, veiled by a cloud */}
       <Moon

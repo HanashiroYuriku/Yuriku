@@ -188,6 +188,65 @@
   );
 }
 
+/* Fireflies in the footer: a slow wander (transform) and a glow that comes and goes. */
+.firefly {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: #fbeab0;
+  box-shadow: 0 0 8px 3px rgb(246 217 168 / 0.55);
+  animation:
+    firefly-wander var(--ff-dur) ease-in-out var(--ff-delay) infinite alternate,
+    firefly-glow 3.4s ease-in-out var(--ff-delay) infinite;
+}
+@keyframes firefly-wander {
+  50% {
+    transform: translate(calc(var(--ff-x) * -0.6), var(--ff-y));
+  }
+  100% {
+    transform: translate(var(--ff-x), calc(var(--ff-y) * 0.4));
+  }
+}
+@keyframes firefly-glow {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* A falling star: a short bright streak that crosses in under a second, then rests. */
+.shooting-star {
+  position: absolute;
+  width: 130px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgb(255 251 235 / 0.95), rgb(255 251 235 / 0));
+  opacity: 0;
+  transform-origin: 0 50%;
+  animation: shooting-star 18s linear var(--shoot-delay) infinite;
+}
+@keyframes shooting-star {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-24deg) scaleX(0.2);
+  }
+  1% {
+    opacity: 1;
+  }
+  5% {
+    opacity: 0;
+    transform: translate(-280px, 125px) rotate(-24deg) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-280px, 125px) rotate(-24deg) scaleX(1);
+  }
+}
+
 /* Night mist in the footer, drifting slowly side to side (transform only). */
 .night-fog {
   animation: night-fog 38s ease-in-out infinite alternate;
@@ -400,7 +459,8 @@ html[data-time="night"] .castle-lamps {
   .petals {
     display: none;
   }
-  .moon-petal {
+  .moon-petal,
+  .shooting-star {
     display: none;
   }
   *,
