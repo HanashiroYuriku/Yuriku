@@ -20,6 +20,8 @@ import portrait from "../../public/images/yuriku/portrait.webp";
 
 const GITHUB_URL = "https://github.com/HanashiroYuriku";
 const PORTFOLIO_URL = "https://dionisius.seleniasync.com";
+const INSTAGRAM_URL = "https://www.instagram.com/hanashiroyuriku/";
+const TIKTOK_URL = "https://www.tiktok.com/@hanashiroyuriku";
 
 const illustrations = {
   fullBody: {
@@ -359,8 +361,8 @@ export const site: SiteContent = {
     farewell: "また夕暮れに",
     farewellTranslation: "Until the next dusk, the jasmine will still be here.",
     links: [
-      { label: "GitHub", href: GITHUB_URL },
-      { label: "Portfolio", href: PORTFOLIO_URL },
+      { label: "Instagram", href: INSTAGRAM_URL },
+      { label: "TikTok", href: TIKTOK_URL },
     ],
     copyright:
       "Hanashiro Yuriku. Illustrations and ornaments are original; please ask before reuse.",
