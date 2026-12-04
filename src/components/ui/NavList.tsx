@@ -39,7 +39,7 @@ export function NavList({ nav }: { nav: NavItem[] }) {
           <a
             href={item.href}
             aria-current={current === item.href ? "location" : undefined}
-            className="group relative flex min-h-11 min-w-11 flex-col items-center justify-center rounded-lg px-2 text-jasmine/85 transition-colors hover:text-jasmine aria-[current]:text-jasmine sm:px-3"
+            className="group relative flex min-h-11 min-w-11 flex-col items-center justify-center rounded-lg px-2 text-jasmine/90 transition-colors hover:text-jasmine aria-[current]:text-jasmine sm:px-3"
           >
             <span
               aria-hidden="true"
