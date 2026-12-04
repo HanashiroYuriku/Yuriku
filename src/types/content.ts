@@ -108,6 +108,12 @@ export type UiCopy = {
     /** Toggle that unfolds the older projects; the count is added after it. */
     more: string;
   };
+  moon: {
+    /** Accessible name of the moon in the hero, which can be clicked. */
+    wish: string;
+    /** Small note under the moon on nights it is (nearly) full. */
+    fullMoon: { ja: string; en: string };
+  };
 };
 
 export type SiteContent = {
@@ -152,5 +158,12 @@ export type SiteContent = {
     farewellTranslation: string;
     links: ExternalLink[];
     copyright: string;
+  };
+  /** The 404 page. */
+  notFound: {
+    eyebrow: { ja: string; en: string };
+    title: string;
+    body: string;
+    cta: string;
   };
 };

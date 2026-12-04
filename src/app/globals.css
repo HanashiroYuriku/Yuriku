@@ -202,6 +202,54 @@
   }
 }
 
+/* Petals scattering when someone makes a wish on the moon. */
+.moon-petal {
+  opacity: 0;
+  animation: moon-petal 1.6s var(--ease-soft) forwards;
+}
+@keyframes moon-petal {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scale(0.4);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1);
+  }
+}
+
+/*
+ * Night: after 19:00 and before 05:00 on the visitor's clock (set by a tiny script in the
+ * layout before first paint), the hero sky deepens, the moon glows brighter and the castle
+ * windows are lit.
+ */
+html[data-time="night"] .sky-dusk {
+  background:
+    radial-gradient(ellipse 70% 30% at 62% 100%, rgb(246 217 168 / 0.32), transparent 70%),
+    linear-gradient(
+      to bottom,
+      #141029 0%,
+      var(--color-night) 26%,
+      var(--color-twilight) 52%,
+      var(--color-dusk) 72%,
+      #57478f 88%,
+      #8f7cc4 100%
+    );
+}
+html[data-time="night"] .moon-glow {
+  transform: scale(1.25);
+}
+html[data-time="night"] .skyline-far {
+  fill: #4a3d80;
+}
+html[data-time="night"] .castle-lamps {
+  fill: var(--color-horizon-gold);
+  filter: drop-shadow(0 0 3px rgb(246 217 168 / 0.95));
+}
+
 /* Scroll reveal: only hidden once JS has marked the page, so content never stays invisible. */
 .js [data-reveal]:not([data-revealed]) {
   opacity: 0;
@@ -221,7 +269,8 @@
   .petals {
     display: none;
   }
-  .jewel-glint {
+  .jewel-glint,
+  .moon-petal {
     display: none;
   }
   *,

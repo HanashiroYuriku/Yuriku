@@ -110,6 +110,20 @@ the characters that appear in `src/`, which keeps it at about 18 KB per weight i
 to the content, run `npm run fonts:jp`** to regenerate the subset. Until then, new
 characters still render, in the visitor's system Mincho font.
 
+## The moon and the sky
+
+- **Real phase.** The hero moon shows tonight's actual phase, worked out in the visitor's
+  browser (`src/lib/moon.ts`). On a full moon a small 「今宵は満月」 appears beneath it.
+- **Night.** Between 19:00 and 05:00 on the visitor's clock the hero sky deepens, the moon
+  glows brighter and the castle windows light up. A tiny script in `src/app/layout.tsx`
+  decides this before the first paint, so there is no flash.
+- **A wish.** Clicking the moon (or pressing Enter on it) scatters jasmine petals and shows
+  the motto on a slip of washi for a few seconds.
+- **Footer and 404.** The footer closes under a young crescent; `src/app/not-found.tsx` is a
+  themed "path that has not bloomed yet" page.
+- **Previewing.** Add `?moon=0.5` (0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter)
+  and/or `?time=night` or `?time=dusk` to the URL to see other phases and skies.
+
 ## Notes
 
 - Motion (petals, jewel glint, window float, star twinkle, moon halo and cloud, scroll reveals) is CSS only and

@@ -12,7 +12,12 @@ export default function Home() {
     <>
       <SiteHeader name={site.name.romaji} nameKanji={site.name.kanji} nav={site.nav} ui={site.ui} />
       <main id="main">
-        <Hero name={site.name} hero={site.hero} />
+        <Hero
+          name={site.name}
+          hero={site.hero}
+          motto={site.profile.motto}
+          moonLabels={site.ui.moon}
+        />
         <NameMeaning section={site.nameMeaning} />
         <Profile section={site.profile} />
         <Projects

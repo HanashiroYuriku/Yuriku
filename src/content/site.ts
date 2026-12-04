@@ -74,6 +74,10 @@ export const site: SiteContent = {
       close: "Close",
       more: "More projects",
     },
+    moon: {
+      wish: "Make a wish on the moon",
+      fullMoon: { ja: "今宵は満月", en: "Full moon tonight" },
+    },
   },
 
   meta: {
@@ -342,5 +346,12 @@ export const site: SiteContent = {
     ],
     copyright:
       "Hanashiro Yuriku. Illustrations and ornaments are original; please ask before reuse.",
+  },
+
+  notFound: {
+    eyebrow: { ja: "まだ咲かぬ道", en: "Page not found" },
+    title: "This path has not bloomed yet",
+    body: "The page you were looking for isn't here. Perhaps it was never planted, or the evening wind carried it off with the petals.",
+    cta: "Back to the castle",
   },
 };

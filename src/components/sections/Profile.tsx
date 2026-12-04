@@ -3,6 +3,7 @@ import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
 import { JasmineVine } from "@/components/ornaments/JasmineVine";
 import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
+import { JaPhrases } from "@/components/ui/JaPhrases";
 import { Seal } from "@/components/ui/Seal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { SiteContent } from "@/types/content";
@@ -92,12 +93,7 @@ export function Profile({ section }: { section: SiteContent["profile"] }) {
               <div>
                 <blockquote>
                   <p lang="ja" className="font-mincho text-xl leading-snug text-twilight">
-                    {/* break lines only after 、 so no phrase is split mid-word */}
-                    {section.motto.text.split(/(?<=、)/).map((phrase, i) => (
-                      <span key={i} className="inline-block">
-                        {phrase}
-                      </span>
-                    ))}
+                    <JaPhrases text={section.motto.text} />
                   </p>
                 </blockquote>
                 {section.motto.translation && (
