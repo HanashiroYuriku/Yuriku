@@ -8,10 +8,11 @@ type ButtonProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 };
 
 const variants = {
-  primary:
-    "bg-jasmine text-twilight shadow-glow hover:bg-white hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_rgb(214_178_94/0.8),0_0_48px_-4px_rgb(246_217_168/0.8)]",
+  // a slip of washi with a finely torn edge, lifting and straightening on hover
+  primary: "-rotate-1 px-7 text-twilight hover:-translate-y-0.5 hover:rotate-0",
+  // handwriting with a wavy gold underline, like the links on the project cards
   ghost:
-    "text-jasmine ring-1 ring-jasmine/45 ring-inset hover:bg-jasmine/10 hover:ring-gold hover:-translate-y-0.5",
+    "px-3 text-jasmine underline decoration-horizon-gold/70 decoration-wavy decoration-1 underline-offset-[6px] hover:-translate-y-0.5 hover:decoration-horizon-gold",
 } as const;
 
 /** A link styled as a button. All site "buttons" navigate, so they are anchors. */
@@ -20,12 +21,15 @@ export function Button({ href, variant = "primary", className, children, ...rest
     <a
       href={href}
       className={cn(
-        "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium tracking-wide transition duration-300 ease-(--ease-soft)",
+        "relative isolate inline-flex min-h-11 items-center justify-center gap-2 py-2 font-hand text-lg transition duration-300 ease-(--ease-soft)",
         variants[variant],
         className,
       )}
       {...rest}
     >
+      {variant === "primary" && (
+        <span aria-hidden="true" className="washi-slip absolute inset-0 -z-10 washi" />
+      )}
       {children}
     </a>
   );

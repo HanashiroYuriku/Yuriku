@@ -14,6 +14,11 @@ export function PaperFilters() {
           yChannelSelector="G"
         />
       </filter>
+      {/* a finer, gentler tear for small slips such as buttons */}
+      <filter id="washi-deckle-fine" x="-6%" y="-20%" width="112%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="9" />
+        <feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
     </svg>
   );
 }
