@@ -15,3 +15,16 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+# Working on this repo
+
+- Read `docs/DESIGN.md` before changing anything visual, and `README.md` for scripts and
+  where content lives.
+- Reply to the owner in Indonesian. Code, comments, commit messages and docs stay in English.
+- Commit in small logical steps. Do not add any `Co-Authored-By` trailer to commit messages.
+  Do not push; the owner pushes.
+- `npm run lint` and `npm run build` must pass before every commit. Stage files by name, not
+  with `git add -A`.
+- All copy lives in `src/content/site.ts`. After adding kanji or kana anywhere, run
+  `npm run fonts:jp`.
+- Keep contrast at WCAG AA and respect `prefers-reduced-motion`.
