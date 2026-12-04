@@ -84,7 +84,7 @@ export function Hero({ name, hero }: HeroProps) {
           {/* and today's page, hanging in the window's other upper corner (日めくり) */}
           <Himekuri
             calendar={hero.calendar}
-            className="absolute top-[12%] -right-[8%] z-10 w-[4.5rem] md:top-[14%] md:-right-[6%] md:w-20 lg:-right-[24%]"
+            className="absolute -top-[10%] -right-[8%] z-10 w-[4.5rem] md:top-[14%] md:-right-[6%] md:w-20 lg:-right-[24%]"
           />
           <div className="motion-safe:animate-float">
             <figure className="hero-figure relative aspect-[3/4.35]">

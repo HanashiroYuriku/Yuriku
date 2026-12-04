@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
-/* ──────────────────────────────────────────────────────────────────────────
-   Design tokens — 花城の夕暮れ "Flower Castle at Dusk".
-   Defined once here; components reference them by name (bg-twilight, text-jade-deep…).
-   ────────────────────────────────────────────────────────────────────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   Design tokens â€” èŠ±åŸŽã®å¤•æš®ã‚Œ "Flower Castle at Dusk".
+   Defined once here; components reference them by name (bg-twilight, text-jade-deepâ€¦).
+   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @theme {
   /* sky, from the top of the page down to the horizon */
   --color-night: #1c1733; /* deeper than twilight: footer */
@@ -29,9 +29,9 @@
   --color-amethyst-deep: #4f4093;
   --color-gold: #d6b25e;
   --color-gold-deep: #8a6a1f; /* gold for small text on paper (AA) */
-  --color-seal: #b8283e; /* only for the 花城 seal */
+  --color-seal: #b8283e; /* only for the èŠ±åŸŽ seal */
 
-  /* type — the variables come from next/font in layout.tsx */
+  /* type â€” the variables come from next/font in layout.tsx */
   --font-display: var(--font-cormorant), "Cormorant Garamond", "Times New Roman", serif;
   --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
   --font-mincho: var(--font-noto-serif-jp), "Yu Mincho", "Hiragino Mincho ProN", serif;
@@ -63,7 +63,7 @@
   }
 }
 
-/* ── Base ─────────────────────────────────────────────────────────────── */
+/* â”€â”€ Base â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -94,7 +94,7 @@
   }
 }
 
-/* ── Textures ─────────────────────────────────────────────────────────── */
+/* â”€â”€ Textures â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 /* Washi: fine grain, long pale kozo fibres, sparse fibre specks, and a soft cloudy formation. */
 @utility washi {
   background-image:
@@ -119,7 +119,7 @@
     );
 }
 
-/* ── Motion (all of it switched off for prefers-reduced-motion below) ─── */
+/* â”€â”€ Motion (all of it switched off for prefers-reduced-motion below) â”€â”€â”€ */
 .petal {
   position: absolute;
   top: -8%;
@@ -415,7 +415,7 @@
 }
 
 /*
- * The tear-off day calendar (日めくり) in the hero: one paper page, with the rest of the pad
+ * The tear-off day calendar (æ—¥ã‚ãã‚Š) in the hero: one paper page, with the rest of the pad
  * showing as thin edges beneath it, and a corner that lifts on hover as an invitation.
  */
 .himekuri-page {
@@ -447,48 +447,69 @@
   opacity: 1;
 }
 /*
- * A page torn away: it peels slowly from the binding, then drifts down rocking from side to
- * side like real paper on still air, fading only near the end. Each step eases in and out, so
- * the swings turn softly instead of snapping.
+ * A page torn away, the way a hand does it: the bottom corner curls up and towards you (a 3D
+ * turn about a slanting line, so the paper looks bent), the page comes free of the binding,
+ * then falls in one smooth arc, turning steadily and fading. A shade sweeps over the curl.
+ * Every keyframe lists the same transform functions, so each one glides into the next.
  */
 .himekuri-torn {
   z-index: 20;
   box-shadow: 0 6px 12px -4px rgb(28 23 51 / 0.3);
-  transform-origin: 80% 0;
-  animation: himekuri-tear 1.6s forwards;
+  transform-origin: 20% 0;
+  animation:
+    himekuri-tear 1.6s forwards,
+    himekuri-fade 1.6s forwards;
   will-change: transform, opacity;
   pointer-events: none;
 }
+.himekuri-torn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, transparent 35%, rgb(43 36 24 / 0.28) 100%);
+  opacity: 0;
+  animation: himekuri-shade 1.6s forwards;
+}
 @keyframes himekuri-tear {
   0% {
-    transform: none;
-    animation-timing-function: cubic-bezier(0.3, 0, 0.5, 1);
+    transform: perspective(320px) translate(0, 0) rotate3d(1, -1, 0, 0deg) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
   }
-  16% {
-    transform: rotate(-7deg);
-    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  32% {
+    transform: perspective(320px) translate(0, -3px) rotate3d(1, -1, 0, 48deg) rotate(-5deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
   }
-  36% {
-    transform: translate(-14px, 38px) rotate(-16deg);
-    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
-  }
-  56% {
-    transform: translate(6px, 82px) rotate(7deg);
-    opacity: 1;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
-  }
-  78% {
-    transform: translate(-12px, 128px) rotate(-11deg);
-    opacity: 0.75;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  46% {
+    transform: perspective(320px) translate(6px, 4px) rotate3d(1, -1, 0, 40deg) rotate(2deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.7, 0.75);
   }
   100% {
-    transform: translate(2px, 170px) rotate(4deg);
+    transform: perspective(320px) translate(44px, 175px) rotate3d(1, -1, 0, 12deg) rotate(26deg);
+  }
+}
+@keyframes himekuri-fade {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
     opacity: 0;
   }
 }
+@keyframes himekuri-shade {
+  0% {
+    opacity: 0;
+  }
+  32% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.3;
+  }
+}
 
-/* A paper lantern (提灯) in the footer: warm paper with thin bamboo ribs, dark caps, and a
+/* A paper lantern (æç¯) in the footer: warm paper with thin bamboo ribs, dark caps, and a
    glow that brightens when the lantern is hovered or focused. */
 .lantern-body {
   background:
@@ -563,7 +584,7 @@ a[aria-current] > .nav-tape {
   scale: 1 1;
 }
 
-/* The 花城 seal stamps down when pressed (TalkingSeal sets data-stamp for a moment). */
+/* The èŠ±åŸŽ seal stamps down when pressed (TalkingSeal sets data-stamp for a moment). */
 .talking-seal {
   transition: transform 0.3s var(--ease-soft);
 }
@@ -650,11 +671,11 @@ html[data-season="nenmatsu"] [data-season-note="nenmatsu"],
 html[data-season="shogatsu"] [data-season-note="shogatsu"] {
   display: block;
 }
-/* 花見: the drifting petals turn to cherry blossom */
+/* èŠ±è¦‹: the drifting petals turn to cherry blossom */
 html[data-season="hanami"] {
   --petal-color: #f6c9d6;
 }
-/* The tanzaku always glow a little, like wishes lit from within; brightest for 七夕. */
+/* The tanzaku always glow a little, like wishes lit from within; brightest for ä¸ƒå¤•. */
 .tanzaku {
   filter: drop-shadow(0 0 8px rgb(246 217 168 / 0.3)) drop-shadow(0 0 22px rgb(233 184 200 / 0.16));
 }
