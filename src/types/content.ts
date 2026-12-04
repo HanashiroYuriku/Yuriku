@@ -108,13 +108,13 @@ export type UiCopy = {
     /** Toggle that unfolds the older projects; the count is added after it. */
     more: string;
   };
-  moon: {
-    /** Accessible name of the moon in the hero, which can be clicked. */
-    wish: string;
-    /** Small note under the moon on nights it is (nearly) full. */
-    fullMoon: { ja: string; en: string };
-  };
 };
+
+/** Something Yuriku says aloud: Japanese first, with an English line under it. */
+export type Speech = { ja: string; en: string };
+
+/** A picture that answers when pressed. `label` is the button's accessible name. */
+export type Talkative = { label: string; speech: Speech };
 
 export type SiteContent = {
   ui: UiCopy;
@@ -138,6 +138,10 @@ export type SiteContent = {
     illustration: Illustration;
     primaryCta: { label: string; href: `#${string}` };
     secondaryCta: { label: string; href: `#${string}` };
+    /** Pressing the moon; `fullMoon` is the small note under it on full-moon nights. */
+    moon: Talkative & { fullMoon: Speech };
+    /** Pressing Yuriku in the window. */
+    hello: Talkative;
   };
   nameMeaning: SectionCopy & { parts: NamePart[] };
   profile: SectionCopy & {

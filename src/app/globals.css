@@ -221,6 +221,22 @@
   }
 }
 
+/* Yuriku hops when someone says hi (SayHello sets data-hop for a moment). */
+.hero-figure:has(.say-hello[data-hop]) .hero-cutout {
+  animation: hello-hop 0.7s var(--ease-soft);
+}
+@keyframes hello-hop {
+  35% {
+    transform: translateY(-4%);
+  }
+  60% {
+    transform: translateY(0);
+  }
+  78% {
+    transform: translateY(-1.2%);
+  }
+}
+
 /*
  * Night: after 19:00 and before 05:00 on the visitor's clock (set by a tiny script in the
  * layout before first paint), the hero sky deepens, the moon glows brighter and the castle

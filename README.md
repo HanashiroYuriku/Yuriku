@@ -117,8 +117,11 @@ characters still render, in the visitor's system Mincho font.
 - **Night.** Between 19:00 and 05:00 on the visitor's clock the hero sky deepens, the moon
   glows brighter and the castle windows light up. A tiny script in `src/app/layout.tsx`
   decides this before the first paint, so there is no flash.
-- **A wish.** Clicking the moon (or pressing Enter on it) scatters jasmine petals and shows
-  the motto on a slip of washi for a few seconds.
+- **She talks.** Pressing the moon scatters jasmine petals and Yuriku says 「月、めっちゃ綺麗ねー！笑」;
+  pressing Yuriku herself makes her hop and say 「やっほー、ゆりくだよ！」. Both work with the
+  keyboard (Tab, then Enter) and are read out by screen readers. The words live in
+  `hero.moon` and `hero.hello` in `src/content/site.ts`; run `npm run fonts:jp` after
+  changing them.
 - **Footer and 404.** The footer closes under a young crescent; `src/app/not-found.tsx` is a
   themed "path that has not bloomed yet" page.
 - **Previewing.** Add `?moon=0.5` (0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter)

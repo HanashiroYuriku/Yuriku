@@ -74,10 +74,6 @@ export const site: SiteContent = {
       close: "Close",
       more: "More projects",
     },
-    moon: {
-      wish: "Make a wish on the moon",
-      fullMoon: { ja: "今宵は満月", en: "Full moon tonight" },
-    },
   },
 
   meta: {
@@ -107,6 +103,15 @@ export const site: SiteContent = {
     illustration: illustrations.peaceHandOnHipCutout,
     primaryCta: { label: "See the projects", href: "#projects" },
     secondaryCta: { label: "Meet Yuriku", href: "#profile" },
+    moon: {
+      label: "Look at the moon",
+      speech: { ja: "月、めっちゃ綺麗ねー！笑", en: "The moon's sooo pretty tonight~! lol" },
+      fullMoon: { ja: "今宵は満月", en: "Full moon tonight" },
+    },
+    hello: {
+      label: "Say hi to Yuriku",
+      speech: { ja: "やっほー、ゆりくだよ！", en: "Yahoo~! It's me, Yuriku!" },
+    },
   },
 
   nameMeaning: {

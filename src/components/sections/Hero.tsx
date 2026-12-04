@@ -6,22 +6,20 @@ import { Petals } from "@/components/ornaments/Petals";
 import { Skyline } from "@/components/ornaments/Skyline";
 import { Stars } from "@/components/ornaments/Stars";
 import { Button } from "@/components/ui/Button";
+import { SayHello } from "@/components/ui/SayHello";
 import type { SiteContent } from "@/types/content";
 
 type HeroProps = {
   name: SiteContent["name"];
   hero: SiteContent["hero"];
-  /** The moon can be clicked: it shows the motto. */
-  motto: SiteContent["profile"]["motto"];
-  moonLabels: SiteContent["ui"]["moon"];
 };
 
 /**
  * The dusk sky with the distant white castle, drifting jasmine, and Yuriku framed in an arched
  * castle window. The window's paper background lets the illustrations' white ground blend in.
  */
-export function Hero({ name, hero, motto, moonLabels }: HeroProps) {
-  const { illustration } = hero;
+export function Hero({ name, hero }: HeroProps) {
+  const { illustration, moon, hello } = hero;
   return (
     <section
       id="top"
@@ -76,11 +74,11 @@ export function Hero({ name, hero, motto, moonLabels }: HeroProps) {
           {/* the full moon rising behind the window: its right side tucks under the arch */}
           <Moon
             className="absolute top-[5%] -left-[9%] w-[25%] md:top-[6%] md:-left-[11%] md:w-[27%]"
-            wish={{ label: moonLabels.wish, text: motto.text, translation: motto.translation }}
-            fullMoonNote={moonLabels.fullMoon}
+            say={moon}
+            fullMoonNote={moon.fullMoon}
           />
           <div className="motion-safe:animate-float">
-            <figure className="relative aspect-[3/4.35]">
+            <figure className="hero-figure relative aspect-[3/4.35]">
               {/* outer gold trim */}
               <div
                 className="absolute -inset-2.5 rounded-(--radius-arch) border border-gold/70"
@@ -100,9 +98,16 @@ export function Hero({ name, hero, motto, moonLabels }: HeroProps) {
                 placeholder="blur"
                 preload
                 sizes="(min-width: 1024px) 420px, (min-width: 768px) 370px, 84vw"
-                className="pointer-events-none absolute bottom-0 left-1/2 h-[109%] w-auto max-w-none -translate-x-1/2 drop-shadow-[0_12px_22px_rgb(28_23_51/0.35)]"
+                className="hero-cutout pointer-events-none absolute bottom-0 left-1/2 h-[109%] w-auto max-w-none -translate-x-1/2 drop-shadow-[0_12px_22px_rgb(28_23_51/0.35)]"
               />
               <figcaption className="sr-only">{illustration.caption}</figcaption>
+              {/* press Yuriku and she says hello (and hops) */}
+              <SayHello
+                label={hello.label}
+                speech={hello.speech}
+                className="absolute inset-x-[16%] -top-[9%] bottom-0 rounded-t-full"
+                cardClassName="absolute bottom-[91%] left-[16%] max-w-[15rem] md:left-[30%] md:max-w-[17rem] lg:left-[66%]"
+              />
             </figure>
             {/* jewel set into the window sill, and jasmine sprigs */}
             <Jewel

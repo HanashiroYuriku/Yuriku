@@ -8,9 +8,11 @@ import {
   useSyncExternalStore,
   type CSSProperties,
 } from "react";
+import { SpeechCard } from "@/components/ui/SpeechCard";
 import { cn } from "@/lib/cn";
-import { JaPhrases } from "@/components/ui/JaPhrases";
 import { illumination, moonPhase, moonShadowPath } from "@/lib/moon";
+import { useFlash } from "@/lib/use-flash";
+import type { Speech } from "@/types/content";
 import { JASMINE_PETAL_PATH } from "./Jasmine";
 
 const R = 46;
@@ -40,10 +42,10 @@ type MoonProps = {
   phase?: number;
   /** A thin wisp of cloud drifting in front. */
   cloud?: boolean;
-  /** Makes the moon a button: a burst of jasmine petals and a little card with this text. */
-  wish?: { label: string; text: string; translation?: string };
+  /** Makes the moon a button: a burst of jasmine petals and these words on a little card. */
+  say?: { label: string; speech: Speech };
   /** Shown under the moon when tonight's moon is (nearly) full. */
-  fullMoonNote?: { ja: string; en: string };
+  fullMoonNote?: Speech;
 };
 
 /**
@@ -53,7 +55,7 @@ type MoonProps = {
  *
  * The server renders a full moon; in the browser it settles on tonight's phase.
  */
-export function Moon({ className, phase, cloud = true, wish, fullMoonNote }: MoonProps) {
+export function Moon({ className, phase, cloud = true, say, fullMoonNote }: MoonProps) {
   const id = useId().replace(/:/g, "");
   const livePhase = useSyncExternalStore(subscribe, getClientPhase, getServerPhase);
   const shown = phase ?? livePhase ?? FULL;
@@ -61,26 +63,25 @@ export function Moon({ className, phase, cloud = true, wish, fullMoonNote }: Moo
   const shadow = moonShadowPath(shown, R);
   const isLiveFull = phase === undefined && livePhase !== null && illumination(livePhase) >= 0.97;
 
-  // the wish: petal bursts (several may overlap) and the card
+  // on a click: a burst of petals (several may overlap) and a few words
   const [bursts, setBursts] = useState<number[]>([]);
-  const [wishOpen, setWishOpen] = useState(false);
+  const [saying, flashSaying] = useFlash(5200);
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
 
-  const makeWish = () => {
+  const sayIt = () => {
     const burst = Date.now();
     setBursts((b) => [...b, burst]);
-    setWishOpen(true);
+    flashSaying();
     timers.current.push(
       window.setTimeout(() => setBursts((b) => b.filter((x) => x !== burst)), 1800),
-      window.setTimeout(() => setWishOpen(false), 5200),
     );
   };
 
   return (
     <div
-      aria-hidden={wish ? undefined : true}
-      className={cn("group/moon aspect-square", !wish && "pointer-events-none", className)}
+      aria-hidden={say ? undefined : true}
+      className={cn("group/moon aspect-square", !say && "pointer-events-none", className)}
     >
       <div className="relative size-full">
         {/* halo: a plain gradient, cheaper than an SVG blur; fainter for a thin moon */}
@@ -152,13 +153,13 @@ export function Moon({ className, phase, cloud = true, wish, fullMoonNote }: Moo
           </p>
         )}
 
-        {wish && (
+        {say && (
           <>
             <button
               type="button"
-              aria-label={wish.label}
-              title={wish.label}
-              onClick={makeWish}
+              aria-label={say.label}
+              title={say.label}
+              onClick={sayIt}
               className="absolute inset-[4%] cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             />
 
@@ -189,24 +190,13 @@ export function Moon({ className, phase, cloud = true, wish, fullMoonNote }: Moo
               )}
             </div>
 
-            {/* the motto, on a slip of washi, for a few seconds */}
-            <div
-              role="status"
-              className="absolute top-[112%] left-0 z-20 w-max max-w-[19rem] md:left-[35%]"
-            >
-              {wishOpen && (
-                <div className="animate-rise rounded-lg border border-gold/50 bg-jasmine/95 washi px-4 py-3 text-left shadow-lift">
-                  <p lang="ja" className="font-mincho text-base leading-snug text-twilight">
-                    <JaPhrases text={wish.text} />
-                  </p>
-                  {wish.translation && (
-                    <p className="mt-1 font-display text-sm text-ink-soft italic">
-                      {wish.translation}
-                    </p>
-                  )}
-                </div>
-              )}
-            </div>
+            {/* what Yuriku says about the moon, for a few seconds */}
+            <SpeechCard
+              open={saying}
+              speech={say.speech}
+              tail="top-left"
+              className="absolute top-[112%] left-0 max-w-[17rem] md:left-[35%]"
+            />
           </>
         )}
       </div>
