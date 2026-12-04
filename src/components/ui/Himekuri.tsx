@@ -11,7 +11,7 @@ type HimekuriProps = {
   className?: string;
 };
 
-const TEAR_MS = 1100;
+const TEAR_MS = 1700;
 
 /** The day's colour on the sheet, as on a real 日めくり: red for Sunday, blue for Saturday. */
 function dayColour(weekday: number) {

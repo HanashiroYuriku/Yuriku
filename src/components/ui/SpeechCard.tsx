@@ -11,9 +11,20 @@ type SpeechCardProps = {
   lineId?: number;
   /** Position and maximum width of the card (it is otherwise as wide as its text). */
   className?: string;
-  /** Which corner the little tail points from, towards the speaker. */
-  tail?: "top-left" | "top-right" | "bottom-left" | "none";
+  /**
+   * Which corner the little tail points from, towards the speaker. "top-left-then-bottom" is
+   * for a card that sits below the speaker on phones and above her from `md` up.
+   */
+  tail?: "top-left" | "top-right" | "bottom-left" | "top-left-then-bottom" | "none";
 };
+
+const TAILS = {
+  "top-left": "left-6 -top-1.5 border-t border-l",
+  "top-right": "right-6 -top-1.5 border-t border-l",
+  "bottom-left": "left-6 -bottom-1.5 border-r border-b",
+  "top-left-then-bottom":
+    "left-6 -top-1.5 border-t border-l md:top-auto md:-bottom-1.5 md:border-t-0 md:border-l-0 md:border-r md:border-b",
+} as const;
 
 /** Something said aloud, in Japanese with an English line under it, on a slip of washi. */
 export function SpeechCard({ open, speech, lineId, className, tail = "none" }: SpeechCardProps) {
@@ -27,13 +38,7 @@ export function SpeechCard({ open, speech, lineId, className, tail = "none" }: S
           {tail !== "none" && (
             <span
               aria-hidden="true"
-              className={cn(
-                "absolute size-3 rotate-45 border-gold/50 bg-jasmine",
-                tail === "top-right" ? "right-6" : "left-6",
-                tail === "bottom-left"
-                  ? "-bottom-1.5 border-r border-b"
-                  : "-top-1.5 border-t border-l",
-              )}
+              className={cn("absolute size-3 rotate-45 border-gold/50 bg-jasmine", TAILS[tail])}
             />
           )}
           <p lang="ja" className="font-mincho text-base leading-snug text-twilight">

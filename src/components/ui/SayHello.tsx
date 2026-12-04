@@ -68,7 +68,7 @@ export function SayHello({ label, speech, className, cardClassName, greeting }: 
         open={current.speech !== null}
         speech={current.speech ?? speech}
         lineId={current.id}
-        tail="bottom-left"
+        tail="top-left-then-bottom"
         className={cardClassName}
       />
     </>

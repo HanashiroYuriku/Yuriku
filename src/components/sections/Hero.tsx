@@ -116,7 +116,7 @@ export function Hero({ name, hero }: HeroProps) {
                 speech={hello.speech}
                 greeting={hero.greeting}
                 className="absolute inset-x-[16%] -top-[9%] bottom-0 rounded-t-full"
-                cardClassName="absolute bottom-[91%] left-[16%] max-w-[15rem] md:left-[30%] md:max-w-[17rem] lg:left-[66%]"
+                cardClassName="absolute top-[21%] left-[22%] max-w-[13rem] md:top-auto md:bottom-[91%] md:left-[30%] md:max-w-[17rem] lg:left-[66%]"
               />
             </figure>
             {/* the Hanashiro crest set into the window sill, gold on a night-blue tile */}
