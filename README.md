@@ -7,6 +7,9 @@ is one page with anchor navigation: Hero, Name (名の由来), Profile, Projects
 Built with Next.js (App Router, TypeScript strict), Tailwind CSS v4, `next/font` and
 `next/image`. It deploys to Vercel with no extra configuration.
 
+**The theme, colours, type, paper pieces and motion rules are in
+[docs/DESIGN.md](docs/DESIGN.md).** Read it before changing anything visual.
+
 ## Run it
 
 ```bash
@@ -21,16 +24,16 @@ Node 20 or newer.
 
 ## Where things live
 
-| What                                                   | Where                                                                                                                         |
-| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| All copy, links, profile, projects                     | `src/content/site.ts` (typed by `src/types/content.ts`)                                                                       |
-| Illustrations                                          | `public/images/yuriku/`                                                                                                       |
-| Design tokens (colours, fonts, radii, shadows, motion) | `src/app/globals.css` (`@theme` block)                                                                                        |
-| Page sections                                          | `src/components/sections/`                                                                                                    |
-| Small reusable pieces                                  | `src/components/ui/` (Button, Card, SectionHeading, Seal, Reveal)                                                             |
-| SVG ornaments                                          | `src/components/ornaments/` (Jasmine, JasmineVine, JasmineKamon, CrestTile, Moon, NameScenes, Petals, Skyline, Stars, Motifs) |
-| Metadata, favicon, OG image                            | `src/app/layout.tsx`, `src/app/icon.svg`, `src/app/opengraph-image.tsx`                                                       |
-| Helper scripts                                         | `scripts/` (cut-out, OG portrait, Japanese font subset)                                                                       |
+| What                                                   | Where                                                                                                                                                  |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| All copy, links, profile, projects                     | `src/content/site.ts` (typed by `src/types/content.ts`)                                                                                                |
+| Illustrations                                          | `public/images/yuriku/`                                                                                                                                |
+| Design tokens (colours, fonts, radii, shadows, motion) | `src/app/globals.css` (`@theme` block)                                                                                                                 |
+| Page sections                                          | `src/components/sections/`                                                                                                                             |
+| Small reusable pieces                                  | `src/components/ui/` (Button, WashiSheet, NavList, SectionHeading, Seal, TalkingSeal, Reveal)                                                          |
+| SVG ornaments                                          | `src/components/ornaments/` (Jasmine, JasmineVine, JasmineKamon, CrestTile, Moon, NameScenes, NightLife, PaperFilters, Petals, Skyline, Stars, Motifs) |
+| Metadata, favicon, OG image                            | `src/app/layout.tsx`, `src/app/icon.svg`, `src/app/opengraph-image.tsx`                                                                                |
+| Helper scripts                                         | `scripts/` (cut-out, OG portrait, Japanese font subset)                                                                                                |
 
 Components never contain copy. To change any text or link, edit `src/content/site.ts`.
 The site's address, `https://yuriku.seleniasync.com`, lives in `meta.url`; metadata, the
@@ -105,7 +108,7 @@ Open Graph image. The OG renderer cannot read WebP.
 ## Japanese font
 
 Kanji and kana use a self-hosted Noto Serif JP subset (`src/assets/fonts/`). It holds only
-the characters that appear in `src/`, which keeps it at about 18 KB per weight instead of the
+the characters that appear in `src/`, which keeps it at about 36 KB per weight instead of the
 ~70 KB of render-blocking CSS the full Google font needs. **After adding new kanji or kana
 to the content, run `npm run fonts:jp`** to regenerate the subset. Until then, new
 characters still render, in the visitor's system Mincho font.
@@ -125,8 +128,11 @@ characters still render, in the visitor's system Mincho font.
   latest line, beside whatever was pressed. All of these work with the keyboard (Tab, then
   Enter) and are read out by screen readers. The words live in `hero.moon`, `hero.hello`
   and `ui.seal` in `src/content/site.ts`; run `npm run fonts:jp` after changing them.
-- **Footer and 404.** The footer closes under a young crescent; `src/app/not-found.tsx` is a
-  themed "path that has not bloomed yet" page.
+- **Footer and 404.** The footer closes at night under a young crescent, with fireflies,
+  shooting stars and low mist. Pressing the crescent drops a falling star and a fading
+  「願い事を… make a wish」 note (the words are in `footer.wish`). The Instagram and TikTok
+  links hang as paper lanterns (`footer.links`). `src/app/not-found.tsx` is a themed "path
+  that has not bloomed yet" page.
 - **Previewing.** Add `?moon=0.5` (0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter)
   and/or `?time=night` or `?time=dusk` to the URL to see other phases and skies.
 
