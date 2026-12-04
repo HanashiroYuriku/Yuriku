@@ -71,9 +71,9 @@ export function Hero({ name, hero }: HeroProps) {
 
         {/* ── arched castle window ─────────────────────────────── */}
         <div className="relative mx-auto w-[min(80vw,22rem)] animate-rise [animation-delay:200ms] lg:w-[25rem]">
-          {/* the full moon rising behind the window: its right side tucks under the arch */}
+          {/* the moon rising beside the window */}
           <Moon
-            className="absolute top-[5%] -left-[9%] w-[25%] md:top-[6%] md:-left-[11%] md:w-[27%]"
+            className="absolute top-[5%] -left-[12%] w-[22%] md:top-[6%] md:-left-[28%] md:w-[25%]"
             say={moon}
             fullMoonNote={moon.fullMoon}
           />
@@ -87,7 +87,7 @@ export function Hero({ name, hero }: HeroProps) {
               {/* the window itself: paper and soft dusk light, clipped to the arch */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 overflow-hidden rounded-(--radius-arch) bg-linear-to-b from-lavender/60 via-mist to-[#f8e6ea] shadow-[0_30px_60px_-20px_rgb(28_23_51/0.6)] ring-2 ring-gold"
+                className="absolute inset-0 overflow-hidden rounded-(--radius-arch) bg-linear-to-b from-[#8f7ebd] via-mist to-[#f8e6ea] shadow-[0_30px_60px_-20px_rgb(28_23_51/0.6)] ring-2 ring-gold"
               >
                 <div className="absolute inset-x-[10%] top-[18%] h-[60%] rounded-full bg-[radial-gradient(closest-side,rgb(246_217_168/0.55),transparent)]" />
               </div>

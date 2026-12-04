@@ -221,19 +221,24 @@
   }
 }
 
-/* Yuriku hops when someone says hi (SayHello sets data-hop for a moment). */
+/*
+ * Yuriku bounces when someone says hi (SayHello sets data-hop for a moment). She stretches
+ * and settles from her feet, so the bottom edge of the picture never moves: lifting her would
+ * show where the illustration ends at the window sill.
+ */
 .hero-figure:has(.say-hello[data-hop]) .hero-cutout {
-  animation: hello-hop 0.7s var(--ease-soft);
+  transform-origin: 50% 100%;
+  animation: hello-bounce 0.7s var(--ease-soft);
 }
-@keyframes hello-hop {
-  35% {
-    transform: translateY(-4%);
+@keyframes hello-bounce {
+  30% {
+    transform: scale(0.98, 1.035);
   }
-  60% {
-    transform: translateY(0);
+  55% {
+    transform: scale(1.01, 0.985);
   }
   78% {
-    transform: translateY(-1.2%);
+    transform: scale(0.995, 1.01);
   }
 }
 

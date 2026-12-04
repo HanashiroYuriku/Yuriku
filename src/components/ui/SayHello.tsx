@@ -36,7 +36,7 @@ export function SayHello({ label, speech, className, cardClassName }: SayHelloPr
           flashHopping();
         }}
         className={cn(
-          "say-hello cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold",
+          "say-hello cursor-pointer focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-gold/70 focus-visible:outline-dashed",
           className,
         )}
       />

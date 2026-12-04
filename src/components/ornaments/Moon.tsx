@@ -85,7 +85,11 @@ export function Moon({ className, phase, cloud = true, say, fullMoonNote }: Moon
     >
       <div className="relative size-full">
         {/* halo: a plain gradient, cheaper than an SVG blur; fainter for a thin moon */}
-        <div className="moon-glow absolute -inset-[90%]" style={{ opacity: 0.25 + 0.75 * lit }}>
+        {/* opacity rounded, so the server and the browser write the same style attribute */}
+        <div
+          className="moon-glow absolute -inset-[90%]"
+          style={{ opacity: Math.round((0.25 + 0.75 * lit) * 100) / 100 }}
+        >
           <div className="moon-halo size-full rounded-full bg-[radial-gradient(circle,rgb(255_241_214/0.5)_0%,rgb(246_217_168/0.18)_32%,transparent_62%)]" />
         </div>
 
