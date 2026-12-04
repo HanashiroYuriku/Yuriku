@@ -24,7 +24,7 @@ export function Hero({ name, hero }: HeroProps) {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden pt-24 sky-dusk sm:pt-28"
+      className="skip-offscreen relative isolate overflow-hidden pt-24 sky-dusk sm:pt-28"
     >
       <Stars className="h-[55%]" />
       <Petals className="z-20" />

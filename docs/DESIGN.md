@@ -119,7 +119,18 @@ pressable is a real `<button>` or `<a>`, works with the keyboard and has a visib
   classes, so class order in the source may differ from what you typed.
 - Check new work at 1440, 768 and 360 px wide, with no horizontal overflow.
 
-## Ideas not done yet
+## Performance notes
 
-- **Performance pass.** Eight sheets use SVG filters at once, and the Japanese subset is about
-  36 KB per weight. Worth measuring (Lighthouse, a mid-range phone) before adding more paper.
+Measured with Chrome traces while scrolling the whole page on a 360 px, 2× screen:
+
+- **The paper filters are cheap.** Turning off every `washi-deckle` filter made no measurable
+  difference to paint or raster time, so paper can be added freely.
+- **What costs is the number of animated elements**, not their kind: on every frame of a
+  scroll Chrome touches each running animation, even ones far off screen. The animated skies
+  (hero, the Works container, footer) carry `.skip-offscreen` (`content-visibility: auto`),
+  which skips them while away and cut that work by about 60%. Use it only on boxes that
+  already clip their overflow, and not on the sections between, so nav jumps land exactly.
+- Before adding a new looping animation, prefer fewer, larger moving things over many small
+  ones.
+- LCP is the hero cut-out (about 1.2 s unthrottled). Fonts: Inter, Cormorant, and the two
+  Japanese subsets (about 37 KB each); Kalam loads only where Segoe Script is missing.

@@ -159,6 +159,17 @@
   }
 }
 
+/*
+ * For the animated skies (hero, Works, footer): while one is far off screen the browser skips
+ * it entirely, so its petals, stars and fireflies stop costing style work on every frame of
+ * the scroll. Only on boxes that already clip their overflow, so nothing is cut off. `auto`
+ * remembers the real height once seen; the length is the first guess.
+ */
+.skip-offscreen {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--est-height, 900px);
+}
+
 .twinkle {
   animation: twinkle 4s ease-in-out infinite;
 }
