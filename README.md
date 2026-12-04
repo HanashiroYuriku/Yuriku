@@ -61,7 +61,7 @@ Add an entry at the top of `projects.items` in `src/content/site.ts` (newest fir
 ```
 
 Cards are numbered with formal kanji numerals (壱, 弐, 参 … 拾壱) automatically. The first
-`projects.shown` cards (6) are always visible; the rest fold away under "More projects".
+`projects.shown` cards (9) are always visible; the rest fold away under "More projects".
 
 ## Add a new illustration
 

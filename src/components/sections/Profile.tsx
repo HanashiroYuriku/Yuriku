@@ -92,7 +92,12 @@ export function Profile({ section }: { section: SiteContent["profile"] }) {
               <div>
                 <blockquote>
                   <p lang="ja" className="font-mincho text-xl leading-snug text-twilight">
-                    {section.motto.text}
+                    {/* break lines only after 、 so no phrase is split mid-word */}
+                    {section.motto.text.split(/(?<=、)/).map((phrase, i) => (
+                      <span key={i} className="inline-block">
+                        {phrase}
+                      </span>
+                    ))}
                   </p>
                 </blockquote>
                 {section.motto.translation && (

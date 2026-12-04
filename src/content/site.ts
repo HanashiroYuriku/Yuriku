@@ -80,7 +80,7 @@ export const site: SiteContent = {
   meta: {
     title: "Hanashiro Yuriku · 花城優莉玖",
     description:
-      "The home of Hanashiro Yuriku — the pen name behind a handful of software projects (Go, .NET, Next.js). Illustrations, the meaning of the name, and links to code and work, under a jasmine-scented dusk sky.",
+      "The home of Hanashiro Yuriku — the pen name behind a handful of software projects. Illustrations, the meaning of the name, and links to code and work, under a jasmine-scented dusk sky.",
     url: "https://yuriku.seleniasync.com", // [Placeholder] replace with the real domain
     locale: "en_US",
   },
@@ -163,8 +163,8 @@ export const site: SiteContent = {
       { label: "Birthday", kanji: "誕", value: "May 20" },
     ],
     motto: {
-      text: "静かに、美しく。",
-      translation: "Quietly, and beautifully.",
+      text: "まず動かし、次に磨き、二度は書かず。",
+      translation: "Make it work, then make it right — and never write it twice.",
     },
   },
 
@@ -173,8 +173,8 @@ export const site: SiteContent = {
     kanji: "制作",
     eyebrow: "制作 · Projects",
     title: "Projects",
-    intro: "A few things built along the way.",
-    shown: 6,
+    intro: "Personal projects, built for the joy of it.",
+    shown: 9,
     items: [
       {
         id: "aino",
@@ -308,64 +308,6 @@ export const site: SiteContent = {
         ],
         license: "MIT License",
         links: [{ label: "Repository", href: `${GITHUB_URL}/ayaka` }],
-      },
-      {
-        id: "data-analyst-training",
-        title: "Data Analyst Training",
-        subtitle: "Dashboards",
-        category: "Training",
-        summary:
-          "Dashboards on product sales, Netflix titles, electric vehicles and bike sales, made for a data analyst certification on Udemy.",
-        date: "March 2026",
-        tags: ["Excel", "MySQL", "Power BI", "Tableau"],
-      },
-      {
-        id: "erp-on-web",
-        title: "ERP on Web",
-        subtitle: "Inventory module",
-        category: "Internship",
-        summary: "A web-based ERP, with an inventory and material management module.",
-        date: "January 2025",
-        tags: ["Go", "MariaDB", "Redis"],
-      },
-      {
-        id: "manggung",
-        title: "Manggung Hamlet",
-        subtitle: "Village profile website",
-        category: "Profile website",
-        summary: "A website that shows the beauty of Manggung Hamlet.",
-        date: "July 2024",
-        tags: ["React"],
-        links: [{ label: "Live site", href: "https://manggunggunungkidul.vercel.app/" }],
-      },
-      {
-        id: "bread-store",
-        title: "Bread Store",
-        subtitle: "Mobile and web app",
-        category: "Academic project",
-        summary:
-          "A RESTful API for a bread shop app: inventory, sales tracking and customer management.",
-        role: "Backend",
-        date: "June 2024",
-        tags: ["PHP", "Laravel", "MySQL", "Flutter"],
-      },
-      {
-        id: "laundry",
-        title: "Laundry",
-        subtitle: "Web app",
-        category: "Academic project",
-        summary: "A laundry website for booking pick-ups and reserving washing machines.",
-        date: "December 2023",
-        tags: ["PHP", "Laravel", "MySQL"],
-      },
-      {
-        id: "restaurant",
-        title: "Restaurant",
-        subtitle: "Mobile app",
-        category: "Academic project",
-        summary: "A restaurant app for ordering food from your phone.",
-        date: "December 2023",
-        tags: ["PHP", "Laravel", "MySQL", "Flutter"],
       },
     ],
   },
