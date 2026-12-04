@@ -2,8 +2,6 @@
  * All readable text, links and illustrations of the site live here.
  * Edit this file to change copy; components only render what they are given.
  *
- * Anything marked [Placeholder] is example text waiting to be replaced.
- *
  * Adding an illustration:
  *   1. put the file in public/images/yuriku/
  *   2. import it below (the import gives Next.js its size and a blur placeholder)
@@ -73,6 +71,7 @@ export const site: SiteContent = {
       tags: "Stack and topics",
       empty: "New projects are on their way.",
       features: "Highlights",
+      close: "Close",
       more: "More projects",
     },
   },
@@ -81,7 +80,7 @@ export const site: SiteContent = {
     title: "Hanashiro Yuriku · 花城優莉玖",
     description:
       "The home of Hanashiro Yuriku — the pen name behind a handful of software projects. Illustrations, the meaning of the name, and links to code and work, under a jasmine-scented dusk sky.",
-    url: "https://yuriku.seleniasync.com", // [Placeholder] replace with the real domain
+    url: "https://yuriku.seleniasync.com",
     locale: "en_US",
   },
 

@@ -33,9 +33,9 @@ Node 20 or newer.
 | Helper scripts                                         | `scripts/` (cut-out, OG portrait, Japanese font subset)                                                 |
 
 Components never contain copy. To change any text or link, edit `src/content/site.ts`.
-Text marked `[Placeholder]` is waiting for you to replace it. That is only
-`meta.url`. On Vercel, the production domain is picked up
-automatically from `VERCEL_PROJECT_PRODUCTION_URL`.
+The site's address, `https://yuriku.seleniasync.com`, lives in `meta.url`; metadata, the
+sitemap and robots.txt all use it. On Vercel, add that domain under Project → Settings →
+Domains.
 
 ## Add a project
 
@@ -99,7 +99,7 @@ The script removes the white background connected to the image border and soften
 edge so no white halo shows on the dusk sky. A PNG that already has transparency works
 too, and is better still.
 
-If you change the portrait, run `npm run og:portrait` to refresh the JPEG copy used by the
+If you change the hero cut-out, run `npm run og:portrait` to refresh the JPEG copy used by the
 Open Graph image. The OG renderer cannot read WebP.
 
 ## Japanese font
