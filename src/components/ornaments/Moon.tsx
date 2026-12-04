@@ -43,6 +43,7 @@ type MoonProps = {
 };
 
 const WISH_MS = 2600;
+const BURST_GAP_MS = 1100;
 
 /**
  * The moon (月): a pale gold disc with faint maria, shaded to its phase, with a soft halo and
@@ -76,8 +77,13 @@ export function Moon({
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
 
+  // one press, one burst: a press registered twice (a quick double tap, a touchpad's tap and
+  // click) or pressed again mid-burst is ignored until this burst has mostly spread out
+  const lastBurst = useRef(0);
   const sayIt = () => {
     const burst = Date.now();
+    if (burst - lastBurst.current < BURST_GAP_MS) return;
+    lastBurst.current = burst;
     setBursts((b) => [...b, burst]);
     if (say) speak(say.speech);
     timers.current.push(
