@@ -21,7 +21,8 @@ export function SiteHeader({ name, nameKanji, nav, ui }: SiteHeaderProps) {
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6">
         <a href="#top" className="group flex min-h-11 items-center gap-2.5 text-jasmine">
           <JasmineKamon
-            size={30}
+            size={38}
+            detailed
             className="text-gold transition-transform duration-700 ease-(--ease-soft) group-hover:rotate-[60deg]"
           />
           <span className="sr-only sm:not-sr-only sm:flex sm:flex-col sm:leading-none">
