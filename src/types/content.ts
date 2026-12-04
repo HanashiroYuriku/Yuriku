@@ -16,6 +16,8 @@ export type ExternalLink = {
   /** Short line under the label. */
   description?: string;
   kanji?: string;
+  /** How the kanji reads, in kana; shown above it on hover or focus. */
+  kanjiReading?: string;
 };
 
 /** One illustration of Yuriku. `src` is a static import, so size and blur come for free. */
@@ -120,6 +122,13 @@ export type UiCopy = {
 /** Something Yuriku says aloud: Japanese first, with an English line under it. */
 export type Speech = { ja: string; en: string };
 
+/** The hour in words (see lib/tonight): morning, daytime, dusk, evening, late night. */
+export type TimeOfDay = "asa" | "hiru" | "yugure" | "yoi" | "yofuke";
+
+/** The moon's traditional names through its cycle (see lib/tonight). */
+export type MoonName =
+  "shingetsu" | "mikazuki" | "jogen" | "jusanya" | "mangetsu" | "izayoi" | "kagen" | "ariake";
+
 /** A picture that answers when pressed. `label` is the button's accessible name. */
 export type Talkative = { label: string; speech: Speech };
 
@@ -152,6 +161,16 @@ export type SiteContent = {
     moon: Talkative & { fullMoon: Speech; harvestMoon: Speech };
     /** Pressing Yuriku in the window. */
     hello: Talkative;
+    /**
+     * The castle's calendar line under the buttons: today's date in the old month names, the
+     * hour in words and the moon's name, all from the visitor's own clock (lib/tonight).
+     */
+    calendar: {
+      /** 睦月 … 師走, January first. */
+      months: Speech[];
+      times: Record<TimeOfDay, Speech>;
+      moons: Record<MoonName, Speech>;
+    };
   };
   nameMeaning: SectionCopy & { parts: NamePart[] };
   profile: SectionCopy & {

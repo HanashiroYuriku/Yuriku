@@ -540,6 +540,30 @@ html[data-time="night"] .castle-lamps {
 }
 
 /*
+ * Furigana: a kanji's reading in kana, floating above it (the parent is positioned) while its
+ * card or tanzaku is hovered or holds keyboard focus. Placed absolutely, so it never moves the
+ * layout; the kanji it reads are decorative (aria-hidden), and so is this.
+ */
+.furigana {
+  position: absolute;
+  left: 50%;
+  translate: -50% 4px;
+  font-family: var(--font-mincho);
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s var(--ease-soft),
+    translate 0.3s var(--ease-soft);
+}
+.group:hover .furigana,
+.group:focus-within .furigana {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+/*
  * The seasons, by the visitor's calendar (html[data-season], set before first paint; see
  * src/lib/season.ts). Notes stay out of the page, for screen readers too, until their season.
  */

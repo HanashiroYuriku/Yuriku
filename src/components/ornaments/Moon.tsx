@@ -9,37 +9,15 @@ import {
   type CSSProperties,
 } from "react";
 import { cn } from "@/lib/cn";
-import { illumination, moonPhase, moonShadowPath } from "@/lib/moon";
-import { isHarvestMoonSeason, today } from "@/lib/season";
+import { illumination, moonShadowPath } from "@/lib/moon";
 import { speak } from "@/lib/speech";
+import { getServerTonight, getTonight, subscribeTonight } from "@/lib/tonight";
 import type { Speech } from "@/types/content";
 import { JASMINE_PETAL_PATH } from "./Jasmine";
 
 const R = 46;
 const FULL = 0.5;
 const PETALS = 12;
-
-/**
- * Tonight's phase, read once per page load in the browser. `?moon=0.5` (0 to 1) overrides it,
- * which is handy for checking how other phases look; `?date=…` moves "tonight" (lib/season).
- */
-let clientPhase: number | undefined;
-function getClientPhase(): number {
-  if (clientPhase === undefined) {
-    const forced = new URLSearchParams(window.location.search).get("moon");
-    const n = forced === null ? NaN : Number(forced);
-    clientPhase = n >= 0 && n <= 1 ? n : moonPhase(today());
-  }
-  return clientPhase;
-}
-let clientHarvest: boolean | undefined;
-function getClientHarvest(): boolean {
-  clientHarvest ??= isHarvestMoonSeason(today());
-  return clientHarvest;
-}
-const subscribe = () => () => {};
-const getServerPhase = () => null;
-const getServerHarvest = () => false;
 
 type MoonProps = {
   /** Size it with a width class; everything else scales with it. */
@@ -83,13 +61,14 @@ export function Moon({
   harvestMoonNote,
 }: MoonProps) {
   const id = useId().replace(/:/g, "");
-  const livePhase = useSyncExternalStore(subscribe, getClientPhase, getServerPhase);
+  // tonight's real moon (lib/tonight): unknown on the server, so it renders full until then
+  const tonight = useSyncExternalStore(subscribeTonight, getTonight, getServerTonight);
+  const livePhase = tonight?.phase ?? null;
   const shown = phase ?? livePhase ?? FULL;
   const lit = illumination(shown);
   const shadow = moonShadowPath(shown, R);
-  const isLiveFull = phase === undefined && livePhase !== null && illumination(livePhase) >= 0.97;
-  const isHarvest = useSyncExternalStore(subscribe, getClientHarvest, getServerHarvest);
-  const moonNote = isHarvest && harvestMoonNote ? harvestMoonNote : fullMoonNote;
+  const isLiveFull = phase === undefined && tonight?.moon === "mangetsu";
+  const moonNote = tonight?.harvest && harvestMoonNote ? harvestMoonNote : fullMoonNote;
 
   // on a click: a burst of petals (several may overlap), and Yuriku says something about it
   const [bursts, setBursts] = useState<number[]>([]);

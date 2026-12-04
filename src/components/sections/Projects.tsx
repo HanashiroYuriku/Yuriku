@@ -20,6 +20,17 @@ function formalNumeral(n: number): string {
   return (tens > 1 ? DIGITS[tens - 1] : "") + "拾" + (ones ? DIGITS[ones - 1] : "");
 }
 
+const READINGS = ["いち", "に", "さん", "よん", "ご", "ろく", "なな", "はち", "きゅう"];
+
+/** How a numeral reads, shown above it as furigana: 3 → さん, 13 → じゅうさん, 21 → にじゅういち. */
+function numeralReading(n: number): string {
+  const tens = Math.floor(n / 10);
+  const ones = n % 10;
+  return (
+    (tens > 1 ? READINGS[tens - 1] : "") + (tens ? "じゅう" : "") + (ones ? READINGS[ones - 1] : "")
+  );
+}
+
 type ProjectsProps = {
   section: SiteContent["projects"];
   labels: UiCopy["projects"];
@@ -44,6 +55,7 @@ export function Projects({ section, labels, opensInNewTab }: ProjectsProps) {
         project={project}
         index={i}
         number={formalNumeral(i + 1)}
+        reading={numeralReading(i + 1)}
         labels={labels}
         opensInNewTab={opensInNewTab}
       />
@@ -174,12 +186,15 @@ function ProjectCard({
   project,
   index,
   number,
+  reading,
   labels,
   opensInNewTab,
 }: {
   project: Project;
   index: number;
   number: string;
+  /** The number's reading in kana, shown above it on hover or focus. */
+  reading: string;
   labels: UiCopy["projects"];
   opensInNewTab: string;
 }) {
@@ -212,6 +227,7 @@ function ProjectCard({
           >
             <InkCircle className="absolute inset-0 size-full text-violet/55 transition-transform duration-700 ease-(--ease-soft) group-hover:rotate-12" />
             {number}
+            <span className="furigana -top-4 text-[0.6rem] text-violet">{reading}</span>
           </span>
           {project.status && (
             <StatusStamp

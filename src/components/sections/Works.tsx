@@ -160,9 +160,14 @@ export function Works({ section, opensInNewTab }: WorksProps) {
                       <span
                         lang="ja"
                         aria-hidden="true"
-                        className="mt-5 font-mincho text-5xl leading-none font-bold text-twilight sm:text-6xl"
+                        className="relative mt-5 font-mincho text-5xl leading-none font-bold text-twilight sm:text-6xl"
                       >
                         {link.kanji}
+                        {link.kanjiReading && (
+                          <span className="furigana -top-4 text-xs font-medium tracking-[0.2em] text-violet">
+                            {link.kanjiReading}
+                          </span>
+                        )}
                       </span>
                     )}
                     <span className="mt-6 font-hand text-xl whitespace-nowrap text-twilight sm:text-2xl">

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { JasmineVine } from "@/components/ornaments/JasmineVine";
 import { Moon } from "@/components/ornaments/Moon";
+import { MoonFavicon } from "@/components/ornaments/MoonFavicon";
+import { CastleCalendar } from "@/components/ui/CastleCalendar";
 import { CrestTile } from "@/components/ornaments/CrestTile";
 import { Petals } from "@/components/ornaments/Petals";
 import { Skyline } from "@/components/ornaments/Skyline";
@@ -32,6 +34,9 @@ export function Hero({ name, hero }: HeroProps) {
       <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-5 pb-[clamp(5rem,14vw,10rem)] sm:px-6 md:grid-cols-[1.05fr_0.95fr] md:gap-8 lg:min-h-[calc(100svh-7rem)]">
         {/* ── text ─────────────────────────────────────────────── */}
         <div className="text-center md:text-left">
+          {/* today at the castle, from the visitor's own clock, like the date atop a letter;
+              up here the sky is dark enough for its small text at every width */}
+          <CastleCalendar calendar={hero.calendar} className="mb-5" />
           <p className="flex animate-rise flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-medium tracking-[0.25em] text-horizon-gold uppercase sm:text-sm md:justify-start">
             <span lang="ja" className="font-mincho tracking-[0.3em]">
               {hero.eyebrow.ja}
@@ -67,6 +72,7 @@ export function Hero({ name, hero }: HeroProps) {
               {hero.secondaryCta.label}
             </Button>
           </div>
+          <MoonFavicon />
         </div>
 
         {/* ── arched castle window ─────────────────────────────── */}
