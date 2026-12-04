@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { JasmineVine } from "@/components/ornaments/JasmineVine";
 import { Moon } from "@/components/ornaments/Moon";
-import { Jewel } from "@/components/ornaments/Jewel";
+import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
 import { Petals } from "@/components/ornaments/Petals";
 import { Skyline } from "@/components/ornaments/Skyline";
 import { Stars } from "@/components/ornaments/Stars";
@@ -109,12 +109,13 @@ export function Hero({ name, hero }: HeroProps) {
                 cardClassName="absolute bottom-[91%] left-[16%] max-w-[15rem] md:left-[30%] md:max-w-[17rem] lg:left-[66%]"
               />
             </figure>
-            {/* jewel set into the window sill, and jasmine sprigs */}
-            <Jewel
-              size={34}
-              shimmer
-              className="absolute -bottom-[1.6rem] left-1/2 -translate-x-1/2 drop-shadow-[0_2px_6px_rgb(28_23_51/0.4)]"
-            />
+            {/* the Hanashiro crest set into the window sill, gold on a night-blue tile */}
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-[1.85rem] left-1/2 grid size-[3.1rem] -translate-x-1/2 place-items-center bg-night [clip-path:polygon(50%_0,93.3%_25%,93.3%_75%,50%_100%,6.7%_75%,6.7%_25%)]"
+            >
+              <JasmineKamon size={40} className="text-gold" />
+            </span>
             {/* jasmine climbing the left jamb, and a sprig reaching out from the sill */}
             <JasmineVine
               width="82%"

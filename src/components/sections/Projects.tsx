@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { JasmineVine } from "@/components/ornaments/JasmineVine";
-import { Jewel } from "@/components/ornaments/Jewel";
+import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
 import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -77,7 +77,7 @@ export function Projects({ section, labels, opensInNewTab }: ProjectsProps) {
           {rest.length > 0 && (
             <details className="group/more mt-10">
               <summary className="mx-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-3 rounded-full border border-gold/60 bg-jasmine/80 px-6 py-2 font-display text-lg text-twilight shadow-sm transition hover:border-gold hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet [&::-webkit-details-marker]:hidden">
-                <Jewel size={12} />
+                <JasmineKamon size={16} className="shrink-0 text-gold" />
                 {labels.more}
                 <span className="text-sm text-ink-soft">({rest.length})</span>
                 <span

@@ -1,4 +1,4 @@
-import { Jewel } from "@/components/ornaments/Jewel";
+import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
 import { Stars } from "@/components/ornaments/Stars";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -65,7 +65,7 @@ export function Works({ section, opensInNewTab }: WorksProps) {
                   <span className="mt-2 leading-relaxed text-lavender">{link.description}</span>
                 )}
                 <span className="mt-6 flex items-center gap-2 text-sm text-jasmine/70">
-                  <Jewel size={14} />
+                  <JasmineKamon size={16} className="shrink-0 text-gold" />
                   {link.href.replace(/^https?:\/\//, "")}
                 </span>
                 <span className="sr-only"> ({opensInNewTab})</span>
