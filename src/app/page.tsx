@@ -1,3 +1,4 @@
+import { RedThread } from "@/components/ornaments/RedThread";
 import { Footer } from "@/components/sections/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { NameMeaning } from "@/components/sections/NameMeaning";
@@ -28,6 +29,7 @@ export default function Home() {
         opensInNewTab={site.ui.opensInNewTab}
         seal={site.ui.seal}
       />
+      <RedThread />
     </>
   );
 }

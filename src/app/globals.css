@@ -30,6 +30,7 @@
   --color-gold: #d6b25e;
   --color-gold-deep: #8a6a1f; /* gold for small text on paper (AA) */
   --color-seal: #b8283e; /* only for the 花城 seal */
+  --color-thread: #d4485f; /* the red string of fate (赤い糸), and the strings things hang on */
 
   /* type — the variables come from next/font in layout.tsx */
   --font-display: var(--font-cormorant), "Cormorant Garamond", "Times New Roman", serif;
@@ -299,12 +300,36 @@
     transform: scale(0.94);
   }
 }
+/* The cloud drifts to and fro across the moon; its wisps each drift at their own pace too,
+   so they slide past one another instead of moving as one block. */
 .moon-cloud {
-  animation: moon-cloud 26s ease-in-out infinite alternate;
+  animation: moon-cloud 12s ease-in-out infinite alternate;
 }
 @keyframes moon-cloud {
+  from {
+    transform: translateX(-11%);
+  }
   to {
-    transform: translateX(14%);
+    transform: translateX(11%);
+  }
+}
+.moon-cloud path {
+  transform-box: fill-box;
+  animation: moon-wisp 7s ease-in-out infinite alternate;
+}
+.moon-cloud path:nth-child(2) {
+  animation-duration: 9s;
+  animation-direction: alternate-reverse;
+}
+.moon-cloud path:nth-child(3) {
+  animation-duration: 5.5s;
+}
+@keyframes moon-wisp {
+  from {
+    transform: translateX(-8%);
+  }
+  to {
+    transform: translateX(8%);
   }
 }
 
@@ -476,6 +501,13 @@
   opacity: 0;
   animation: himekuri-shade 1.6s forwards;
 }
+/* the corner it was pulled by stays folded over; behind the fold is the sky, not more paper */
+.himekuri-torn {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+.himekuri-torn::after {
+  opacity: 1;
+}
 @keyframes himekuri-curl {
   0% {
     transform: perspective(320px) rotate3d(1, -1, 0, 0deg);
@@ -514,6 +546,49 @@
     opacity: 0;
   }
 }
+/*
+ * The red string of fate (赤い糸): tied to Yuriku's little finger in the hero, it runs down
+ * the page's edge to the lanterns in the footer (RedThread.tsx). Her end draws itself in
+ * once she has risen; the rest is drawn as the visitor scrolls. Tugging it (pressing the
+ * knot sets html[data-tug]) sends a soft glow along the whole string.
+ */
+.thread-local {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: thread-draw 1.4s var(--ease-soft) 1.2s forwards;
+}
+@keyframes thread-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.thread-glow {
+  opacity: 0;
+}
+html[data-tug] .thread-glow {
+  animation: thread-glow 1.6s var(--ease-soft);
+}
+@keyframes thread-glow {
+  25% {
+    opacity: 0.55;
+  }
+}
+html[data-tug] .thread-knot {
+  animation: thread-knot 0.6s var(--ease-soft);
+}
+@keyframes thread-knot {
+  40% {
+    scale: 1.6;
+  }
+}
+.thread-bow {
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-soft);
+}
+.thread-bow[data-tied] {
+  opacity: 1;
+}
+
 @keyframes himekuri-shade {
   0% {
     opacity: 0;
@@ -727,6 +802,10 @@ html[data-season="tanabata"] .tanzaku {
   }
   .moon-wish-note {
     animation: none;
+  }
+  .thread-local {
+    animation: none;
+    stroke-dashoffset: 0;
   }
   *,
   *::before,

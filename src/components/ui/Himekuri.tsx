@@ -110,7 +110,7 @@ export function Himekuri({ calendar, className }: HimekuriProps) {
     >
       {/* the nail and the string it hangs from */}
       <span aria-hidden="true" className="mx-auto block size-1.5 rounded-full bg-gold/80" />
-      <span aria-hidden="true" className="mx-auto block h-3 w-px bg-horizon-gold/70" />
+      <span aria-hidden="true" className="mx-auto block h-3 w-[1.5px] bg-thread" />
       <button
         type="button"
         onClick={tear}

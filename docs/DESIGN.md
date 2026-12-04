@@ -49,6 +49,10 @@ be reused.
   `gold` (crests, rules; small text on paper: `gold-deep`).
 - **`seal`** red is **only** for the 花城 seal and the "finished" stamp. Do not use it as a
   general accent.
+- **`thread`** is the red string of fate (運命の赤い糸), a brighter scarlet than the seal: the
+  string tied to Yuriku's little finger that runs down the page's left margin to a bow beside
+  the footer lanterns (`RedThread.tsx`), and every string something hangs on (the day
+  calendar, the tanzaku, the lanterns). Use it for strings only.
 
 Contrast is WCAG AA everywhere. The `-deep` variants exist for small text on paper; plain
 `jade`/`gold` are for shapes and large text only.
@@ -98,6 +102,9 @@ Kanji stay in Mincho. No tracked uppercase on cards; that style belongs to secti
 - CSS only, and only `transform` and `opacity`, so it stays cheap.
 - Everything stops under `prefers-reduced-motion` (see the end of `globals.css`); decorative
   extras such as falling stars and petal bursts are hidden entirely there.
+- The red string draws itself as the visitor scrolls, always a little ahead of the bottom of
+  the screen (JavaScript, measured from the page, re-measured on resize). Its course runs in
+  the left margin, so keep that strip clear of text. Under reduced motion it is simply there.
 - Shared classes: `.sway` (tanzaku, lanterns), `.twinkle`, `.firefly`, `.shooting-star`,
   `.night-fog`, `.petal`, `animate-rise`, `animate-float`. Reuse them before adding new keyframes.
 - Easing: `ease-(--ease-soft)` for UI, `--ease-petal` for drifting things.

@@ -5,6 +5,7 @@ import { MoonFavicon } from "@/components/ornaments/MoonFavicon";
 import { Himekuri } from "@/components/ui/Himekuri";
 import { CrestTile } from "@/components/ornaments/CrestTile";
 import { Petals } from "@/components/ornaments/Petals";
+import { ThreadDrop, ThreadStart } from "@/components/ornaments/RedThread";
 import { Skyline } from "@/components/ornaments/Skyline";
 import { Stars } from "@/components/ornaments/Stars";
 import { Button } from "@/components/ui/Button";
@@ -86,6 +87,8 @@ export function Hero({ name, hero }: HeroProps) {
             calendar={hero.calendar}
             className="absolute -top-[10%] -right-[8%] z-10 w-[4.5rem] md:top-[14%] md:-right-[6%] md:w-20 lg:-right-[24%]"
           />
+          {/* where her string leaves the window; RedThread carries it on down the page */}
+          <ThreadDrop />
           <div className="motion-safe:animate-float">
             <figure className="hero-figure relative aspect-[3/4.35]">
               {/* outer gold trim */}
@@ -118,6 +121,8 @@ export function Hero({ name, hero }: HeroProps) {
                 className="absolute inset-x-[16%] -top-[9%] bottom-0 rounded-t-full"
                 cardClassName="absolute top-[21%] left-[22%] max-w-[13rem] md:top-auto md:bottom-[91%] md:left-[30%] md:max-w-[17rem] lg:left-[66%]"
               />
+              {/* the red string of fate on her little finger (tug it), falling out of the window */}
+              <ThreadStart tug={hero.thread} />
             </figure>
             {/* the Hanashiro crest set into the window sill, gold on a night-blue tile */}
             <CrestTile size={40} className="absolute -bottom-[1.55rem] left-1/2 -translate-x-1/2" />

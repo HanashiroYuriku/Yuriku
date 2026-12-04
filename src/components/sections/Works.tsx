@@ -136,10 +136,10 @@ export function Works({ section, opensInNewTab }: WorksProps) {
                 className="sway relative pt-12"
                 style={{ "--sway-delay": `${-i * 2.3}s` } as CSSProperties}
               >
-                {/* the string tied to the branch */}
+                {/* the (red) string tied to the branch */}
                 <span
                   aria-hidden="true"
-                  className="absolute top-3 left-1/2 h-10 w-px -translate-x-1/2 bg-horizon-gold/75"
+                  className="absolute top-3 left-1/2 h-10 w-[1.5px] -translate-x-1/2 bg-thread"
                 />
                 <a
                   href={link.href}

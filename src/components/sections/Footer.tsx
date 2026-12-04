@@ -4,6 +4,7 @@ import { JasmineVine } from "@/components/ornaments/JasmineVine";
 import { Moon } from "@/components/ornaments/Moon";
 import { Fireflies, ShootingStars } from "@/components/ornaments/NightLife";
 import { Petals } from "@/components/ornaments/Petals";
+import { ThreadEnd } from "@/components/ornaments/RedThread";
 import { Stars } from "@/components/ornaments/Stars";
 import { TalkingSeal } from "@/components/ui/TalkingSeal";
 import type { SiteContent, Talkative } from "@/types/content";
@@ -85,7 +86,9 @@ export function Footer({ footer, name, opensInNewTab, seal }: FooterProps) {
           </p>
         ))}
         {/* the way out, as paper lanterns (提灯) hung on short strings */}
-        <ul className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-4">
+        <ul className="relative mt-8 flex flex-wrap justify-center gap-x-8 gap-y-4">
+          {/* the red string of fate from Yuriku's finger ends here, in a bow (RedThread) */}
+          <ThreadEnd className="top-[45%] -left-5" />
           {footer.links.map((link, i) => (
             <li
               key={link.href}
@@ -98,7 +101,7 @@ export function Footer({ footer, name, opensInNewTab, seal }: FooterProps) {
                 rel="noopener noreferrer"
                 className="group flex flex-col items-center rounded-lg focus-visible:outline-offset-4"
               >
-                <span aria-hidden="true" className="h-3 w-px bg-gold/60" />
+                <span aria-hidden="true" className="h-3 w-[1.5px] bg-thread" />
                 <span
                   aria-hidden="true"
                   className="h-1.5 w-9 rounded-t-sm bg-[#2a2140] ring-1 ring-gold/50"
@@ -111,7 +114,7 @@ export function Footer({ footer, name, opensInNewTab, seal }: FooterProps) {
                   aria-hidden="true"
                   className="h-1.5 w-9 rounded-b-sm bg-[#2a2140] ring-1 ring-gold/50"
                 />
-                <span aria-hidden="true" className="h-3 w-0.5 rounded-b-full bg-seal/80" />
+                <span aria-hidden="true" className="h-3 w-0.5 rounded-b-full bg-thread" />
               </a>
             </li>
           ))}

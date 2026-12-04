@@ -18,6 +18,7 @@ new tab.
 | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
 | Hero moon                             | jasmine petals burst; Yuriku says 「月、めっちゃ綺麗ねー！笑」 in her bubble                                                      | `hero.moon.speech`   |
 | Yuriku in the window                  | she bounces and says 「やっほー、ゆりくだよ！」                                                                                   | `hero.hello.speech`  |
+| Knot on her little finger             | the red string is tugged: a glow runs along it, and she says 「運命の赤い糸…なんてね、笑」                                        | `hero.thread.speech` |
 | Day calendar (日めくり) by the window | today's page curls up at the corner, tears off and falls; underneath is the same day, and she says 「ちょっと！まだ今日だよ〜笑」 | `hero.calendar.tear` |
 | 花城 seal beside the motto (Profile)  | it stamps down; she answers 「ぽんっ！花城の印、押しといたよ〜」 beside it                                                        | `ui.seal.speech`     |
 | 花城 seal in the footer               | the same, with the bubble beside the footer seal                                                                                  | `ui.seal.speech`     |
@@ -51,10 +52,18 @@ All of them are real buttons: Tab to them, then Enter. Screen readers read the w
 | 28 – 31 Dec (年末)       | 「よいお年を」 in the footer                                                                                                | `footer.seasons.nenmatsu`             |
 | 1 – 3 Jan (正月)         | 「あけましておめでとう」 in the footer                                                                                      | `footer.seasons.shogatsu`             |
 
+## While scrolling
+
+**The red string of fate (運命の赤い糸):** tied to Yuriku's little finger, it falls out of
+the window, drapes over the castle and runs down the left margin, drawing itself a little
+ahead of the visitor as they scroll, and ends in a bow beside the footer lanterns (the way to
+reach her). The strings the day calendar, the tanzaku and the lanterns hang on are the same
+red. `src/components/ornaments/RedThread.tsx`.
+
 ## Always moving, never pressed
 
-Petals drifting through the hero; twinkling stars; the evening star; the cloud across the
-moon; tanzaku and lanterns swaying; fireflies, shooting stars and low mist in the footer. All
+Petals drifting through the hero; twinkling stars; the evening star; the cloud drifting to
+and fro across the moon, its wisps sliding past one another; tanzaku and lanterns swaying; fireflies, shooting stars and low mist in the footer. All
 stop under `prefers-reduced-motion`.
 
 ## For checking (not for visitors)
