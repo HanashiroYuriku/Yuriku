@@ -145,8 +145,11 @@ export type SiteContent = {
     illustration: Illustration;
     primaryCta: { label: string; href: `#${string}` };
     secondaryCta: { label: string; href: `#${string}` };
-    /** Pressing the moon; `fullMoon` is the small note under it on full-moon nights. */
-    moon: Talkative & { fullMoon: Speech };
+    /**
+     * Pressing the moon; `fullMoon` is the small note under it on full-moon nights, and
+     * `harvestMoon` replaces it on the mid-autumn full moon (中秋の名月).
+     */
+    moon: Talkative & { fullMoon: Speech; harvestMoon: Speech };
     /** Pressing Yuriku in the window. */
     hello: Talkative;
   };
@@ -164,7 +167,11 @@ export type SiteContent = {
     /** How many cards show before the rest fold away under a "More projects" toggle. */
     shown: number;
   };
-  works: SectionCopy & { links: ExternalLink[] };
+  works: SectionCopy & {
+    links: ExternalLink[];
+    /** Shown under the tanzaku during Tanabata, 1 to 7 July (lib/season). */
+    tanabata: Speech;
+  };
   footer: {
     farewell: string;
     farewellTranslation: string;
@@ -172,6 +179,8 @@ export type SiteContent = {
     copyright: string;
     /** Pressing the footer's crescent: a star falls and this note appears beside the moon. */
     wish: { label: string; note: Speech };
+    /** Seasonal greetings under the farewell: the last days of December, then 1 to 3 January. */
+    seasons: { nenmatsu: Speech; shogatsu: Speech };
   };
   /** The 404 page. */
   notFound: {

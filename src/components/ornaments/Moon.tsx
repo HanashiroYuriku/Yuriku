@@ -10,6 +10,7 @@ import {
 } from "react";
 import { cn } from "@/lib/cn";
 import { illumination, moonPhase, moonShadowPath } from "@/lib/moon";
+import { isHarvestMoonSeason, today } from "@/lib/season";
 import { speak } from "@/lib/speech";
 import type { Speech } from "@/types/content";
 import { JASMINE_PETAL_PATH } from "./Jasmine";
@@ -20,19 +21,25 @@ const PETALS = 12;
 
 /**
  * Tonight's phase, read once per page load in the browser. `?moon=0.5` (0 to 1) overrides it,
- * which is handy for checking how other phases look.
+ * which is handy for checking how other phases look; `?date=…` moves "tonight" (lib/season).
  */
 let clientPhase: number | undefined;
 function getClientPhase(): number {
   if (clientPhase === undefined) {
     const forced = new URLSearchParams(window.location.search).get("moon");
     const n = forced === null ? NaN : Number(forced);
-    clientPhase = n >= 0 && n <= 1 ? n : moonPhase(new Date());
+    clientPhase = n >= 0 && n <= 1 ? n : moonPhase(today());
   }
   return clientPhase;
 }
+let clientHarvest: boolean | undefined;
+function getClientHarvest(): boolean {
+  clientHarvest ??= isHarvestMoonSeason(today());
+  return clientHarvest;
+}
 const subscribe = () => () => {};
 const getServerPhase = () => null;
+const getServerHarvest = () => false;
 
 type MoonProps = {
   /** Size it with a width class; everything else scales with it. */
@@ -53,6 +60,8 @@ type MoonProps = {
   wish?: { label: string; note: Speech };
   /** Shown under the moon when tonight's moon is (nearly) full. */
   fullMoonNote?: Speech;
+  /** Shown instead on the full moon of mid-autumn, 中秋の名月. */
+  harvestMoonNote?: Speech;
 };
 
 const WISH_MS = 2600;
@@ -64,13 +73,23 @@ const WISH_MS = 2600;
  *
  * The server renders a full moon; in the browser it settles on tonight's phase.
  */
-export function Moon({ className, phase, cloud = true, say, wish, fullMoonNote }: MoonProps) {
+export function Moon({
+  className,
+  phase,
+  cloud = true,
+  say,
+  wish,
+  fullMoonNote,
+  harvestMoonNote,
+}: MoonProps) {
   const id = useId().replace(/:/g, "");
   const livePhase = useSyncExternalStore(subscribe, getClientPhase, getServerPhase);
   const shown = phase ?? livePhase ?? FULL;
   const lit = illumination(shown);
   const shadow = moonShadowPath(shown, R);
   const isLiveFull = phase === undefined && livePhase !== null && illumination(livePhase) >= 0.97;
+  const isHarvest = useSyncExternalStore(subscribe, getClientHarvest, getServerHarvest);
+  const moonNote = isHarvest && harvestMoonNote ? harvestMoonNote : fullMoonNote;
 
   // on a click: a burst of petals (several may overlap), and Yuriku says something about it
   const [bursts, setBursts] = useState<number[]>([]);
@@ -173,10 +192,10 @@ export function Moon({ className, phase, cloud = true, say, wish, fullMoonNote }
           </svg>
         )}
 
-        {isLiveFull && fullMoonNote && (
+        {isLiveFull && moonNote && (
           <p className="pointer-events-none absolute top-[108%] right-[58%] font-mincho text-[0.7rem] tracking-[0.3em] whitespace-nowrap text-horizon-gold">
-            <span lang="ja">{fullMoonNote.ja}</span>
-            <span className="sr-only"> ({fullMoonNote.en})</span>
+            <span lang="ja">{moonNote.ja}</span>
+            <span className="sr-only"> ({moonNote.en})</span>
           </p>
         )}
 

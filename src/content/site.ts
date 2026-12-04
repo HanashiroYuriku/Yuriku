@@ -122,6 +122,7 @@ export const site: SiteContent = {
       label: "Look at the moon",
       speech: { ja: "月、めっちゃ綺麗ねー！笑", en: "The moon's sooo pretty tonight~! lol" },
       fullMoon: { ja: "今宵は満月", en: "Full moon tonight" },
+      harvestMoon: { ja: "中秋の名月", en: "The harvest moon of mid-autumn" },
     },
     hello: {
       label: "Say hi to Yuriku",
@@ -341,6 +342,10 @@ export const site: SiteContent = {
     eyebrow: "作品 · Works",
     title: "Where the work lives",
     intro: "This garden is for Yuriku. The code and the professional work are kept elsewhere.",
+    tanabata: {
+      ja: "七夕",
+      en: "Tonight the two stars meet across the river of heaven.",
+    },
     links: [
       {
         label: "GitHub",
@@ -369,6 +374,10 @@ export const site: SiteContent = {
     wish: {
       label: "Wish upon the moon",
       note: { ja: "願い事を…", en: "make a wish" },
+    },
+    seasons: {
+      nenmatsu: { ja: "よいお年を", en: "Have a good new year." },
+      shogatsu: { ja: "あけましておめでとう", en: "Happy new year!" },
     },
   },
 

@@ -76,6 +76,7 @@ export function Hero({ name, hero }: HeroProps) {
             className="absolute top-[5%] -left-[12%] w-[22%] md:top-[6%] md:-left-[28%] md:w-[25%]"
             say={moon}
             fullMoonNote={moon.fullMoon}
+            harvestMoonNote={moon.harvestMoon}
           />
           <div className="motion-safe:animate-float">
             <figure className="hero-figure relative aspect-[3/4.35]">

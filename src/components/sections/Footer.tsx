@@ -73,6 +73,17 @@ export function Footer({ footer, name, opensInNewTab, seal }: FooterProps) {
         <p className="mt-3 font-display text-xl text-lavender italic">
           {footer.farewellTranslation}
         </p>
+        {/* at the turn of the year only (html[data-season], see lib/season) */}
+        {(["nenmatsu", "shogatsu"] as const).map((season) => (
+          <p key={season} data-season-note={season} className="season-note mt-5 text-horizon-gold">
+            <span lang="ja" className="font-mincho text-lg tracking-[0.25em]">
+              {footer.seasons[season].ja}
+            </span>
+            <span className="ml-3 font-hand text-lg text-lavender">
+              {footer.seasons[season].en}
+            </span>
+          </p>
+        ))}
         {/* the way out, as paper lanterns (提灯) hung on short strings */}
         <ul className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-4">
           {footer.links.map((link, i) => (

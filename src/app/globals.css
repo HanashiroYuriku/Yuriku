@@ -539,6 +539,28 @@ html[data-time="night"] .castle-lamps {
   filter: drop-shadow(0 0 3px rgb(246 217 168 / 0.95));
 }
 
+/*
+ * The seasons, by the visitor's calendar (html[data-season], set before first paint; see
+ * src/lib/season.ts). Notes stay out of the page, for screen readers too, until their season.
+ */
+.season-note {
+  display: none;
+}
+html[data-season="tanabata"] [data-season-note="tanabata"],
+html[data-season="nenmatsu"] [data-season-note="nenmatsu"],
+html[data-season="shogatsu"] [data-season-note="shogatsu"] {
+  display: block;
+}
+/* 花見: the drifting petals turn to cherry blossom */
+html[data-season="hanami"] {
+  --petal-color: #f6c9d6;
+}
+/* 七夕: the tanzaku glow softly, like wishes lit from within */
+html[data-season="tanabata"] .tanzaku {
+  filter: drop-shadow(0 0 10px rgb(246 217 168 / 0.45))
+    drop-shadow(0 0 26px rgb(233 184 200 / 0.25));
+}
+
 /* Scroll reveal: only hidden once JS has marked the page, so content never stays invisible. */
 .js [data-reveal]:not([data-revealed]) {
   opacity: 0;

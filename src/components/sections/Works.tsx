@@ -145,7 +145,7 @@ export function Works({ section, opensInNewTab }: WorksProps) {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block rounded-sm focus-visible:outline-offset-4"
+                  className="tanzaku group block rounded-sm focus-visible:outline-offset-4"
                 >
                   <WashiSheet
                     style={{ "--sheet": PAPERS[i % PAPERS.length] } as CSSProperties}
@@ -190,6 +190,16 @@ export function Works({ section, opensInNewTab }: WorksProps) {
             </Reveal>
           ))}
         </ul>
+        {/* during Tanabata only (html[data-season], see lib/season): the night the stars meet */}
+        <p
+          data-season-note="tanabata"
+          className="season-note mx-auto mt-14 max-w-xs text-center text-horizon-gold"
+        >
+          <span lang="ja" className="block font-mincho text-2xl tracking-[0.3em]">
+            {section.tanabata.ja}
+          </span>
+          <span className="mt-2 block font-hand text-lg text-lavender">{section.tanabata.en}</span>
+        </p>
       </div>
     </section>
   );

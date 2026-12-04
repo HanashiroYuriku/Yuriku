@@ -23,7 +23,11 @@ function seeded(seed: number) {
  * Jasmine petals drifting down through their container. Pure CSS animation, no JavaScript;
  * hidden entirely when the visitor prefers reduced motion.
  */
-export function Petals({ count = 14, className, color = "var(--color-jasmine)" }: PetalsProps) {
+export function Petals({
+  count = 14,
+  className,
+  color = "var(--petal-color, var(--color-jasmine))",
+}: PetalsProps) {
   const rand = seeded(20260417);
   const petals = Array.from({ length: count }, (_, i) => ({
     left: Math.round(rand() * 100),
