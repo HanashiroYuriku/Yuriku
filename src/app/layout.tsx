@@ -52,6 +52,11 @@ export const metadata: Metadata = {
   },
 };
 
+const BOOT_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');
+var t=new URLSearchParams(location.search).get('time');
+if(t!=='night'&&t!=='dusk'){var h=new Date().getHours();t=h>=19||h<5?'night':'dusk';}
+d.dataset.time=t;})();`;
+
 export const viewport: Viewport = {
   themeColor: "#2b2350",
   colorScheme: "light",
@@ -65,10 +70,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        {/* Marks that JS runs, so scroll-reveal may hide content until it is in view. */}
-        <script
-          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
-        />
+        {/*
+          Before first paint: mark that JS runs (so scroll-reveal may hide content until it is
+          in view), and mark night on the visitor's own clock (19:00–05:00) so the hero sky
+          deepens without a flash. `?time=night` or `?time=dusk` overrides the clock.
+        */}
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
       </head>
       <body className="min-h-dvh">{children}</body>
     </html>

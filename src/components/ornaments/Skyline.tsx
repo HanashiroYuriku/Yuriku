@@ -136,9 +136,10 @@ export function Skyline({
       focusable="false"
       {...rest}
     >
-      <path d={farPath} fill={farColor} opacity={0.75} />
+      {/* classes let the night sky recolour the hills and light the windows (globals.css) */}
+      <path className="skyline-far" d={farPath} fill={farColor} opacity={0.75} />
       <path d={nearPath} fill={nearColor} />
-      <g fill={lampColor}>
+      <g className="castle-lamps" fill={lampColor}>
         {[...mainKeep.lamps, ...turret.lamps].map((l, i) => (
           <rect key={i} x={l.x} y={l.y} width={l.w} height={l.h} opacity={0.9} rx={1.5} />
         ))}
