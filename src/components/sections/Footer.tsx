@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
 import { JasmineVine } from "@/components/ornaments/JasmineVine";
 import { Moon } from "@/components/ornaments/Moon";
@@ -26,7 +27,8 @@ export function Footer({ footer, name, opensInNewTab, seal }: FooterProps) {
       {/* the page opens under a full moon and closes under a young crescent, veiled by a cloud */}
       <Moon
         phase={0.13}
-        className="absolute top-8 right-[7%] w-10 sm:top-10 sm:right-[10%] sm:w-14"
+        wish={footer.wish}
+        className="absolute top-8 right-[7%] z-10 w-10 sm:top-10 sm:right-[10%] sm:w-14"
       />
       {/* night mist drifting low over the ground, in two slow layers */}
       <div
@@ -71,17 +73,34 @@ export function Footer({ footer, name, opensInNewTab, seal }: FooterProps) {
         <p className="mt-3 font-display text-xl text-lavender italic">
           {footer.farewellTranslation}
         </p>
-        <ul className="mt-8 flex flex-wrap justify-center gap-2">
-          {footer.links.map((link) => (
-            <li key={link.href}>
+        {/* the way out, as paper lanterns (提灯) hung on short strings */}
+        <ul className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-4">
+          {footer.links.map((link, i) => (
+            <li
+              key={link.href}
+              className="sway"
+              style={{ "--sway-delay": `${-i * 2.6}s` } as CSSProperties}
+            >
               <a
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center rounded-full px-5 text-sm tracking-wide text-jasmine/85 ring-1 ring-gold/40 transition hover:text-jasmine hover:ring-gold"
+                className="group flex flex-col items-center rounded-lg focus-visible:outline-offset-4"
               >
-                {link.label}
-                <span className="sr-only"> ({opensInNewTab})</span>
+                <span aria-hidden="true" className="h-3 w-px bg-gold/60" />
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-9 rounded-t-sm bg-[#2a2140] ring-1 ring-gold/50"
+                />
+                <span className="lantern-body flex min-h-11 min-w-28 items-center justify-center rounded-[42%/38%] px-5 py-2 font-hand text-lg text-[#4a2a1c]">
+                  {link.label}
+                  <span className="sr-only"> ({opensInNewTab})</span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-9 rounded-b-sm bg-[#2a2140] ring-1 ring-gold/50"
+                />
+                <span aria-hidden="true" className="h-3 w-0.5 rounded-b-full bg-seal/80" />
               </a>
             </li>
           ))}

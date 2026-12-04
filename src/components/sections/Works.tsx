@@ -97,7 +97,7 @@ export function Works({ section, opensInNewTab }: WorksProps) {
           {section.links.map((link, i) => (
             <Reveal as="li" key={link.href} delay={i * 120}>
               <div
-                className="tanzaku relative pt-12"
+                className="sway relative pt-12"
                 style={{ "--sway-delay": `${-i * 2.3}s` } as CSSProperties}
               >
                 {/* the string tied to the branch */}

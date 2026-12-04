@@ -46,9 +46,16 @@ type MoonProps = {
    * own speech bubble (see lib/speech).
    */
   say?: { label: string; speech: Speech };
+  /**
+   * Makes the moon a button of another kind: a star falls from beside it, and this note
+   * appears under it in a light hand, then fades. For the footer, far from Yuriku herself.
+   */
+  wish?: { label: string; note: Speech };
   /** Shown under the moon when tonight's moon is (nearly) full. */
   fullMoonNote?: Speech;
 };
+
+const WISH_MS = 2600;
 
 /**
  * The moon (月): a pale gold disc with faint maria, shaded to its phase, with a soft halo and
@@ -57,7 +64,7 @@ type MoonProps = {
  *
  * The server renders a full moon; in the browser it settles on tonight's phase.
  */
-export function Moon({ className, phase, cloud = true, say, fullMoonNote }: MoonProps) {
+export function Moon({ className, phase, cloud = true, say, wish, fullMoonNote }: MoonProps) {
   const id = useId().replace(/:/g, "");
   const livePhase = useSyncExternalStore(subscribe, getClientPhase, getServerPhase);
   const shown = phase ?? livePhase ?? FULL;
@@ -79,10 +86,25 @@ export function Moon({ className, phase, cloud = true, say, fullMoonNote }: Moon
     );
   };
 
+  // or, on a click: a falling star (several may overlap) and the wish note, shown afresh
+  const [stars, setStars] = useState<number[]>([]);
+  const [noteId, setNoteId] = useState<number | null>(null);
+  const wishIt = () => {
+    const star = Date.now();
+    setStars((s) => [...s, star]);
+    setNoteId(star);
+    timers.current.push(
+      window.setTimeout(() => setStars((s) => s.filter((x) => x !== star)), 1400),
+      window.setTimeout(() => setNoteId((n) => (n === star ? null : n)), WISH_MS),
+    );
+  };
+  // the label also tells whether the moon is a button at all
+  const actionLabel = say?.label ?? wish?.label;
+
   return (
     <div
-      aria-hidden={say ? undefined : true}
-      className={cn("group/moon aspect-square", !say && "pointer-events-none", className)}
+      aria-hidden={actionLabel ? undefined : true}
+      className={cn("group/moon aspect-square", !actionLabel && "pointer-events-none", className)}
     >
       <div className="relative size-full">
         {/* halo: a plain gradient, cheaper than an SVG blur; fainter for a thin moon */}
@@ -158,16 +180,45 @@ export function Moon({ className, phase, cloud = true, say, fullMoonNote }: Moon
           </p>
         )}
 
+        {actionLabel && (
+          <button
+            type="button"
+            aria-label={actionLabel}
+            title={actionLabel}
+            onClick={say ? sayIt : wishIt}
+            className="absolute inset-[4%] cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+          />
+        )}
+
+        {wish && (
+          <>
+            {/* the falling stars start beside the moon and cross down to the left */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+              {stars.map((star) => (
+                <span key={star} className="moon-wish-star absolute top-[40%] right-[110%]" />
+              ))}
+            </div>
+            <p
+              role="status"
+              className="pointer-events-none absolute top-[118%] right-0 text-right whitespace-nowrap"
+            >
+              {noteId !== null && (
+                <span key={noteId} className="moon-wish-note block">
+                  <span
+                    lang="ja"
+                    className="block font-mincho text-xs tracking-[0.2em] text-horizon-gold"
+                  >
+                    {wish.note.ja}
+                  </span>
+                  <span className="block font-hand text-sm text-lavender">{wish.note.en}</span>
+                </span>
+              )}
+            </p>
+          </>
+        )}
+
         {say && (
           <>
-            <button
-              type="button"
-              aria-label={say.label}
-              title={say.label}
-              onClick={sayIt}
-              className="absolute inset-[4%] cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-            />
-
             {/* jasmine petals scattering from the moon; above the window, not behind it */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20">
               {bursts.map((burst) =>

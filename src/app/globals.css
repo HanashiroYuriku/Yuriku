@@ -369,17 +369,17 @@
   );
 }
 
-/* Tanzaku (Works) sway on their strings, each a little out of step; they hold still while
-   hovered or focused, so they are easy to press. */
-.tanzaku {
+/* Things hung on a string (the Works tanzaku, the footer lanterns) sway a little, each out of
+   step; they hold still while hovered or focused, so they are easy to press. */
+.sway {
   transform-origin: 50% 0;
-  animation: tanzaku-sway 7s ease-in-out var(--sway-delay, 0s) infinite;
+  animation: sway 7s ease-in-out var(--sway-delay, 0s) infinite;
 }
-.tanzaku:hover,
-.tanzaku:focus-within {
+.sway:hover,
+.sway:focus-within {
   animation-play-state: paused;
 }
-@keyframes tanzaku-sway {
+@keyframes sway {
   0%,
   100% {
     rotate: -1.6deg;
@@ -387,6 +387,81 @@
   50% {
     rotate: 1.6deg;
   }
+}
+
+/* A paper lantern (提灯) in the footer: warm paper with thin bamboo ribs, dark caps, and a
+   glow that brightens when the lantern is hovered or focused. */
+.lantern-body {
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 7px, rgb(138 106 31 / 0.22) 7px 8px),
+    radial-gradient(ellipse at 50% 45%, #fff3d6 0%, #f6d9a8 55%, #e7b97a 100%);
+  box-shadow:
+    0 0 18px 2px rgb(246 200 120 / 0.28),
+    inset 0 0 10px rgb(138 90 31 / 0.25);
+  transition: box-shadow 0.5s var(--ease-soft);
+}
+a:hover > .lantern-body,
+a:focus-visible > .lantern-body {
+  box-shadow:
+    0 0 30px 8px rgb(246 200 120 / 0.55),
+    inset 0 0 8px rgb(138 90 31 / 0.15);
+}
+
+/* The footer moon's wish: a star falling from beside it, and a note that comes and goes. */
+.moon-wish-star {
+  width: 150px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgb(255 251 235 / 0.95), rgb(255 251 235 / 0));
+  transform-origin: 0 50%;
+  animation: moon-wish-star 1.2s ease-out forwards;
+}
+@keyframes moon-wish-star {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-24deg) scaleX(0.2);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-300px, 135px) rotate(-24deg) scaleX(1);
+  }
+}
+.moon-wish-note {
+  animation: moon-wish-note 2.6s ease forwards;
+}
+@keyframes moon-wish-note {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  15%,
+  75% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* A slip of washi as the hero's main button: the finer deckle tear, and a shadow under it. */
+.washi-slip {
+  background-color: #fbf6ea;
+  filter: url(#washi-deckle-fine) drop-shadow(0 6px 12px rgb(28 23 51 / 0.35));
+}
+
+/* Washi tape under a header link: on hover or focus, and under the section in view. */
+.nav-tape {
+  scale: 0 1;
+  transition: scale 0.35s var(--ease-soft);
+}
+a:hover > .nav-tape,
+a:focus-visible > .nav-tape,
+a[aria-current] > .nav-tape {
+  scale: 1 1;
 }
 
 /* The 花城 seal stamps down when pressed (TalkingSeal sets data-stamp for a moment). */
@@ -460,8 +535,12 @@ html[data-time="night"] .castle-lamps {
     display: none;
   }
   .moon-petal,
-  .shooting-star {
+  .shooting-star,
+  .moon-wish-star {
     display: none;
+  }
+  .moon-wish-note {
+    animation: none;
   }
   *,
   *::before,

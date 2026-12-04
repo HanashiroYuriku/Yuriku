@@ -364,6 +364,10 @@ export const site: SiteContent = {
     ],
     copyright:
       "Hanashiro Yuriku. Illustrations and ornaments are original; please ask before reuse.",
+    wish: {
+      label: "Wish upon the moon",
+      note: { ja: "願い事を…", en: "make a wish" },
+    },
   },
 
   notFound: {

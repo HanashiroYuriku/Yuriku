@@ -170,6 +170,8 @@ export type SiteContent = {
     farewellTranslation: string;
     links: ExternalLink[];
     copyright: string;
+    /** Pressing the footer's crescent: a star falls and this note appears beside the moon. */
+    wish: { label: string; note: Speech };
   };
   /** The 404 page. */
   notFound: {
