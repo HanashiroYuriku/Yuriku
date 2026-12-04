@@ -103,6 +103,8 @@ export type UiCopy = {
     empty: string;
     /** Toggle that unfolds a project's feature list. */
     features: string;
+    /** The same toggle while the list is open. */
+    close: string;
     /** Toggle that unfolds the older projects; the count is added after it. */
     more: string;
   };

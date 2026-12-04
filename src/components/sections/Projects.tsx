@@ -98,6 +98,14 @@ export function Projects({ section, labels, opensInNewTab }: ProjectsProps) {
   );
 }
 
+/** Status pill colours, by the lower-cased status. Unknown statuses get the quiet style. */
+const STATUS_TONE: Record<string, string> = {
+  ongoing: "bg-jade/10 text-jade-deep ring-jade/35",
+  maintained: "bg-violet/10 text-violet ring-violet/35",
+  finished: "bg-gold/15 text-gold-deep ring-gold/50",
+};
+const QUIET_TONE = "bg-ink/5 text-ink-soft ring-ink/15";
+
 function ProjectCard({
   project,
   number,
@@ -109,26 +117,34 @@ function ProjectCard({
   labels: UiCopy["projects"];
   opensInNewTab: string;
 }) {
+  const hasFeatures = !!project.features?.length;
+  const hasLinks = !!project.links?.length;
+
   return (
     <Card as="article" interactive className="group flex h-full flex-col p-6 sm:p-7">
       <span
         aria-hidden="true"
         className="absolute top-0 left-6 h-1 w-12 rounded-b-full bg-linear-to-r from-gold to-horizon-gold"
       />
+
+      {/* number and status */}
       <div className="flex items-center justify-between gap-3">
         <span
           lang="ja"
           aria-hidden="true"
-          className="grid h-11 min-w-11 place-items-center rounded-md px-1.5 font-mincho text-xl font-bold text-violet ring-1 ring-violet/40 transition-colors duration-500 group-hover:bg-violet group-hover:text-jasmine"
+          className="grid h-10 min-w-10 place-items-center rounded-md px-1.5 font-mincho text-lg font-bold text-violet ring-1 ring-violet/35 transition-colors duration-500 group-hover:bg-violet group-hover:text-jasmine"
         >
           {number}
         </span>
-        {(project.date || project.status) && (
-          <p className="flex flex-wrap items-center justify-end gap-x-2 text-right text-xs tracking-[0.14em] text-ink-soft uppercase">
-            {project.date && <span>{project.date}</span>}
-            {project.date && project.status && <Jewel size={10} />}
-            {project.status && <span>{project.status}</span>}
-          </p>
+        {project.status && (
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ${
+              STATUS_TONE[project.status.toLowerCase()] ?? QUIET_TONE
+            }`}
+          >
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
+            {project.status}
+          </span>
         )}
       </div>
 
@@ -144,29 +160,27 @@ function ProjectCard({
         </div>
       )}
 
-      {project.category && (
-        <p className="mt-5 text-xs font-medium tracking-[0.2em] text-jade-deep uppercase">
-          {project.category}
+      {/* kind and date, name */}
+      {(project.category || project.date) && (
+        <p className="mt-5 text-xs tracking-[0.12em] text-ink-soft uppercase">
+          {project.category && <span className="text-jade-deep">{project.category}</span>}
+          {project.category && project.date && <span aria-hidden="true"> · </span>}
+          {project.date}
         </p>
       )}
-      <h3
-        className={`${project.category ? "mt-1" : "mt-5"} font-display text-2xl leading-snug text-twilight`}
-      >
+      <h3 className="mt-1.5 font-display text-[1.7rem] leading-tight text-twilight">
         {project.title}
-        {project.subtitle && (
-          <span className="block font-sans text-sm leading-normal text-ink-soft">
-            {project.subtitle}
-          </span>
-        )}
       </h3>
-      <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-soft">{project.summary}</p>
+      {project.subtitle && <p className="text-sm text-ink-soft">{project.subtitle}</p>}
+
+      <p className="mt-4 text-[0.95rem] leading-relaxed text-ink-soft">{project.summary}</p>
       {project.role && (
-        <p className="mt-4 text-sm text-ink">
+        <p className="mt-3 text-sm text-ink">
           <span className="text-jade-deep">{labels.role}</span> · {project.role}
         </p>
       )}
 
-      <ul aria-label={labels.tags} className="mt-4 flex flex-wrap gap-1.5">
+      <ul aria-label={labels.tags} className="mt-5 flex flex-wrap gap-1.5">
         {project.tags.map((tag) => (
           <li
             key={tag}
@@ -177,43 +191,66 @@ function ProjectCard({
         ))}
       </ul>
 
-      {project.features && project.features.length > 0 && (
-        <details className="group/feat mt-4 text-sm">
-          <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-medium text-violet transition hover:text-twilight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet [&::-webkit-details-marker]:hidden">
-            <span
-              aria-hidden="true"
-              className="text-xs transition-transform duration-300 group-open/feat:rotate-90"
-            >
-              ▸
-            </span>
-            {labels.features}
-            <span className="text-ink-soft">({project.features.length})</span>
-          </summary>
-          <ul className="mt-1 grid gap-1 border-l border-gold/40 pl-4 text-ink-soft">
-            {project.features.map((feature) => (
-              <li key={feature}>{feature}</li>
+      {/* footer: links on the left, the highlights toggle on the right */}
+      {(hasLinks || hasFeatures) && (
+        <div className="mt-auto flex items-center justify-between gap-4 pt-6">
+          <div className="flex flex-wrap gap-x-5">
+            {project.links?.map((link) => (
+              <a
+                key={link.href + link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative z-10 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-violet underline decoration-gold/50 underline-offset-4 transition hover:text-twilight hover:decoration-gold"
+              >
+                {link.label}
+                <span aria-hidden="true">↗</span>
+                <span className="sr-only"> ({opensInNewTab})</span>
+              </a>
             ))}
-          </ul>
-        </details>
-      )}
+          </div>
 
-      {((project.links && project.links.length > 0) || project.license) && (
-        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6">
-          {project.links?.map((link) => (
-            <a
-              key={link.href + link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-violet underline decoration-gold/50 underline-offset-4 transition hover:text-twilight hover:decoration-gold"
-            >
-              {link.label}
-              <span aria-hidden="true">↗</span>
-              <span className="sr-only"> ({opensInNewTab})</span>
-            </a>
-          ))}
-          {project.license && (
-            <span className="ml-auto text-xs text-ink-soft">{project.license}</span>
+          {hasFeatures && (
+            // The list opens as a sheet over this card only, so the cards beside it keep
+            // their height. The panel is positioned against the card (the nearest positioned
+            // ancestor); the toggle stays above it so it can close it again.
+            <details className="group/feat">
+              <summary className="relative z-10 inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-full border border-violet/30 bg-jasmine/70 px-3.5 text-sm font-medium text-violet transition select-none hover:border-violet/60 hover:bg-white [&::-webkit-details-marker]:hidden">
+                <span className="group-open/feat:hidden">
+                  {labels.features}{" "}
+                  <span className="text-ink-soft">({project.features!.length})</span>
+                </span>
+                <span className="hidden group-open/feat:inline">{labels.close}</span>
+                <span
+                  aria-hidden="true"
+                  className="text-base leading-none transition-transform duration-300 group-open/feat:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <div className="absolute inset-0 z-[5] flex flex-col overflow-y-auto bg-jasmine washi p-6 pb-24 sm:p-7 sm:pb-24">
+                <p className="flex items-baseline justify-between gap-3 border-b border-gold/30 pb-3">
+                  <span className="font-display text-xl text-twilight">
+                    {labels.features}
+                    <span className="text-ink-soft"> · {project.title}</span>
+                  </span>
+                  {project.license && (
+                    <span className="shrink-0 text-xs text-ink-soft">{project.license}</span>
+                  )}
+                </p>
+                <ul className="mt-3 grid gap-x-4 gap-y-1.5 text-sm leading-snug text-ink">
+                  {project.features!.map((feature) => (
+                    <li key={feature} className="flex gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-[0.4em] size-1.5 shrink-0 rotate-45 bg-violet/70"
+                      />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </details>
           )}
         </div>
       )}
