@@ -13,6 +13,7 @@ import type { MoonName, TimeOfDay } from "@/types/content";
 export type Tonight = {
   month: number; // 0–11
   day: number; // 1–31
+  weekday: number; // 0 Sunday … 6 Saturday
   time: TimeOfDay;
   phase: number; // 0 new … 0.5 full … 1
   moon: MoonName;
@@ -31,6 +32,7 @@ export function getTonight(): Tonight {
   cached = {
     month: now.getMonth(),
     day: now.getDate(),
+    weekday: now.getDay(),
     time: timeOfDay(now.getHours()),
     phase,
     moon: moonName(phase),
@@ -63,13 +65,4 @@ export function moonName(phase: number): MoonName {
   if (age < 17.5) return "izayoi";
   if (age < 24) return "kagen";
   return "ariake";
-}
-
-const DIGITS = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
-
-/** 4 → 四日, 10 → 十日, 21 → 二十一日: the day of the month in kanji. */
-export function dayInKanji(day: number): string {
-  const tens = Math.floor(day / 10);
-  const ones = day % 10;
-  return (tens > 1 ? DIGITS[tens] : "") + (tens ? "十" : "") + DIGITS[ones] + "日";
 }

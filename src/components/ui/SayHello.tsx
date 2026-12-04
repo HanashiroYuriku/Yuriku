@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { cn } from "@/lib/cn";
 import { speak, useSpeech } from "@/lib/speech";
 import type { Speech } from "@/types/content";
@@ -14,7 +15,16 @@ type SayHelloProps = {
   className?: string;
   /** Position of her speech bubble. */
   cardClassName?: string;
+  /**
+   * Said once per visit (per browser tab session), a moment after the page opens: her
+   * greeting, which also hints that things here answer when touched.
+   */
+  greeting?: Speech;
 };
+
+const GREET_AFTER_MS = 1800;
+const GREET_FOR_MS = 6500;
+const GREETED_KEY = "yuriku-greeted";
 
 /**
  * Yuriku's voice in the hero: an invisible button over her picture, and her speech bubble.
@@ -22,8 +32,24 @@ type SayHelloProps = {
  * something else made her talk, such as the moon. While she starts a line, `data-hop` is set
  * so CSS makes her bounce (see `.hero-figure` in globals.css).
  */
-export function SayHello({ label, speech, className, cardClassName }: SayHelloProps) {
+export function SayHello({ label, speech, className, cardClassName, greeting }: SayHelloProps) {
   const current = useSpeech();
+
+  // her greeting, once per visit; not if the visitor has already scrolled on, or if storage
+  // is unavailable (then she simply stays quiet rather than greeting on every page load)
+  useEffect(() => {
+    if (!greeting) return;
+    const timer = window.setTimeout(() => {
+      try {
+        if (sessionStorage.getItem(GREETED_KEY) !== null) return;
+        sessionStorage.setItem(GREETED_KEY, "1");
+      } catch {
+        return;
+      }
+      if (window.scrollY < window.innerHeight / 2) speak(greeting, undefined, GREET_FOR_MS);
+    }, GREET_AFTER_MS);
+    return () => window.clearTimeout(timer);
+  }, [greeting]);
 
   return (
     <>

@@ -37,13 +37,16 @@ function set(next: Partial<SpeechState>) {
   listeners.forEach((l) => l());
 }
 
-/** Make Yuriku say something, in the bubble at `at` (the hero by default). */
-export function speak(speech: Speech, at: string = HERO) {
+/**
+ * Make Yuriku say something, in the bubble at `at` (the hero by default), for `ms`
+ * milliseconds (longer lines, like her greeting, may stay a little longer).
+ */
+export function speak(speech: Speech, at: string = HERO, ms: number = SPEAK_MS) {
   window.clearTimeout(speakTimer);
   window.clearTimeout(bounceTimer);
   set({ speech, at, bouncing: true, id: state.id + 1 });
   bounceTimer = window.setTimeout(() => set({ bouncing: false }), BOUNCE_MS);
-  speakTimer = window.setTimeout(() => set({ speech: null }), SPEAK_MS);
+  speakTimer = window.setTimeout(() => set({ speech: null }), ms);
 }
 
 function subscribe(listener: () => void) {

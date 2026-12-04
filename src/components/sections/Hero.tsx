@@ -2,7 +2,7 @@ import Image from "next/image";
 import { JasmineVine } from "@/components/ornaments/JasmineVine";
 import { Moon } from "@/components/ornaments/Moon";
 import { MoonFavicon } from "@/components/ornaments/MoonFavicon";
-import { CastleCalendar } from "@/components/ui/CastleCalendar";
+import { Himekuri } from "@/components/ui/Himekuri";
 import { CrestTile } from "@/components/ornaments/CrestTile";
 import { Petals } from "@/components/ornaments/Petals";
 import { Skyline } from "@/components/ornaments/Skyline";
@@ -26,7 +26,7 @@ export function Hero({ name, hero }: HeroProps) {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="skip-offscreen relative isolate overflow-hidden pt-24 sky-dusk sm:pt-28"
+      className="relative isolate overflow-hidden pt-24 sky-dusk sm:pt-28"
     >
       <Stars className="h-[55%]" />
       <Petals className="z-20" />
@@ -34,9 +34,6 @@ export function Hero({ name, hero }: HeroProps) {
       <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-5 pb-[clamp(5rem,14vw,10rem)] sm:px-6 md:grid-cols-[1.05fr_0.95fr] md:gap-8 lg:min-h-[calc(100svh-7rem)]">
         {/* ── text ─────────────────────────────────────────────── */}
         <div className="text-center md:text-left">
-          {/* today at the castle, from the visitor's own clock, like the date atop a letter;
-              up here the sky is dark enough for its small text at every width */}
-          <CastleCalendar calendar={hero.calendar} className="mb-5" />
           <p className="flex animate-rise flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-medium tracking-[0.25em] text-horizon-gold uppercase sm:text-sm md:justify-start">
             <span lang="ja" className="font-mincho tracking-[0.3em]">
               {hero.eyebrow.ja}
@@ -84,6 +81,11 @@ export function Hero({ name, hero }: HeroProps) {
             fullMoonNote={moon.fullMoon}
             harvestMoonNote={moon.harvestMoon}
           />
+          {/* and today's page, hanging in the window's other upper corner (日めくり) */}
+          <Himekuri
+            calendar={hero.calendar}
+            className="absolute top-[12%] -right-[8%] z-10 w-[4.5rem] md:top-[14%] md:-right-[6%] md:w-20 lg:-right-[24%]"
+          />
           <div className="motion-safe:animate-float">
             <figure className="hero-figure relative aspect-[3/4.35]">
               {/* outer gold trim */}
@@ -112,6 +114,7 @@ export function Hero({ name, hero }: HeroProps) {
               <SayHello
                 label={hello.label}
                 speech={hello.speech}
+                greeting={hero.greeting}
                 className="absolute inset-x-[16%] -top-[9%] bottom-0 rounded-t-full"
                 cardClassName="absolute bottom-[91%] left-[16%] max-w-[15rem] md:left-[30%] md:max-w-[17rem] lg:left-[66%]"
               />

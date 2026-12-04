@@ -139,6 +139,22 @@ export const site: SiteContent = {
         { ja: "霜月", en: "November" },
         { ja: "師走", en: "December" },
       ],
+      weekdays: [
+        { ja: "日曜日", en: "Sunday" },
+        { ja: "月曜日", en: "Monday" },
+        { ja: "火曜日", en: "Tuesday" },
+        { ja: "水曜日", en: "Wednesday" },
+        { ja: "木曜日", en: "Thursday" },
+        { ja: "金曜日", en: "Friday" },
+        { ja: "土曜日", en: "Saturday" },
+      ],
+      tear: {
+        label: "Tear off today's page",
+        speech: {
+          ja: "ちょっと！まだ今日だよ〜笑",
+          en: "Hey! It's still today, silly~ lol",
+        },
+      },
       times: {
         asa: { ja: "朝", en: "morning" },
         hiru: { ja: "昼", en: "daytime" },
@@ -160,6 +176,10 @@ export const site: SiteContent = {
     hello: {
       label: "Say hi to Yuriku",
       speech: { ja: "やっほー、ゆりくだよ！", en: "Yahoo~! It's me, Yuriku!" },
+    },
+    greeting: {
+      ja: "いらっしゃい！いろいろ触ってみてね〜",
+      en: "Welcome! Go on, poke around~",
     },
   },
 

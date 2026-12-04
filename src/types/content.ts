@@ -162,14 +162,23 @@ export type SiteContent = {
     /** Pressing Yuriku in the window. */
     hello: Talkative;
     /**
-     * The castle's calendar line under the buttons: today's date in the old month names, the
-     * hour in words and the moon's name, all from the visitor's own clock (lib/tonight).
+     * What she says once per visit, soon after the page opens: a hint that things here answer
+     * when touched.
+     */
+    greeting: Speech;
+    /**
+     * The tear-off day calendar (日めくり) hanging beside the window: the old month name, the
+     * day, the weekday, the hour in words and the moon's name, from the visitor's own clock
+     * (lib/tonight). `tear` is pressing it: the page tears away, and she has a word about it.
      */
     calendar: {
       /** 睦月 … 師走, January first. */
       months: Speech[];
+      /** 日曜日 … 土曜日, Sunday first. */
+      weekdays: Speech[];
       times: Record<TimeOfDay, Speech>;
       moons: Record<MoonName, Speech>;
+      tear: Talkative;
     };
   };
   nameMeaning: SectionCopy & { parts: NamePart[] };
