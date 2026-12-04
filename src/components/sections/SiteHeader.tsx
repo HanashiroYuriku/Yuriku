@@ -1,21 +1,22 @@
 import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
-import type { NavItem } from "@/types/content";
+import type { NavItem, UiCopy } from "@/types/content";
 
 type SiteHeaderProps = {
   name: string;
   nameKanji: string;
   nav: NavItem[];
+  ui: Pick<UiCopy, "skipToContent" | "navLabel">;
 };
 
 /** Slim fixed header: crest and name on the left, in-page anchors on the right. */
-export function SiteHeader({ name, nameKanji, nav }: SiteHeaderProps) {
+export function SiteHeader({ name, nameKanji, nav, ui }: SiteHeaderProps) {
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-gold/20 bg-twilight/75 backdrop-blur-md supports-[backdrop-filter]:bg-twilight/60">
       <a
         href="#main"
         className="sr-only rounded-full bg-jasmine px-4 py-2 text-sm text-twilight focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
       >
-        Skip to content
+        {ui.skipToContent}
       </a>
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6">
         <a href="#top" className="group flex min-h-11 items-center gap-2.5 text-jasmine">
@@ -33,7 +34,7 @@ export function SiteHeader({ name, nameKanji, nav }: SiteHeaderProps) {
             </span>
           </span>
         </a>
-        <nav aria-label="Sections">
+        <nav aria-label={ui.navLabel}>
           <ul className="flex items-center gap-0.5 sm:gap-2">
             {nav.map((item) => (
               <li key={item.href}>

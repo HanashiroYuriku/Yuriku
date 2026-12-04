@@ -60,7 +60,24 @@ export type SectionCopy = {
   intro?: string;
 };
 
+/** Small interface strings (buttons, labels for assistive tech). */
+export type UiCopy = {
+  skipToContent: string;
+  navLabel: string;
+  opensInNewTab: string;
+  lightbox: {
+    dialogLabel: string;
+    close: string;
+    previous: string;
+    next: string;
+    /** e.g. "{current} of {total}" */
+    counter: string;
+    open: string;
+  };
+};
+
 export type SiteContent = {
+  ui: UiCopy;
   meta: {
     title: string;
     description: string;

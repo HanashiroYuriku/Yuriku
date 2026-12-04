@@ -54,6 +54,20 @@ const illustrations = {
 } satisfies Record<string, SiteContent["gallery"]["items"][number]>;
 
 export const site: SiteContent = {
+  ui: {
+    skipToContent: "Skip to content",
+    navLabel: "Sections",
+    opensInNewTab: "opens in a new tab",
+    lightbox: {
+      dialogLabel: "Illustration viewer",
+      close: "Close",
+      previous: "Previous illustration",
+      next: "Next illustration",
+      counter: "{current} of {total}",
+      open: "View larger",
+    },
+  },
+
   meta: {
     title: "Hanashiro Yuriku · 花城優莉玖",
     description:
