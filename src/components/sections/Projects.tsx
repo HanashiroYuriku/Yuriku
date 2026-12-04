@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import { JasmineVine } from "@/components/ornaments/JasmineVine";
 import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
+import { Seal } from "@/components/ui/Seal";
 import { WashiSheet } from "@/components/ui/WashiSheet";
 import { cn } from "@/lib/cn";
 import { Reveal } from "@/components/ui/Reveal";
@@ -283,47 +284,54 @@ function ProjectCard({
         </ul>
       </div>
 
-      {hasFeatures && (
-        // The highlights are written on this same sheet: while they are open the card's notes
-        // above are set aside, so nothing is stacked on the paper and the cards beside keep
-        // their height. The panel is positioned against the card (the nearest positioned
-        // ancestor); the toggle stays above it so it can close it again, and the list scrolls
-        // in its own box that ends above the toggle, so the two never overlap.
-        <details className="group/feat mt-auto pt-4">
-          <summary className="relative z-10 ml-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 px-1 font-hand text-base text-violet transition select-none hover:text-twilight [&::-webkit-details-marker]:hidden">
-            <span className="group-open/feat:hidden">
-              {labels.features} <span className="text-ink-soft">({project.features!.length})</span>
-            </span>
-            <span className="hidden group-open/feat:inline">{labels.close}</span>
-            <span
-              aria-hidden="true"
-              className="text-base leading-none transition-transform duration-300 group-open/feat:rotate-45"
-            >
-              +
-            </span>
-          </summary>
-          <div className="absolute inset-0 z-[5] flex animate-rise flex-col px-6 pt-8 pb-20 sm:px-7 sm:pt-9">
-            <p className="flex flex-col gap-0.5 border-b border-dashed border-gold/50 pb-3">
-              <span className="font-hand text-xl text-twilight">
-                {labels.features}
-                <span className="text-ink-soft"> · {project.title}</span>
+      {/* the foot of the sheet: signed with the 花城 seal (落款), and the highlights toggle */}
+      <div className="mt-auto flex items-end justify-between gap-3 pt-5">
+        <Seal size={38} className="relative z-10 -rotate-6 opacity-90" />
+        {hasFeatures && (
+          // The highlights are written on this same sheet: while they are open the card's notes
+          // above are set aside, so nothing is stacked on the paper and the cards beside keep
+          // their height. The panel is positioned against the card (the nearest positioned
+          // ancestor); the toggle stays above it so it can close it again, and the list scrolls
+          // in its own box that ends above the toggle, so the two never overlap.
+          <details className="group/feat">
+            <summary className="relative z-10 ml-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 px-1 font-hand text-base text-violet transition select-none hover:text-twilight [&::-webkit-details-marker]:hidden">
+              <span className="group-open/feat:hidden">
+                {labels.features}{" "}
+                <span className="text-ink-soft">({project.features!.length})</span>
               </span>
-              {project.license && <span className="text-xs text-ink-soft">{project.license}</span>}
-            </p>
-            <ul className="mt-3 grid min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-lavender)_transparent] content-start gap-y-1.5 overflow-y-auto pr-2 text-sm leading-snug text-ink">
-              {project.features!.map((feature) => (
-                <li key={feature} className="flex gap-2.5">
-                  <span
-                    aria-hidden="true"
-                    className="mt-[0.4em] size-1.5 shrink-0 rotate-45 bg-violet/70"
-                  />
-                  {feature}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </details>
-      )}
+              <span className="hidden group-open/feat:inline">{labels.close}</span>
+              <span
+                aria-hidden="true"
+                className="text-base leading-none transition-transform duration-300 group-open/feat:rotate-45"
+              >
+                +
+              </span>
+            </summary>
+            <div className="absolute inset-0 z-[5] flex animate-rise flex-col px-6 pt-8 pb-20 sm:px-7 sm:pt-9">
+              <p className="flex flex-col gap-0.5 border-b border-dashed border-gold/50 pb-3">
+                <span className="font-hand text-xl text-twilight">
+                  {labels.features}
+                  <span className="text-ink-soft"> · {project.title}</span>
+                </span>
+                {project.license && (
+                  <span className="text-xs text-ink-soft">{project.license}</span>
+                )}
+              </p>
+              <ul className="mt-3 grid min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-lavender)_transparent] content-start gap-y-1.5 overflow-y-auto pr-2 text-sm leading-snug text-ink">
+                {project.features!.map((feature) => (
+                  <li key={feature} className="flex gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="mt-[0.4em] size-1.5 shrink-0 rotate-45 bg-violet/70"
+                    />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        )}
+      </div>
     </WashiSheet>
   );
 }
