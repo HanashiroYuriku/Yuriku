@@ -16,6 +16,7 @@ import type { Illustration, SiteContent } from "@/types/content";
 import doublePeace from "../../public/images/yuriku/double-peace.webp";
 import expressions from "../../public/images/yuriku/expressions.webp";
 import fullBody from "../../public/images/yuriku/full-body.webp";
+import peaceHandOnHipCutout from "../../public/images/yuriku/peace-hand-on-hip-cutout.webp";
 import peaceHandOnHip from "../../public/images/yuriku/peace-hand-on-hip.webp";
 import portrait from "../../public/images/yuriku/portrait.webp";
 
@@ -45,6 +46,13 @@ const illustrations = {
     id: "peace-hand-on-hip",
     src: peaceHandOnHip,
     alt: "Yuriku from the thighs up with one hand on her hip and a peace sign by her right eye, calm expression.",
+    caption: "Peace, but composed",
+  },
+  // Transparent cut-out of peace-hand-on-hip (made with `npm run cutout`), for the hero.
+  peaceHandOnHipCutout: {
+    id: "peace-hand-on-hip-cutout",
+    src: peaceHandOnHipCutout,
+    alt: "Yuriku from the thighs up with one hand on her hip and a peace sign by her right eye, calm expression; silver hair, a pale-blue cardigan over a white T-shirt and a light cargo skirt.",
     caption: "Peace, but composed",
   },
   expressions: {
@@ -91,7 +99,7 @@ export const site: SiteContent = {
   hero: {
     eyebrow: { ja: "花城の夕暮れ", en: "Flower Castle at Dusk" },
     tagline: "Writes quiet backends by day; gathers jasmine when the sky turns violet.",
-    illustration: illustrations.fullBody,
+    illustration: illustrations.peaceHandOnHipCutout,
     primaryCta: { label: "See the projects", href: "#projects" },
     secondaryCta: { label: "Meet Yuriku", href: "#profile" },
   },

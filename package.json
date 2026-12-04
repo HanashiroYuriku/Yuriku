@@ -10,7 +10,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "og:portrait": "node scripts/make-og-portrait.mjs",
-    "fonts:jp": "node scripts/subset-jp-font.mjs"
+    "fonts:jp": "node scripts/subset-jp-font.mjs",
+    "cutout": "node scripts/make-cutout.mjs"
   },
   "dependencies": {
     "next": "16.5.0",

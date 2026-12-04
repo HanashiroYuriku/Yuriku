@@ -70,29 +70,35 @@ export function Hero({ name, hero }: HeroProps) {
         {/* ── arched castle window ─────────────────────────────── */}
         <div className="relative mx-auto w-[min(80vw,22rem)] animate-rise [animation-delay:200ms] lg:w-[25rem]">
           <div className="motion-safe:animate-float">
-            <figure className="relative">
+            <figure className="relative aspect-[3/4.35]">
               {/* outer gold trim */}
               <div
                 className="absolute -inset-2.5 rounded-(--radius-arch) border border-gold/70"
                 aria-hidden="true"
               />
-              <div className="relative isolate aspect-[3/4.35] overflow-hidden rounded-(--radius-arch) bg-linear-to-b from-mist via-jasmine to-[#f8e6ea] shadow-[0_30px_60px_-20px_rgb(28_23_51/0.6)] ring-2 ring-gold">
-                <Image
-                  src={illustration.src}
-                  alt={illustration.alt}
-                  placeholder="blur"
-                  preload
-                  sizes="(min-width: 1024px) 400px, (min-width: 768px) 352px, 80vw"
-                  className="absolute inset-x-0 bottom-0 h-[92%] w-full object-contain object-bottom mix-blend-multiply"
-                />
+              {/* the window itself: paper and soft dusk light, clipped to the arch */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 overflow-hidden rounded-(--radius-arch) bg-linear-to-b from-lavender/60 via-mist to-[#f8e6ea] shadow-[0_30px_60px_-20px_rgb(28_23_51/0.6)] ring-2 ring-gold"
+              >
+                <div className="absolute inset-x-[10%] top-[18%] h-[60%] rounded-full bg-[radial-gradient(closest-side,rgb(246_217_168/0.55),transparent)]" />
               </div>
+              {/* Yuriku steps out of the window: the cut-out rises above the arch */}
+              <Image
+                src={illustration.src}
+                alt={illustration.alt}
+                placeholder="blur"
+                preload
+                sizes="(min-width: 1024px) 420px, (min-width: 768px) 370px, 84vw"
+                className="absolute bottom-0 left-1/2 h-[109%] w-auto max-w-none -translate-x-1/2 drop-shadow-[0_12px_22px_rgb(28_23_51/0.35)]"
+              />
               <figcaption className="sr-only">{illustration.caption}</figcaption>
             </figure>
-            {/* keystone jewel and jasmine sprigs */}
+            {/* jewel set into the window sill, and jasmine sprigs */}
             <Jewel
               size={34}
               shimmer
-              className="absolute -top-[1.35rem] left-1/2 -translate-x-1/2 drop-shadow-[0_2px_6px_rgb(28_23_51/0.4)]"
+              className="absolute -bottom-[1.6rem] left-1/2 -translate-x-1/2 drop-shadow-[0_2px_6px_rgb(28_23_51/0.4)]"
             />
             <Jasmine
               size={58}
