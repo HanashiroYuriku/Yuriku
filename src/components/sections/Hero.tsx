@@ -100,11 +100,12 @@ export function Hero({ name, hero }: HeroProps) {
               >
                 <div className="absolute inset-x-[10%] top-[18%] h-[60%] rounded-full bg-[radial-gradient(closest-side,rgb(246_217_168/0.55),transparent)]" />
               </div>
-              {/* Yuriku steps out of the window: the cut-out rises above the arch */}
+              {/* Yuriku steps out of the window: the cut-out rises above the arch.
+                  No blur placeholder: Next's blur SVG forces alpha to opaque, so a
+                  transparent cut-out would flash as a pale box until it loads. */}
               <Image
                 src={illustration.src}
                 alt={illustration.alt}
-                placeholder="blur"
                 preload
                 sizes="(min-width: 1024px) 420px, (min-width: 768px) 370px, 84vw"
                 className="hero-cutout pointer-events-none absolute bottom-0 left-1/2 h-[109%] w-auto max-w-none -translate-x-1/2 drop-shadow-[0_12px_22px_rgb(28_23_51/0.35)]"
