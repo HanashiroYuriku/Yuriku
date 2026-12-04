@@ -22,7 +22,7 @@ const tones: Record<NameMotif, { wash: string; scene: string }> = {
   castle: { wash: "from-violet/14", scene: "text-violet/16" },
   grace: { wash: "from-horizon-pink/40", scene: "text-[#a77fae]/22" },
   jasmine: { wash: "from-jade-light/18", scene: "text-jade/16" },
-  jewel: { wash: "from-amethyst-light/30", scene: "text-amethyst/14" },
+  jewel: { wash: "from-amethyst-light/40", scene: "text-amethyst/24" },
 };
 
 /** 名の由来: one card per part of the name. */
