@@ -1,4 +1,5 @@
 import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
+import { NavList } from "@/components/ui/NavList";
 import type { NavItem, UiCopy } from "@/types/content";
 
 type SiteHeaderProps = {
@@ -36,24 +37,7 @@ export function SiteHeader({ name, nameKanji, nav, ui }: SiteHeaderProps) {
           </span>
         </a>
         <nav aria-label={ui.navLabel}>
-          <ul className="flex items-center gap-0.5 sm:gap-2">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="group flex min-h-11 min-w-11 flex-col items-center justify-center rounded-lg px-2 text-jasmine/85 transition-colors hover:text-jasmine sm:px-3"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="font-mincho text-[0.65rem] leading-none text-gold transition-transform group-hover:-translate-y-0.5"
-                  >
-                    {item.kanji}
-                  </span>
-                  <span className="mt-1 text-xs tracking-wide sm:text-sm">{item.label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <NavList nav={nav} />
         </nav>
       </div>
     </header>
