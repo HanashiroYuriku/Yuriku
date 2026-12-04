@@ -14,7 +14,7 @@ type SectionHeadingProps = {
   className?: string;
 };
 
-/** Eyebrow, h2 and a gold rule with a jade jewel, over a large faint kanji. */
+/** Eyebrow, h2 and a gold rule with an amethyst jewel, over a large faint kanji. */
 export function SectionHeading({
   id,
   kanji,

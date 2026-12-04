@@ -10,8 +10,8 @@ type JewelProps = Omit<SVGProps<SVGSVGElement>, "color"> & {
 };
 
 /**
- * A small faceted jade jewel (玖) seen from above: a hexagonal table surrounded by six
- * triangular facets in three tones of jade, with an optional moving glint.
+ * A small faceted amethyst jewel (玖) seen from above: a hexagonal table surrounded by six
+ * triangular facets in three tones of violet, with an optional moving glint.
  */
 export function Jewel({ size = 20, shimmer = false, ...rest }: JewelProps) {
   const id = useId().replace(/:/g, "");
@@ -28,12 +28,12 @@ export function Jewel({ size = 20, shimmer = false, ...rest }: JewelProps) {
   ];
   const inner = outer.map(([x, y]) => [x * 0.48, y * 0.48]);
   const tones = [
-    "var(--color-jade-light)",
-    "var(--color-jade)",
-    "var(--color-jade-deep)",
-    "var(--color-jade-deep)",
-    "var(--color-jade)",
-    "var(--color-jade-light)",
+    "var(--color-amethyst-light)",
+    "var(--color-amethyst)",
+    "var(--color-amethyst-deep)",
+    "var(--color-amethyst-deep)",
+    "var(--color-amethyst)",
+    "var(--color-amethyst-light)",
   ];
   const pts = (p: number[][]) => p.map(([x, y]) => `${x},${y}`).join(" ");
 
@@ -62,7 +62,7 @@ export function Jewel({ size = 20, shimmer = false, ...rest }: JewelProps) {
           <polygon key={i} points={pts([p, q, inner[(i + 1) % 6], inner[i]])} fill={tones[i]} />
         );
       })}
-      <polygon points={pts(inner)} fill="var(--color-jade-light)" />
+      <polygon points={pts(inner)} fill="var(--color-amethyst-light)" />
       <polygon points={pts(inner.slice(0, 3).concat([[0, 0]]))} fill="#fff" opacity={0.28} />
       <polygon
         points={pts(outer)}
