@@ -165,9 +165,7 @@ function StatusStamp({ status, kanji }: { status: string; kanji?: string }) {
           </span>
         </span>
       )}
-      <span className="text-[0.62rem] font-semibold tracking-[0.16em] text-ink-soft uppercase">
-        {status}
-      </span>
+      <span className="text-xs text-ink-soft">{status}</span>
     </span>
   );
 }
@@ -237,7 +235,7 @@ function ProjectCard({
 
         {/* kind and date, name, links */}
         {(project.category || project.date) && (
-          <p className="mt-4 text-xs tracking-[0.12em] text-ink-soft uppercase">
+          <p className="mt-4 text-xs text-ink-soft">
             {project.category && <span className="text-jade-deep">{project.category}</span>}
             {project.category && project.date && <span aria-hidden="true"> · </span>}
             {project.date}
@@ -255,7 +253,7 @@ function ProjectCard({
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-violet underline decoration-gold/60 decoration-wavy underline-offset-4 transition hover:text-twilight hover:decoration-gold"
+                className="inline-flex min-h-11 items-center gap-1.5 font-hand text-base text-violet underline decoration-gold/60 decoration-wavy underline-offset-4 transition hover:text-twilight hover:decoration-gold"
               >
                 {link.label}
                 <span aria-hidden="true">↗</span>

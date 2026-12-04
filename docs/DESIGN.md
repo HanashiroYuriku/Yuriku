@@ -88,6 +88,11 @@ Rules of thumb: paper things **tilt a little** (`rotate-(--tilt)`) and **straigh
 hover**; nothing on paper has a hard drop shadow or rounded-full pill shape; links on paper
 get a **wavy underline**, not a solid one.
 
+On a paper card there are only **two voices**: handwriting (`font-hand`) for what Yuriku
+wrote, meaning the title and the actions (Repository, Highlights), and plain Inter in sentence
+case for the typed facts (kind and date, subtitle, summary, tags, the word under a stamp).
+Kanji stay in Mincho. No tracked uppercase on cards; that style belongs to section eyebrows.
+
 ## Motion
 
 - CSS only, and only `transform` and `opacity`, so it stays cheap.
