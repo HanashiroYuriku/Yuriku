@@ -27,36 +27,72 @@ function breakable(address: string) {
 /** A long bamboo leaf pointing along +x from the origin. */
 const LEAF = "M0 0C14 -6 40 -6 62 0C40 5 14 5 0 0Z";
 
-/** The bamboo branch the tanzaku hang from: a curving stalk with nodes and tufts of leaves. */
-function Bamboo({ className }: { className?: string }) {
-  const leaves: Array<[number, number, number, number]> = [
-    [34, 36, 160, 1],
-    [30, 38, 196, 0.85],
-    [40, 34, 138, 0.75],
-    [604, 38, 24, -1],
-    [608, 40, -14, -0.85],
-    [598, 36, 48, -0.7],
-    [318, 26, -28, 0.7],
-    [324, 26, -150, 0.6],
+/** Width of the bamboo drawing; it is cut to the screen's width, from the middle out. */
+const BAMBOO_W = 1600;
+
+/** The top edge of the stalk at x: the same gentle curve as the stalk's path. */
+function stalkTop(x: number) {
+  const t = x / BAMBOO_W;
+  return (1 - t) ** 2 * 30 + 2 * t * (1 - t) * 14 + t ** 2 * 34;
+}
+
+/** A tuft of leaves at x: a full spray near the ends, a small pair along the stalk. */
+function tuft(
+  x: number,
+  kind: "left" | "right" | "small",
+): Array<[number, number, number, number]> {
+  const y = stalkTop(x);
+  if (kind === "left")
+    return [
+      [x, y + 6, 160, 1],
+      [x - 4, y + 8, 196, 0.85],
+      [x + 6, y + 4, 138, 0.75],
+    ];
+  if (kind === "right")
+    return [
+      [x, y + 6, 24, -1],
+      [x + 4, y + 8, -14, -0.85],
+      [x - 6, y + 4, 48, -0.7],
+    ];
+  return [
+    [x - 3, y + 2, -28, 0.7],
+    [x + 3, y + 2, -150, 0.6],
   ];
+}
+
+/**
+ * The bamboo branch the tanzaku hang from, across the whole width of the screen: a curving
+ * stalk with nodes and tufts of leaves. Drawn long and cut to the screen from the middle, so
+ * a phone sees the middle tuft and a wide screen sees the sprays near both ends.
+ */
+function Bamboo({ className }: { className?: string }) {
+  const leaves = [
+    ...tuft(150, "left"),
+    ...tuft(480, "small"),
+    ...tuft(800, "small"),
+    ...tuft(1120, "small"),
+    ...tuft(1450, "right"),
+  ];
+  const nodes = [130, 260, 390, 540, 660, 940, 1060, 1210, 1340, 1470];
   return (
-    <svg viewBox="0 0 640 70" aria-hidden="true" focusable="false" className={className}>
-      <path d="M0 30Q320 16 640 34L640 43Q320 26 0 39Z" fill="var(--color-jade)" />
+    <svg
+      viewBox={`0 0 ${BAMBOO_W} 70`}
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <path d="M0 30Q800 14 1600 34L1600 43Q800 24 0 39Z" fill="var(--color-jade)" />
       <path
-        d="M0 32Q320 18 640 36"
+        d="M0 32Q800 16 1600 36"
         fill="none"
         stroke="var(--color-jade-light)"
         strokeWidth={1.5}
         strokeOpacity={0.8}
       />
       <g stroke="#24564b" strokeWidth={2.4} strokeLinecap="round">
-        {[
-          [120, 25],
-          [250, 22],
-          [390, 23],
-          [520, 27],
-        ].map(([x, y]) => (
-          <path key={x} d={`M${x} ${y}v10`} />
+        {nodes.map((x) => (
+          <path key={x} d={`M${x} ${(stalkTop(x) - 1).toFixed(1)}v10`} />
         ))}
       </g>
       {leaves.map(([x, y, r, s], i) => (
@@ -82,7 +118,7 @@ export function Works({ section, opensInNewTab }: WorksProps) {
       {/* dusk deepening from paper into evening */}
       <div aria-hidden="true" className="dusk-fall h-80 sm:h-[30rem]" />
       {/* and on into night, meeting the footer's colour at the bottom */}
-      <div className="relative overflow-hidden bg-linear-to-b from-dusk via-twilight to-night px-5 pt-16 pb-24 sm:px-6 sm:pb-32">
+      <div className="skip-offscreen relative overflow-hidden bg-linear-to-b from-dusk via-twilight to-night px-5 pt-16 pb-24 sm:px-6 sm:pb-32">
         <Stars className="opacity-60" />
         <SectionHeading
           id={headingId}
@@ -93,7 +129,7 @@ export function Works({ section, opensInNewTab }: WorksProps) {
           tone="dusk"
         />
         <ul className="relative mx-auto mt-16 flex max-w-2xl flex-wrap items-start justify-center gap-x-4 gap-y-14 sm:gap-x-16">
-          <Bamboo className="pointer-events-none absolute -top-6 left-1/2 w-[min(40rem,112%)] -translate-x-1/2" />
+          <Bamboo className="pointer-events-none absolute -top-6 left-1/2 h-[70px] w-screen -translate-x-1/2" />
           {section.links.map((link, i) => (
             <Reveal as="li" key={link.href} delay={i * 120}>
               <div
