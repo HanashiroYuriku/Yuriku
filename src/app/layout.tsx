@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter, Noto_Serif_JP } from "next/font/google";
 import { site } from "@/content/site";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -24,11 +25,6 @@ const notoSerifJp = Noto_Serif_JP({
   preload: false,
   display: "swap",
 });
-
-/** On Vercel, use the real production domain automatically; elsewhere fall back to content. */
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : site.meta.url;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
