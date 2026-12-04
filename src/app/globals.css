@@ -300,36 +300,28 @@
     transform: scale(0.94);
   }
 }
-/* The cloud drifts to and fro across the moon; its wisps each drift at their own pace too,
-   so they slide past one another instead of moving as one block. */
-.moon-cloud {
-  animation: moon-cloud 12s ease-in-out infinite alternate;
-}
-@keyframes moon-cloud {
-  from {
-    transform: translateX(-11%);
-  }
-  to {
-    transform: translateX(11%);
-  }
-}
+/* Each wisp of cloud drifts to and fro across the moon on its own: different distances,
+   paces and directions, so they slide past one another rather than moving as one. */
 .moon-cloud path {
   transform-box: fill-box;
-  animation: moon-wisp 7s ease-in-out infinite alternate;
+  animation: moon-wisp 10s ease-in-out infinite alternate;
 }
 .moon-cloud path:nth-child(2) {
-  animation-duration: 9s;
+  --wisp: 18%;
+  animation-duration: 13s;
   animation-direction: alternate-reverse;
 }
 .moon-cloud path:nth-child(3) {
-  animation-duration: 5.5s;
+  --wisp: 30%;
+  animation-duration: 8s;
+  animation-delay: -3s;
 }
 @keyframes moon-wisp {
   from {
-    transform: translateX(-8%);
+    transform: translateX(calc(var(--wisp, 14%) * -1));
   }
   to {
-    transform: translateX(8%);
+    transform: translateX(var(--wisp, 14%));
   }
 }
 
@@ -547,21 +539,10 @@
   }
 }
 /*
- * The red string of fate (赤い糸): tied to Yuriku's little finger in the hero, it runs down
- * the page's edge to the lanterns in the footer (RedThread.tsx). Her end draws itself in
- * once she has risen; the rest is drawn as the visitor scrolls. Tugging it (pressing the
- * knot sets html[data-tug]) sends a soft glow along the whole string.
+ * The red string of fate (赤い糸): tied in a knot under the crest on the window sill, it runs
+ * down the page's edge to the lanterns in the footer (RedThread.tsx), drawn as the visitor
+ * scrolls. Tugging it (pressing the knot sets html[data-tug]) sends a soft glow along it.
  */
-.thread-local {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: thread-draw 1.4s var(--ease-soft) 1.2s forwards;
-}
-@keyframes thread-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
 .thread-glow {
   opacity: 0;
 }
@@ -802,10 +783,6 @@ html[data-season="tanabata"] .tanzaku {
   }
   .moon-wish-note {
     animation: none;
-  }
-  .thread-local {
-    animation: none;
-    stroke-dashoffset: 0;
   }
   *,
   *::before,

@@ -167,8 +167,8 @@ export type SiteContent = {
      */
     greeting: Speech;
     /**
-     * The red string of fate (運命の赤い糸) tied to her little finger, which runs down the
-     * whole page to the lanterns in the footer. Pressing the knot tugs it.
+     * The red string of fate (運命の赤い糸), knotted under the crest on her window sill, which
+     * runs down the whole page to the lanterns in the footer. Pressing the knot tugs it.
      */
     thread: Talkative;
     /**

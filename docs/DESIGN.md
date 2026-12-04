@@ -49,8 +49,9 @@ be reused.
   `gold` (crests, rules; small text on paper: `gold-deep`).
 - **`seal`** red is **only** for the 花城 seal and the "finished" stamp. Do not use it as a
   general accent.
-- **`thread`** is the red string of fate (運命の赤い糸), a brighter scarlet than the seal: the
-  string tied to Yuriku's little finger that runs down the page's left margin to a bow beside
+- **`thread`** is the red string of fate (運命の赤い糸), a brighter scarlet than the seal: a
+  twisted cord (dark edge, red core, light strands) knotted under the crest on Yuriku's
+  window sill, which runs down the page's left margin to a bow beside
   the footer lanterns (`RedThread.tsx`), and every string something hangs on (the day
   calendar, the tanzaku, the lanterns). Use it for strings only.
 

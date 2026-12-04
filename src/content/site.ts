@@ -182,7 +182,7 @@ export const site: SiteContent = {
       en: "Welcome! Go on, poke around~",
     },
     thread: {
-      label: "Tug the red string on her little finger",
+      label: "Tug the red string under the crest",
       speech: {
         ja: "運命の赤い糸…なんてね、笑",
         en: "The red string of fate… just kidding, lol",
