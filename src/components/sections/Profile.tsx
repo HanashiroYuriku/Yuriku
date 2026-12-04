@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
 import { JasmineVine } from "@/components/ornaments/JasmineVine";
-import { Card } from "@/components/ui/Card";
+import { WashiSheet } from "@/components/ui/WashiSheet";
 import { Reveal } from "@/components/ui/Reveal";
 import { JaPhrases } from "@/components/ui/JaPhrases";
 import { TalkingSeal } from "@/components/ui/TalkingSeal";
@@ -44,7 +44,7 @@ export function Profile({
       />
 
       <Reveal className="mx-auto mt-14 max-w-5xl">
-        <Card className="grid items-center gap-10 p-6 sm:p-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <WashiSheet className="grid items-center gap-10 p-7 sm:p-11 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           {/* round moon window */}
           <figure className="relative mx-auto w-full max-w-[19rem]">
             <div
@@ -111,7 +111,7 @@ export function Profile({
               </div>
             </figure>
           </div>
-        </Card>
+        </WashiSheet>
       </Reveal>
     </section>
   );

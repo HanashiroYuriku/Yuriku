@@ -242,6 +242,27 @@
   }
 }
 
+/* A sheet of handmade washi (WashiSheet): unbleached colour, long visible fibres, edges a
+   shade darker, and a torn deckle edge from the SVG filter, with the shadow following it. */
+.washi-sheet {
+  background-color: #f8f3e8;
+  filter: url(#washi-deckle) drop-shadow(0 1px 1px rgb(43 36 24 / 0.08))
+    drop-shadow(0 14px 22px rgb(43 35 80 / 0.16));
+}
+.washi-sheet::before,
+.washi-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.washi-sheet::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380' fill='none' stroke='%23a08a64' stroke-linecap='round'%3E%3Cg stroke-opacity='0.16' stroke-width='0.5'%3E%3Cpath d='M12 40c30 6 52-10 84 2'/%3E%3Cpath d='M150 22c18 22 40 26 70 20'/%3E%3Cpath d='M300 70c-20 14-24 40-10 60'/%3E%3Cpath d='M40 160c24-10 50 4 66 22'/%3E%3Cpath d='M200 140c30-4 46 12 74 8'/%3E%3Cpath d='M330 200c-14 20-40 26-62 18'/%3E%3Cpath d='M90 250c10 24 34 34 58 30'/%3E%3Cpath d='M230 300c22-12 48-8 64 8'/%3E%3Cpath d='M20 330c26 10 46 2 70-14'/%3E%3Cpath d='M170 350c14-16 34-20 56-12'/%3E%3C/g%3E%3Cg stroke-opacity='0.1' stroke-width='0.9'%3E%3Cpath d='M60 100c40 10 70-4 100 10'/%3E%3Cpath d='M250 250c-26 8-40 30-36 54'/%3E%3Cpath d='M120 200c20 8 30 26 26 44'/%3E%3Cpath d='M320 330c-20-6-40 2-52 18'/%3E%3C/g%3E%3C/svg%3E");
+}
+.washi-sheet::after {
+  background: radial-gradient(ellipse at 50% 45%, transparent 60%, rgb(170 140 90 / 0.14) 100%);
+}
+
 /* The 花城 seal stamps down when pressed (TalkingSeal sets data-stamp for a moment). */
 .talking-seal {
   transition: transform 0.3s var(--ease-soft);
