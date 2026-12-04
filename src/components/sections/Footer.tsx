@@ -5,6 +5,7 @@ import { Moon } from "@/components/ornaments/Moon";
 import { Fireflies, ShootingStars } from "@/components/ornaments/NightLife";
 import { Petals } from "@/components/ornaments/Petals";
 import { Stars } from "@/components/ornaments/Stars";
+import { SocialIcon } from "@/components/ui/SocialIcon";
 import { TalkingSeal } from "@/components/ui/TalkingSeal";
 import type { SiteContent, Talkative } from "@/types/content";
 
@@ -94,6 +95,7 @@ export function Footer({ footer, name, opensInNewTab, seal }: FooterProps) {
             >
               <a
                 href={link.href}
+                title={link.label}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex flex-col items-center rounded-lg focus-visible:outline-offset-4"
@@ -103,9 +105,11 @@ export function Footer({ footer, name, opensInNewTab, seal }: FooterProps) {
                   aria-hidden="true"
                   className="h-1.5 w-9 rounded-t-sm bg-[#2a2140] ring-1 ring-gold/50"
                 />
-                <span className="lantern-body flex min-h-11 min-w-28 items-center justify-center rounded-[42%/38%] px-5 py-2 font-hand text-lg text-[#4a2a1c]">
-                  {link.label}
-                  <span className="sr-only"> ({opensInNewTab})</span>
+                <span className="lantern-body flex min-h-14 min-w-20 items-center justify-center rounded-[42%/38%] px-5 py-2 text-[#4a2a1c]">
+                  <SocialIcon name={link.icon} size={26} />
+                  <span className="sr-only">
+                    {link.label} ({opensInNewTab})
+                  </span>
                 </span>
                 <span
                   aria-hidden="true"

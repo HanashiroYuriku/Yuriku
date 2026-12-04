@@ -20,6 +20,12 @@ export type ExternalLink = {
   kanjiReading?: string;
 };
 
+/** The marks `SocialIcon` can draw. */
+export type SocialIconName = "instagram" | "tiktok";
+
+/** A footer link shown as an icon; `label` stays as its accessible name. */
+export type SocialLink = ExternalLink & { icon: SocialIconName };
+
 /** One illustration of Yuriku. `src` is a static import, so size and blur come for free. */
 export type Illustration = {
   id: string;
@@ -203,7 +209,7 @@ export type SiteContent = {
   footer: {
     farewell: string;
     farewellTranslation: string;
-    links: ExternalLink[];
+    links: SocialLink[];
     copyright: string;
     /** Pressing the footer's crescent: a star falls and this note appears beside the moon. */
     wish: { label: string; note: Speech };

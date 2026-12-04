@@ -421,8 +421,8 @@ export const site: SiteContent = {
     farewell: "また夕暮れに",
     farewellTranslation: "Until the next dusk, the jasmine will still be here.",
     links: [
-      { label: "Instagram", href: INSTAGRAM_URL },
-      { label: "TikTok", href: TIKTOK_URL },
+      { label: "Instagram", href: INSTAGRAM_URL, icon: "instagram" },
+      { label: "TikTok", href: TIKTOK_URL, icon: "tiktok" },
     ],
     copyright:
       "Hanashiro Yuriku. Illustrations and ornaments are original; please ask before reuse.",
