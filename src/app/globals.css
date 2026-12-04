@@ -231,7 +231,7 @@
 /* A sheet of handmade washi (WashiSheet): unbleached colour, long visible fibres, edges a
    shade darker, and a torn deckle edge from the SVG filter, with the shadow following it. */
 .washi-sheet {
-  background-color: #f8f3e8;
+  background-color: var(--sheet, #f8f3e8);
   filter: url(#washi-deckle) drop-shadow(0 1px 1px rgb(43 36 24 / 0.08))
     drop-shadow(0 14px 22px rgb(43 35 80 / 0.16));
 }
@@ -272,6 +272,26 @@
     rgb(255 255 255 / 0.22) 0 5px,
     transparent 5px 11px
   );
+}
+
+/* Tanzaku (Works) sway on their strings, each a little out of step; they hold still while
+   hovered or focused, so they are easy to press. */
+.tanzaku {
+  transform-origin: 50% 0;
+  animation: tanzaku-sway 7s ease-in-out var(--sway-delay, 0s) infinite;
+}
+.tanzaku:hover,
+.tanzaku:focus-within {
+  animation-play-state: paused;
+}
+@keyframes tanzaku-sway {
+  0%,
+  100% {
+    rotate: -1.6deg;
+  }
+  50% {
+    rotate: 1.6deg;
+  }
 }
 
 /* The 花城 seal stamps down when pressed (TalkingSeal sets data-stamp for a moment). */
