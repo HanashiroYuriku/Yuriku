@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Jasmine } from "@/components/ornaments/Jasmine";
+import { JasmineVine } from "@/components/ornaments/JasmineVine";
 import { Jewel } from "@/components/ornaments/Jewel";
 import { CastleRoof, Ribbon } from "@/components/ornaments/Motifs";
 import { Card } from "@/components/ui/Card";
@@ -21,8 +22,20 @@ export function NameMeaning({ section }: { section: SiteContent["nameMeaning"] }
     <section
       id={section.id}
       aria-labelledby={headingId}
-      className="on-paper relative bg-jasmine washi px-5 pt-20 pb-24 sm:px-6 sm:pt-28 sm:pb-32"
+      className="on-paper relative overflow-hidden bg-jasmine washi px-5 pt-20 pb-24 sm:px-6 sm:pt-28 sm:pb-32"
     >
+      {/* jasmine trailing in from the corners */}
+      <JasmineVine
+        width={300}
+        outline="var(--color-gold)"
+        className="pointer-events-none absolute top-6 -left-10 hidden w-[300px] rotate-[18deg] opacity-90 sm:block"
+      />
+      <JasmineVine
+        width={300}
+        flip
+        outline="var(--color-gold)"
+        className="pointer-events-none absolute -right-24 bottom-4 w-[200px] -rotate-[12deg] opacity-90 sm:-right-10 sm:w-[300px]"
+      />
       <SectionHeading
         id={headingId}
         kanji={section.kanji}

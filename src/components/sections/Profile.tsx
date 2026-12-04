@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { Jasmine } from "@/components/ornaments/Jasmine";
 import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
+import { JasmineVine } from "@/components/ornaments/JasmineVine";
 import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
 import { Seal } from "@/components/ui/Seal";
@@ -19,7 +19,13 @@ export function Profile({ section }: { section: SiteContent["profile"] }) {
     >
       <JasmineKamon
         size={420}
-        className="pointer-events-none absolute -top-24 -right-32 text-lavender/20"
+        detailed
+        className="pointer-events-none absolute -top-24 -right-32 text-lavender/25"
+      />
+      <JasmineKamon
+        size={260}
+        detailed
+        className="pointer-events-none absolute -bottom-20 -left-24 hidden -rotate-12 text-lavender/20 md:block"
       />
       <SectionHeading
         id={headingId}
@@ -46,18 +52,11 @@ export function Profile({ section }: { section: SiteContent["profile"] }) {
                 className="h-full w-full object-cover object-top mix-blend-multiply"
               />
             </div>
-            <Jasmine
-              size={52}
-              detailed
-              color="#fff"
+            {/* a short jasmine sprig resting on the lower-left rim, clear of her face */}
+            <JasmineVine
+              width="58%"
               outline="var(--color-gold)"
-              className="absolute -bottom-1 left-2 -rotate-12"
-            />
-            <Jasmine
-              size={34}
-              color="#fff"
-              outline="var(--color-gold)"
-              className="absolute bottom-10 -left-3 rotate-12"
+              className="pointer-events-none absolute -bottom-[2%] -left-[18%] origin-bottom-left -rotate-[34deg] drop-shadow-[0_3px_6px_rgb(43_35_80/0.2)]"
             />
             <figcaption className="sr-only">{portrait.caption}</figcaption>
           </figure>

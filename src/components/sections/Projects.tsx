@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { JasmineVine } from "@/components/ornaments/JasmineVine";
 import { Jewel } from "@/components/ornaments/Jewel";
 import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
@@ -23,6 +24,12 @@ export function Projects({ section, labels, opensInNewTab }: ProjectsProps) {
       aria-labelledby={headingId}
       className="on-paper relative overflow-hidden bg-jasmine washi px-5 py-20 sm:px-6 sm:py-28"
     >
+      <JasmineVine
+        width={300}
+        flip
+        outline="var(--color-gold)"
+        className="pointer-events-none absolute top-8 -right-24 w-[200px] -rotate-[16deg] opacity-90 sm:-right-8 sm:w-[300px]"
+      />
       <SectionHeading
         id={headingId}
         kanji={section.kanji}

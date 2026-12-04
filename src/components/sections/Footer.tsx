@@ -1,4 +1,5 @@
 import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
+import { JasmineVine } from "@/components/ornaments/JasmineVine";
 import { Petals } from "@/components/ornaments/Petals";
 import { Seal } from "@/components/ui/Seal";
 import type { SiteContent } from "@/types/content";
@@ -15,9 +16,24 @@ export function Footer({ footer, name, opensInNewTab }: FooterProps) {
     <footer className="relative isolate overflow-hidden bg-night px-5 pt-16 pb-10 text-jasmine sm:px-6">
       <Petals count={6} className="opacity-40" />
       <div className="relative mx-auto flex max-w-4xl flex-col items-center text-center">
-        <div className="flex items-center gap-4">
-          <JasmineKamon size={40} className="text-gold" />
+        <div className="flex items-center gap-2 sm:gap-4">
+          <JasmineVine
+            width={150}
+            flip
+            leafColor="var(--color-jade-light)"
+            leafShade="var(--color-jade)"
+            stemColor="var(--color-jade-light)"
+            className="hidden w-[150px] -rotate-6 opacity-80 min-[420px]:block"
+          />
+          <JasmineKamon size={64} detailed className="text-gold" />
           <Seal size={60} className="rotate-2" />
+          <JasmineVine
+            width={150}
+            leafColor="var(--color-jade-light)"
+            leafShade="var(--color-jade)"
+            stemColor="var(--color-jade-light)"
+            className="hidden w-[150px] rotate-6 opacity-80 min-[420px]:block"
+          />
         </div>
         <p
           lang="ja"

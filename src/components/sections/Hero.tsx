@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Jasmine } from "@/components/ornaments/Jasmine";
+import { JasmineVine } from "@/components/ornaments/JasmineVine";
 import { Jewel } from "@/components/ornaments/Jewel";
 import { Petals } from "@/components/ornaments/Petals";
 import { Skyline } from "@/components/ornaments/Skyline";
@@ -100,19 +100,14 @@ export function Hero({ name, hero }: HeroProps) {
               shimmer
               className="absolute -bottom-[1.6rem] left-1/2 -translate-x-1/2 drop-shadow-[0_2px_6px_rgb(28_23_51/0.4)]"
             />
-            <Jasmine
-              size={58}
-              detailed
-              className="absolute -bottom-4 -left-5 rotate-12 text-jasmine drop-shadow-[0_4px_10px_rgb(43_35_80/0.35)]"
+            {/* jasmine climbing the left jamb, and a sprig reaching out from the sill */}
+            <JasmineVine
+              width="82%"
+              className="pointer-events-none absolute -bottom-3 -left-[7%] origin-bottom-left -rotate-[66deg] drop-shadow-[0_4px_8px_rgb(28_23_51/0.35)]"
             />
-            <Jasmine
-              size={38}
-              className="absolute bottom-8 -left-8 -rotate-12 text-jasmine drop-shadow-[0_4px_10px_rgb(43_35_80/0.3)]"
-            />
-            <Jasmine
-              size={44}
-              detailed
-              className="absolute -right-5 bottom-14 rotate-[30deg] text-jasmine drop-shadow-[0_4px_10px_rgb(43_35_80/0.35)]"
+            <JasmineVine
+              width="56%"
+              className="pointer-events-none absolute -right-[46%] -bottom-5 hidden origin-bottom-left -rotate-[14deg] drop-shadow-[0_4px_8px_rgb(28_23_51/0.35)] md:block"
             />
           </div>
         </div>
