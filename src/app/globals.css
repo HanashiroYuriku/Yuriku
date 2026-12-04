@@ -169,22 +169,35 @@
   }
 }
 
-/* Paper falling into dusk between Projects and Works: many close stops, so no band shows. */
+/*
+ * Paper falling into dusk between Projects and Works. The stops follow an eased lightness curve
+ * (computed in OKLab, flat at both ends), so it leaves the paper and meets the night below
+ * without a visible bend.
+ */
 .dusk-fall {
   background: linear-gradient(
     to bottom,
-    var(--color-jasmine) 0%,
-    #f6f1f4 10%,
-    var(--color-mist) 20%,
-    #e6dcf2 32%,
-    #d3c5ec 44%,
-    var(--color-lavender) 55%,
-    #a08fd2 66%,
-    #8574bd 76%,
-    var(--color-violet) 84%,
-    #594b97 90%,
-    #463a7f 96%,
-    var(--color-dusk) 100%
+    #fbf8f0 0%,
+    #fbf8f0 5%,
+    #f9f6f1 10%,
+    #f5f1f4 15%,
+    #efe9f5 20%,
+    #e7def3 25%,
+    #dcd0ef 30%,
+    #cec0e9 35%,
+    #bfade3 40%,
+    #ac9ad8 45%,
+    #9987cc 50%,
+    #8675bf 55%,
+    #7564b0 60%,
+    #6555a2 65%,
+    #584993 70%,
+    #4d3f86 75%,
+    #45387a 80%,
+    #3f3473 85%,
+    #3c316e 90%,
+    #3b306c 95%,
+    #3b306c 100%
   );
 }
 
