@@ -16,6 +16,8 @@ type JasmineProps = Omit<SVGProps<SVGSVGElement>, "color"> & {
   centerColor?: string;
   /** Draw a thin vein on each petal (nicer at large sizes). */
   detailed?: boolean;
+  /** Optional petal outline, so a white flower still reads on white paper. */
+  outline?: string;
 };
 
 /** Five-petalled white jasmine, drawn from one rotated petal. */
@@ -24,6 +26,7 @@ export function Jasmine({
   color = "currentColor",
   centerColor = "var(--color-gold)",
   detailed = false,
+  outline,
   ...rest
 }: JasmineProps) {
   return (
@@ -35,7 +38,12 @@ export function Jasmine({
       focusable="false"
       {...rest}
     >
-      <g fill={color}>
+      <g
+        fill={color}
+        stroke={outline ?? "none"}
+        strokeWidth={outline ? 1.8 : 0}
+        strokeLinejoin="round"
+      >
         {[0, 72, 144, 216, 288].map((angle) => (
           <path key={angle} d={JASMINE_PETAL_PATH} transform={`rotate(${angle})`} />
         ))}

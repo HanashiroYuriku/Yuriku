@@ -1,4 +1,6 @@
 import { Hero } from "@/components/sections/Hero";
+import { NameMeaning } from "@/components/sections/NameMeaning";
+import { Profile } from "@/components/sections/Profile";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { site } from "@/content/site";
 
@@ -8,6 +10,8 @@ export default function Home() {
       <SiteHeader name={site.name.romaji} nameKanji={site.name.kanji} nav={site.nav} />
       <main id="main">
         <Hero name={site.name} hero={site.hero} />
+        <NameMeaning section={site.nameMeaning} />
+        <Profile section={site.profile} />
       </main>
     </>
   );
