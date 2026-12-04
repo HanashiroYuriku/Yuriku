@@ -33,30 +33,35 @@ Node 20 or newer.
 | Helper scripts                                         | `scripts/` (cut-out, OG portrait, Japanese font subset)                                                 |
 
 Components never contain copy. To change any text or link, edit `src/content/site.ts`.
-Text marked `[Placeholder]` is waiting for you to replace it. That covers the example
-projects, the motto and `meta.url`. On Vercel, the production domain is picked up
+Text marked `[Placeholder]` is waiting for you to replace it. That is only
+`meta.url`. On Vercel, the production domain is picked up
 automatically from `VERCEL_PROJECT_PRODUCTION_URL`.
 
 ## Add a project
 
-Add an entry to `projects.items` in `src/content/site.ts`. Only `title`, `summary` and `tags`
-are required; the rest appear when present:
+Add an entry at the top of `projects.items` in `src/content/site.ts` (newest first). Only
+`title`, `summary` and `tags` are required; the rest appear when present:
 
 ```ts
 {
-  id: "payments-gateway",
-  title: "Payments gateway",
+  id: "ayaka",
+  title: "Ayaka",
+  subtitle: "Go backend template",
+  category: "Personal project",
   summary: "One or two sentences: what it is and why it matters.",
-  role: "PM",
-  year: "2026",
-  status: "Live",
+  role: "Backend",
+  date: "April 2026",
+  status: "Maintained",
   tags: ["Go", "PostgreSQL"],
-  links: [{ label: "Repository", href: "https://github.com/…" }],
+  features: ["Hexagonal architecture", "JWT authentication"], // folded under "Highlights"
+  license: "MIT License",
+  links: [{ label: "Repository", href: `${GITHUB_URL}/ayaka` }],
   // image: { src: someStaticImport, alt: "…" },   // optional cover
 },
 ```
 
-Cards are numbered with formal kanji numerals (壱, 弐, 参…) automatically.
+Cards are numbered with formal kanji numerals (壱, 弐, 参 … 拾壱) automatically. The first
+`projects.shown` cards (6) are always visible; the rest fold away under "More projects".
 
 ## Add a new illustration
 

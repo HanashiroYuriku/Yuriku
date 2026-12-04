@@ -64,17 +64,26 @@ export type SectionCopy = {
 export type Project = {
   /** Stable key, e.g. "payments-gateway". */
   id: string;
+  /** The project's name, e.g. "Ayaka". */
   title: string;
+  /** What kind of thing it is, shown under the name, e.g. "Go backend template". */
+  subtitle?: string;
+  /** Where it came from, e.g. "Personal project", "Internship". */
+  category?: string;
   /** One or two sentences: what it is and why it matters. */
   summary: string;
-  /** Your part in it, e.g. "PM", "Backend lead". */
+  /** Your part in it, e.g. "PM", "Backend". */
   role?: string;
-  /** e.g. "2025" or "2024 – 2025". */
-  year?: string;
-  /** e.g. "Live", "In progress", "Archived". */
+  /** e.g. "April 2026" or "2024 – 2025". */
+  date?: string;
+  /** e.g. "Ongoing", "Maintained", "Finished", "On hold". */
   status?: string;
-  /** Stack and topics, shown as small tags. */
+  /** Stack, shown as small tags. */
   tags: string[];
+  /** Notable features, folded away under a "Highlights" toggle. */
+  features?: string[];
+  /** e.g. "MIT License". */
+  license?: string;
   links?: Array<{ label: string; href: string }>;
   /** Optional cover picture (static import, like the illustrations). */
   image?: { src: StaticImageData; alt: string };
@@ -92,6 +101,10 @@ export type UiCopy = {
     tags: string;
     /** Shown when `projects.items` is empty. */
     empty: string;
+    /** Toggle that unfolds a project's feature list. */
+    features: string;
+    /** Toggle that unfolds the older projects; the count is added after it. */
+    more: string;
   };
 };
 
@@ -125,7 +138,12 @@ export type SiteContent = {
     facts: ProfileFact[];
     motto: { text: string; translation?: string };
   };
-  projects: SectionCopy & { items: Project[] };
+  projects: SectionCopy & {
+    /** Newest first. */
+    items: Project[];
+    /** How many cards show before the rest fold away under a "More projects" toggle. */
+    shown: number;
+  };
   works: SectionCopy & { links: ExternalLink[] };
   footer: {
     farewell: string;
