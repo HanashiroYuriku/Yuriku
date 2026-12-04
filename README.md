@@ -119,11 +119,14 @@ characters still render, in the visitor's system Mincho font.
 
 - **Real phase.** The hero moon shows tonight's actual phase, worked out in the visitor's
   browser (`src/lib/moon.ts`). On a full moon a small 「今宵は満月」 appears beneath it.
-- **The castle's calendar.** Above the hero eyebrow, a line such as 「師走四日 · 宵 · 三日月」
-  (December 4 · evening · crescent moon) gives today in the old month names, the hour in words
-  and the moon's traditional name, all from the visitor's clock. Its words live in
+- **The day calendar (日めくり).** A tear-off pad hangs in the window's upper right corner:
+  the old month name (師走), the day, the weekday (red on Sundays, blue on Saturdays), and the
+  hour in words with the moon's traditional name (宵・三日月), all from the visitor's clock.
+  Pressing it tears the page away, and Yuriku points out it is still today. Its words live in
   `hero.calendar`; the rules (which hours are 宵, which moon age is 十三夜) are in
   `src/lib/tonight.ts`, which the moon and the favicon share.
+- **Greeting.** Soon after the page opens, once per tab session, Yuriku says hello and hints
+  that things here answer when touched (`hero.greeting`).
 - **Favicon.** Once the page is open, the tab icon becomes tonight's moon in its phase. The
   jasmine crest in `src/app/icon.svg` stays the icon for bookmarks and search results.
 - **Furigana.** Hovering a project card or a tanzaku (or tabbing into it) shows the reading of

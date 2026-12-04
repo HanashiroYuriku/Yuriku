@@ -105,8 +105,9 @@ Kanji stay in Mincho. No tracked uppercase on cards; that style belongs to secti
 ## Time, moon and seasons
 
 The page follows the visitor's own clock and calendar: the sky deepens at night (19:00–05:00),
-the hero moon shows tonight's real phase, the castle's calendar line names the day, hour and
-moon in the old way (「師走四日 · 宵 · 三日月」), the tab icon is tonight's moon, and a few
+the hero moon shows tonight's real phase, a tear-off day calendar (日めくり) by the window names
+the month, day, hour and moon in the old way (師走 / 4 / 宵・三日月), the tab icon is tonight's
+moon, and a few
 seasonal moments appear on their days (see `src/lib/tonight.ts`, `src/lib/season.ts` and the
 README). Anything that depends on the visitor's clock is unknown on the server: hold its
 space while it is empty, so nothing shifts when it fills in. Rules for adding a season:
@@ -142,9 +143,11 @@ Measured with Chrome traces while scrolling the whole page on a 360 px, 2× scre
   difference to paint or raster time, so paper can be added freely.
 - **What costs is the number of animated elements**, not their kind: on every frame of a
   scroll Chrome touches each running animation, even ones far off screen. The animated skies
-  (hero, the Works container, footer) carry `.skip-offscreen` (`content-visibility: auto`),
-  which skips them while away and cut that work by about 60%. Use it only on boxes that
-  already clip their overflow, and not on the sections between, so nav jumps land exactly.
+  below the fold (the Works container, footer) carry `.skip-offscreen`
+  (`content-visibility: auto`), which skips them while away. Use it only on boxes that already
+  clip their overflow, and not on the sections between, so nav jumps land exactly. **Never on
+  the hero**: it is on screen at load, and the first paint would use the height guess, making
+  the page below jump (a 0.07 layout shift at 768 px when it was tried).
 - Before adding a new looping animation, prefer fewer, larger moving things over many small
   ones.
 - LCP is the hero cut-out (about 1.2 s unthrottled). Fonts: Inter, Cormorant, and the two
