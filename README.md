@@ -1,8 +1,8 @@
 # Hanashiro Yuriku · 花城優莉玖
 
 The home of Hanashiro Yuriku, themed **花城の夕暮れ — "Flower Castle at Dusk"**: a dusk sky
-over a white castle, drifting jasmine, and the Yuriku illustrations. It is one page with
-anchor navigation: Hero, Name (名の由来), Profile, Gallery, Works and Footer.
+over a white castle, drifting jasmine, and Yuriku stepping out of an arched castle window. It
+is one page with anchor navigation: Hero, Name (名の由来), Profile, Projects, Works and Footer.
 
 Built with Next.js (App Router, TypeScript strict), Tailwind CSS v4, `next/font` and
 `next/image`. It deploys to Vercel with no extra configuration.
@@ -21,20 +21,42 @@ Node 20 or newer.
 
 ## Where things live
 
-| What                                                   | Where                                                                                      |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| All copy, links, profile, gallery list                 | `src/content/site.ts` (typed by `src/types/content.ts`)                                    |
-| Illustrations                                          | `public/images/yuriku/`                                                                    |
-| Design tokens (colours, fonts, radii, shadows, motion) | `src/app/globals.css` (`@theme` block)                                                     |
-| Page sections                                          | `src/components/sections/`                                                                 |
-| Small reusable pieces                                  | `src/components/ui/` (Button, Card, SectionHeading, Seal, Lightbox, Reveal)                |
-| SVG ornaments                                          | `src/components/ornaments/` (Jasmine, JasmineKamon, Jewel, Petals, Skyline, Stars, Motifs) |
-| Metadata, favicon, OG image                            | `src/app/layout.tsx`, `src/app/icon.svg`, `src/app/opengraph-image.tsx`                    |
+| What                                                   | Where                                                                                                   |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| All copy, links, profile, projects                     | `src/content/site.ts` (typed by `src/types/content.ts`)                                                 |
+| Illustrations                                          | `public/images/yuriku/`                                                                                 |
+| Design tokens (colours, fonts, radii, shadows, motion) | `src/app/globals.css` (`@theme` block)                                                                  |
+| Page sections                                          | `src/components/sections/`                                                                              |
+| Small reusable pieces                                  | `src/components/ui/` (Button, Card, SectionHeading, Seal, Reveal)                                       |
+| SVG ornaments                                          | `src/components/ornaments/` (Jasmine, JasmineVine, JasmineKamon, Jewel, Petals, Skyline, Stars, Motifs) |
+| Metadata, favicon, OG image                            | `src/app/layout.tsx`, `src/app/icon.svg`, `src/app/opengraph-image.tsx`                                 |
+| Helper scripts                                         | `scripts/` (cut-out, OG portrait, Japanese font subset)                                                 |
 
 Components never contain copy. To change any text or link, edit `src/content/site.ts`.
-Text marked `[Placeholder]` is waiting for you to replace it. That covers the likes,
-dislikes, birthday, the motto and `meta.url`. On Vercel, the production domain is picked
-up automatically from `VERCEL_PROJECT_PRODUCTION_URL`.
+Text marked `[Placeholder]` is waiting for you to replace it. That covers the example
+projects, the motto and `meta.url`. On Vercel, the production domain is picked up
+automatically from `VERCEL_PROJECT_PRODUCTION_URL`.
+
+## Add a project
+
+Add an entry to `projects.items` in `src/content/site.ts`. Only `title`, `summary` and `tags`
+are required; the rest appear when present:
+
+```ts
+{
+  id: "payments-gateway",
+  title: "Payments gateway",
+  summary: "One or two sentences: what it is and why it matters.",
+  role: "PM",
+  year: "2026",
+  status: "Live",
+  tags: ["Go", "PostgreSQL"],
+  links: [{ label: "Repository", href: "https://github.com/…" }],
+  // image: { src: someStaticImport, alt: "…" },   // optional cover
+},
+```
+
+Cards are numbered with formal kanji numerals (壱, 弐, 参…) automatically.
 
 ## Add a new illustration
 
@@ -46,8 +68,7 @@ up automatically from `VERCEL_PROJECT_PRODUCTION_URL`.
    import summerYukata from "../../public/images/yuriku/summer-yukata.webp";
    ```
    The static import gives Next.js the size and a blur placeholder automatically.
-3. Add an entry to `illustrations`, and reference it in `gallery.items`. To use it
-   instead, set it as `hero.illustration` or `profile.portrait`:
+3. Add an entry to `illustrations` and use it, for example as `profile.portrait`:
    ```ts
    summerYukata: {
      id: "summer-yukata",
@@ -59,21 +80,41 @@ up automatically from `VERCEL_PROJECT_PRODUCTION_URL`.
 
 Next.js serves resized AVIF/WebP versions on demand; the files in `public/` stay untouched.
 
+### The hero cut-out
+
+The hero shows Yuriku without a background, so she can rise above the window arch. To use
+another illustration there, make a transparent copy and point `hero.illustration` at it:
+
+```bash
+npm run cutout -- public/images/yuriku/summer-yukata.webp
+# writes public/images/yuriku/summer-yukata-cutout.webp; the original is untouched
+```
+
+The script removes the white background connected to the image border and softens the
+edge so no white halo shows on the dusk sky. A PNG that already has transparency works
+too, and is better still.
+
 If you change the portrait, run `npm run og:portrait` to refresh the JPEG copy used by the
 Open Graph image. The OG renderer cannot read WebP.
 
 ## Japanese font
 
 Kanji and kana use a self-hosted Noto Serif JP subset (`src/assets/fonts/`). It holds only
-the characters that appear in `src/`, which keeps it at about 16 KB per weight instead of the
+the characters that appear in `src/`, which keeps it at about 18 KB per weight instead of the
 ~70 KB of render-blocking CSS the full Google font needs. **After adding new kanji or kana
 to the content, run `npm run fonts:jp`** to regenerate the subset. Until then, new
 characters still render, in the visitor's system Mincho font.
 
 ## Notes
 
-- Motion (petals, jewel glint, window float, lamp flicker, scroll reveals) is CSS only and
+- Motion (petals, jewel glint, window float, star twinkle, scroll reveals) is CSS only and
   switches off under `prefers-reduced-motion`.
 - The small TTF files in `src/assets/og-fonts/` are subsets of Noto Serif JP, Cormorant
   Garamond and Inter (SIL Open Font License), used only to draw the OG image at build time.
 - All ornaments are original SVG drawn for this site.
+
+## Credits
+
+- **Hanashiro Yuriku** — designer. The persona, the concept and the art direction of this
+  site.
+- **Claude** (Anthropic) — companion. Helped turn the design into code, step by step.
