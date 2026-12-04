@@ -6,10 +6,10 @@ changing any Japanese, run `npm run fonts:jp`.
 
 ## On arrival
 
-About two seconds after the page opens, Yuriku says 「いらっしゃい！いろいろ触ってみてね〜」
+About a second after she first comes well into view (straight away on a wide screen; on a
+phone, once the visitor scrolls down to her window), Yuriku says 「いらっしゃい！いろいろ触ってみてね〜」
 (_Welcome! Go on, poke around~_): the one hint that things here answer when touched. Once per
-browser-tab session (`sessionStorage`, key `yuriku-greeted`), and not if the visitor has
-already scrolled away. Words: `hero.greeting`; logic: `SayHello.tsx`. To see it again, open a
+browser-tab session (`sessionStorage`, key `yuriku-greeted`). Words: `hero.greeting`; logic: `SayHello.tsx`. To see it again, open a
 new tab.
 
 ## Press it
