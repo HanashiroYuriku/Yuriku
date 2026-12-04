@@ -55,6 +55,11 @@ export function Projects({ section, labels, opensInNewTab }: ProjectsProps) {
       aria-labelledby={headingId}
       className="on-paper relative overflow-hidden bg-jasmine washi px-5 py-20 sm:px-6 sm:py-28"
     >
+      {/* the paper grain fades out at the foot, into the plain colour where dusk begins */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-jasmine"
+      />
       <JasmineVine
         width={300}
         flip

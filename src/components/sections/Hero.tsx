@@ -125,6 +125,11 @@ export function Hero({ name, hero }: HeroProps) {
       </div>
 
       <Skyline className="absolute inset-x-0 bottom-0 z-0 h-[clamp(120px,20vw,280px)] w-full" />
+      {/* evening mist settling over the foot of the castle, into the paper below */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[clamp(40px,6vw,90px)] bg-linear-to-b from-transparent via-jasmine/70 to-jasmine"
+      />
     </section>
   );
 }

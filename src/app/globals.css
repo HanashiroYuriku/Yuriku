@@ -169,6 +169,42 @@
   }
 }
 
+/* Paper falling into dusk between Projects and Works: many close stops, so no band shows. */
+.dusk-fall {
+  background: linear-gradient(
+    to bottom,
+    var(--color-jasmine) 0%,
+    #f6f1f4 10%,
+    var(--color-mist) 20%,
+    #e6dcf2 32%,
+    #d3c5ec 44%,
+    var(--color-lavender) 55%,
+    #a08fd2 66%,
+    #8574bd 76%,
+    var(--color-violet) 84%,
+    #594b97 90%,
+    #463a7f 96%,
+    var(--color-dusk) 100%
+  );
+}
+
+/* Night mist in the footer, drifting slowly side to side (transform only). */
+.night-fog {
+  animation: night-fog 38s ease-in-out infinite alternate;
+}
+.night-fog--slow {
+  animation-duration: 55s;
+  animation-direction: alternate-reverse;
+}
+@keyframes night-fog {
+  from {
+    transform: translateX(-6%);
+  }
+  to {
+    transform: translateX(6%);
+  }
+}
+
 /* The moon: a slowly breathing halo and a cloud drifting across (transform/opacity only). */
 .moon-halo {
   animation: moon-halo 9s ease-in-out infinite;

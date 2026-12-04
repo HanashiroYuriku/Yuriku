@@ -2,6 +2,7 @@ import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
 import { JasmineVine } from "@/components/ornaments/JasmineVine";
 import { Moon } from "@/components/ornaments/Moon";
 import { Petals } from "@/components/ornaments/Petals";
+import { Stars } from "@/components/ornaments/Stars";
 import { TalkingSeal } from "@/components/ui/TalkingSeal";
 import type { SiteContent, Talkative } from "@/types/content";
 
@@ -16,14 +17,22 @@ type FooterProps = {
 /** Night has fallen: a crescent moon, the seal, a farewell, and the way out. */
 export function Footer({ footer, name, opensInNewTab, seal }: FooterProps) {
   return (
-    <footer className="relative isolate overflow-hidden bg-night px-5 pt-16 pb-10 text-jasmine sm:px-6">
+    <footer className="relative isolate overflow-hidden bg-linear-to-b from-night via-night to-[#120e24] px-5 pt-16 pb-10 text-jasmine sm:px-6">
+      <Stars className="opacity-70" />
       <Petals count={6} className="opacity-40" />
-      {/* the page opens under a full moon and closes under a young crescent */}
+      {/* the page opens under a full moon and closes under a young crescent, veiled by a cloud */}
       <Moon
         phase={0.13}
-        cloud={false}
         className="absolute top-8 right-[7%] w-10 sm:top-10 sm:right-[10%] sm:w-14"
       />
+      {/* night mist drifting low over the ground, in two slow layers */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-2/3"
+      >
+        <div className="night-fog absolute -inset-x-1/4 bottom-0 h-full bg-[radial-gradient(ellipse_45%_55%_at_25%_100%,rgb(185_166_224/0.22),transparent_70%),radial-gradient(ellipse_40%_45%_at_75%_100%,rgb(185_166_224/0.17),transparent_70%)]" />
+        <div className="night-fog night-fog--slow absolute -inset-x-1/4 bottom-0 h-3/4 bg-[radial-gradient(ellipse_35%_50%_at_55%_100%,rgb(233_184_200/0.09),transparent_70%),radial-gradient(ellipse_30%_40%_at_5%_100%,rgb(185_166_224/0.1),transparent_70%)]" />
+      </div>
       <div className="relative mx-auto flex max-w-4xl flex-col items-center text-center">
         <div className="flex items-center gap-2 sm:gap-4">
           <JasmineVine

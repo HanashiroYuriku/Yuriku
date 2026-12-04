@@ -80,11 +80,9 @@ export function Works({ section, opensInNewTab }: WorksProps) {
   return (
     <section id={section.id} aria-labelledby={headingId} className="relative isolate">
       {/* dusk deepening from paper into evening */}
-      <div
-        aria-hidden="true"
-        className="h-28 bg-linear-to-b from-jasmine via-lavender to-dusk sm:h-40"
-      />
-      <div className="relative overflow-hidden bg-linear-to-b from-dusk via-twilight to-twilight px-5 pt-16 pb-24 sm:px-6 sm:pb-32">
+      <div aria-hidden="true" className="dusk-fall h-56 sm:h-80" />
+      {/* and on into night, meeting the footer's colour at the bottom */}
+      <div className="relative overflow-hidden bg-linear-to-b from-dusk via-twilight to-night px-5 pt-16 pb-24 sm:px-6 sm:pb-32">
         <Stars className="opacity-60" />
         <SectionHeading
           id={headingId}
