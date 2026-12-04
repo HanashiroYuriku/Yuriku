@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-   Design tokens â€” èŠ±åŸŽã®å¤•æš®ã‚Œ "Flower Castle at Dusk".
-   Defined once here; components reference them by name (bg-twilight, text-jade-deepâ€¦).
-   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ──────────────────────────────────────────────────────────────────────────
+   Design tokens — 花城の夕暮れ "Flower Castle at Dusk".
+   Defined once here; components reference them by name (bg-twilight, text-jade-deep…).
+   ────────────────────────────────────────────────────────────────────────── */
 @theme {
   /* sky, from the top of the page down to the horizon */
   --color-night: #1c1733; /* deeper than twilight: footer */
@@ -29,9 +29,9 @@
   --color-amethyst-deep: #4f4093;
   --color-gold: #d6b25e;
   --color-gold-deep: #8a6a1f; /* gold for small text on paper (AA) */
-  --color-seal: #b8283e; /* only for the èŠ±åŸŽ seal */
+  --color-seal: #b8283e; /* only for the 花城 seal */
 
-  /* type â€” the variables come from next/font in layout.tsx */
+  /* type — the variables come from next/font in layout.tsx */
   --font-display: var(--font-cormorant), "Cormorant Garamond", "Times New Roman", serif;
   --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
   --font-mincho: var(--font-noto-serif-jp), "Yu Mincho", "Hiragino Mincho ProN", serif;
@@ -63,7 +63,7 @@
   }
 }
 
-/* â”€â”€ Base â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Base ─────────────────────────────────────────────────────────────── */
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -94,7 +94,7 @@
   }
 }
 
-/* â”€â”€ Textures â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Textures ─────────────────────────────────────────────────────────── */
 /* Washi: fine grain, long pale kozo fibres, sparse fibre specks, and a soft cloudy formation. */
 @utility washi {
   background-image:
@@ -119,7 +119,7 @@
     );
 }
 
-/* â”€â”€ Motion (all of it switched off for prefers-reduced-motion below) â”€â”€â”€ */
+/* ── Motion (all of it switched off for prefers-reduced-motion below) ─── */
 .petal {
   position: absolute;
   top: -8%;
@@ -415,7 +415,7 @@
 }
 
 /*
- * The tear-off day calendar (æ—¥ã‚ãã‚Š) in the hero: one paper page, with the rest of the pad
+ * The tear-off day calendar (日めくり) in the hero: one paper page, with the rest of the pad
  * showing as thin edges beneath it, and a corner that lifts on hover as an invitation.
  */
 .himekuri-page {
@@ -526,7 +526,7 @@
   }
 }
 
-/* A paper lantern (æç¯) in the footer: warm paper with thin bamboo ribs, dark caps, and a
+/* A paper lantern (提灯) in the footer: warm paper with thin bamboo ribs, dark caps, and a
    glow that brightens when the lantern is hovered or focused. */
 .lantern-body {
   background:
@@ -601,7 +601,7 @@ a[aria-current] > .nav-tape {
   scale: 1 1;
 }
 
-/* The èŠ±åŸŽ seal stamps down when pressed (TalkingSeal sets data-stamp for a moment). */
+/* The 花城 seal stamps down when pressed (TalkingSeal sets data-stamp for a moment). */
 .talking-seal {
   transition: transform 0.3s var(--ease-soft);
 }
@@ -688,11 +688,11 @@ html[data-season="nenmatsu"] [data-season-note="nenmatsu"],
 html[data-season="shogatsu"] [data-season-note="shogatsu"] {
   display: block;
 }
-/* èŠ±è¦‹: the drifting petals turn to cherry blossom */
+/* 花見: the drifting petals turn to cherry blossom */
 html[data-season="hanami"] {
   --petal-color: #f6c9d6;
 }
-/* The tanzaku always glow a little, like wishes lit from within; brightest for ä¸ƒå¤•. */
+/* The tanzaku always glow a little, like wishes lit from within; brightest for 七夕. */
 .tanzaku {
   filter: drop-shadow(0 0 8px rgb(246 217 168 / 0.3)) drop-shadow(0 0 22px rgb(233 184 200 / 0.16));
 }
