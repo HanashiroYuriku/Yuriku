@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
 import { Moon } from "@/components/ornaments/Moon";
 import { Petals } from "@/components/ornaments/Petals";
 import { Skyline } from "@/components/ornaments/Skyline";
 import { Stars } from "@/components/ornaments/Stars";
+import { Button } from "@/components/ui/Button";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -37,13 +37,10 @@ export default function NotFound() {
         <p className="mt-5 text-base leading-relaxed text-pretty text-jasmine/90 sm:text-lg">
           {copy.body}
         </p>
-        <Link
-          href="/"
-          className="mt-9 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-jasmine px-6 py-2.5 text-sm font-medium tracking-wide text-twilight shadow-glow transition duration-300 ease-(--ease-soft) hover:-translate-y-0.5 hover:bg-white"
-        >
+        <Button href="/" className="mt-9">
           <span aria-hidden="true">←</span>
           {copy.cta}
-        </Link>
+        </Button>
       </div>
 
       <Skyline className="absolute inset-x-0 bottom-0 z-0 h-[clamp(120px,20vw,280px)] w-full" />
