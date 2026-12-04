@@ -26,8 +26,6 @@ export function Hero({ name, hero }: HeroProps) {
       className="relative isolate overflow-hidden pt-24 sky-dusk sm:pt-28"
     >
       <Stars className="h-[55%]" />
-      {/* the full moon rising between the name and the window */}
-      <Moon className="absolute top-[3.9rem] right-3 w-10 sm:top-[4.6rem] sm:right-[6%] sm:w-14 md:top-[5.25rem] md:right-auto md:left-[38%] md:w-16 lg:top-[6.5rem] lg:left-[47%] lg:w-24" />
       <Petals className="z-20" />
 
       <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-5 pb-[clamp(5rem,14vw,10rem)] sm:px-6 md:grid-cols-[1.05fr_0.95fr] md:gap-8 lg:min-h-[calc(100svh-7rem)]">
@@ -72,6 +70,8 @@ export function Hero({ name, hero }: HeroProps) {
 
         {/* ── arched castle window ─────────────────────────────── */}
         <div className="relative mx-auto w-[min(80vw,22rem)] animate-rise [animation-delay:200ms] lg:w-[25rem]">
+          {/* the full moon rising behind the window: its right side tucks under the arch */}
+          <Moon className="absolute top-[5%] -left-[9%] w-[25%] md:top-[6%] md:-left-[11%] md:w-[27%]" />
           <div className="motion-safe:animate-float">
             <figure className="relative aspect-[3/4.35]">
               {/* outer gold trim */}
