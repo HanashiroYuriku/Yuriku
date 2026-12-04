@@ -6,7 +6,7 @@
    ────────────────────────────────────────────────────────────────────────── */
 @theme {
   /* sky, from the top of the page down to the horizon */
-  --color-night: #1c1733; /* deeper than twilight: footer, lightbox backdrop */
+  --color-night: #1c1733; /* deeper than twilight: footer */
   --color-twilight: #2b2350;
   --color-dusk: #3b306c; /* between twilight and violet: keeps hero text AA */
   --color-violet: #6b5aa8;
@@ -87,9 +87,6 @@
   }
   .on-paper :focus-visible {
     outline-color: var(--color-violet);
-  }
-  html:has(dialog[open]) {
-    overflow: hidden;
   }
 }
 
@@ -190,21 +187,6 @@
     opacity 0.9s var(--ease-soft),
     transform 0.9s var(--ease-soft);
   transition-delay: var(--reveal-delay, 0ms);
-}
-
-/* Native <dialog> entrance for the lightbox. */
-dialog.lightbox[open] {
-  animation: lightbox-in 0.35s var(--ease-soft);
-}
-dialog.lightbox::backdrop {
-  background: rgb(28 23 51 / 0.88);
-  backdrop-filter: blur(6px);
-}
-@keyframes lightbox-in {
-  from {
-    opacity: 0;
-    transform: scale(0.97);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

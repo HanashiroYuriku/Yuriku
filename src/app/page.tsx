@@ -1,8 +1,8 @@
 import { Footer } from "@/components/sections/Footer";
-import { Gallery } from "@/components/sections/Gallery";
 import { Hero } from "@/components/sections/Hero";
 import { NameMeaning } from "@/components/sections/NameMeaning";
 import { Profile } from "@/components/sections/Profile";
+import { Projects } from "@/components/sections/Projects";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { Works } from "@/components/sections/Works";
 import { site } from "@/content/site";
@@ -15,7 +15,11 @@ export default function Home() {
         <Hero name={site.name} hero={site.hero} />
         <NameMeaning section={site.nameMeaning} />
         <Profile section={site.profile} />
-        <Gallery section={site.gallery} labels={site.ui.lightbox} />
+        <Projects
+          section={site.projects}
+          labels={site.ui.projects}
+          opensInNewTab={site.ui.opensInNewTab}
+        />
         <Works section={site.works} opensInNewTab={site.ui.opensInNewTab} />
       </main>
       <Footer footer={site.footer} name={site.name} opensInNewTab={site.ui.opensInNewTab} />

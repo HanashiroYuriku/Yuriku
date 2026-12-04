@@ -7,9 +7,11 @@
  * Adding an illustration:
  *   1. put the file in public/images/yuriku/
  *   2. import it below (the import gives Next.js its size and a blur placeholder)
- *   3. add an entry to `gallery.items` with a descriptive `alt`
+ *   3. add it to `illustrations` with a descriptive `alt`, then use it (hero, profile, …)
+ *
+ * Adding a project: add an entry to `projects.items` (see the `Project` type for fields).
  */
-import type { SiteContent } from "@/types/content";
+import type { Illustration, SiteContent } from "@/types/content";
 
 import doublePeace from "../../public/images/yuriku/double-peace.webp";
 import expressions from "../../public/images/yuriku/expressions.webp";
@@ -51,20 +53,17 @@ const illustrations = {
     alt: "Expression sheet of Yuriku in four panels, labelled gentle, smug, deadpan and surprised.",
     caption: "Expression sheet — gentle, smug, deadpan, surprised",
   },
-} satisfies Record<string, SiteContent["gallery"]["items"][number]>;
+} satisfies Record<string, Illustration>;
 
 export const site: SiteContent = {
   ui: {
     skipToContent: "Skip to content",
     navLabel: "Sections",
     opensInNewTab: "opens in a new tab",
-    lightbox: {
-      dialogLabel: "Illustration viewer",
-      close: "Close",
-      previous: "Previous illustration",
-      next: "Next illustration",
-      counter: "{current} of {total}",
-      open: "View larger",
+    projects: {
+      role: "Role",
+      tags: "Stack and topics",
+      empty: "New projects are on their way.",
     },
   },
 
@@ -85,7 +84,7 @@ export const site: SiteContent = {
   nav: [
     { href: "#name", label: "Name", kanji: "名" },
     { href: "#profile", label: "Profile", kanji: "人" },
-    { href: "#gallery", label: "Gallery", kanji: "絵" },
+    { href: "#projects", label: "Projects", kanji: "制" },
     { href: "#works", label: "Works", kanji: "作" },
   ],
 
@@ -93,7 +92,7 @@ export const site: SiteContent = {
     eyebrow: { ja: "花城の夕暮れ", en: "Flower Castle at Dusk" },
     tagline: "Writes quiet backends by day; gathers jasmine when the sky turns violet.",
     illustration: illustrations.fullBody,
-    primaryCta: { label: "See the gallery", href: "#gallery" },
+    primaryCta: { label: "See the projects", href: "#projects" },
     secondaryCta: { label: "Meet Yuriku", href: "#profile" },
   },
 
@@ -159,18 +158,43 @@ export const site: SiteContent = {
     },
   },
 
-  gallery: {
-    id: "gallery",
-    kanji: "画廊",
-    eyebrow: "画廊 · Gallery",
-    title: "Illustrations",
-    intro: "Select a picture to view it larger. Arrow keys move between them.",
+  projects: {
+    id: "projects",
+    kanji: "制作",
+    eyebrow: "制作 · Projects",
+    title: "Projects",
+    intro: "A few things built along the way.",
+    // [Placeholder] Replace these three examples with your own projects.
     items: [
-      illustrations.fullBody,
-      illustrations.portrait,
-      illustrations.doublePeace,
-      illustrations.expressions,
-      illustrations.peaceHandOnHip,
+      {
+        id: "project-one",
+        title: "[Placeholder] Project one",
+        summary:
+          "[Placeholder] One or two sentences on what it is, who it is for and what changed because of it.",
+        role: "PM",
+        year: "2026",
+        status: "Live",
+        tags: ["Go", "PostgreSQL", "Docker"],
+        links: [{ label: "Repository", href: GITHUB_URL }],
+      },
+      {
+        id: "project-two",
+        title: "[Placeholder] Project two",
+        summary: "[Placeholder] A short description of the problem and the outcome.",
+        role: "PM",
+        year: "2025",
+        status: "In progress",
+        tags: [".NET", "Azure", "REST API"],
+      },
+      {
+        id: "project-three",
+        title: "[Placeholder] Project three",
+        summary: "[Placeholder] What you learned, or what you would do differently next time.",
+        year: "2024",
+        status: "Archived",
+        tags: ["Planning", "Roadmap"],
+        links: [{ label: "Case study", href: PORTFOLIO_URL }],
+      },
     ],
   },
 

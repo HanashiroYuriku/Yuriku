@@ -60,19 +60,38 @@ export type SectionCopy = {
   intro?: string;
 };
 
+/** One project card. Only `title`, `summary` and `tags` are required. */
+export type Project = {
+  /** Stable key, e.g. "payments-gateway". */
+  id: string;
+  title: string;
+  /** One or two sentences: what it is and why it matters. */
+  summary: string;
+  /** Your part in it, e.g. "PM", "Backend lead". */
+  role?: string;
+  /** e.g. "2025" or "2024 – 2025". */
+  year?: string;
+  /** e.g. "Live", "In progress", "Archived". */
+  status?: string;
+  /** Stack and topics, shown as small tags. */
+  tags: string[];
+  links?: Array<{ label: string; href: string }>;
+  /** Optional cover picture (static import, like the illustrations). */
+  image?: { src: StaticImageData; alt: string };
+};
+
 /** Small interface strings (buttons, labels for assistive tech). */
 export type UiCopy = {
   skipToContent: string;
   navLabel: string;
   opensInNewTab: string;
-  lightbox: {
-    dialogLabel: string;
-    close: string;
-    previous: string;
-    next: string;
-    /** e.g. "{current} of {total}" */
-    counter: string;
-    open: string;
+  projects: {
+    /** Label before the role, e.g. "Role". */
+    role: string;
+    /** Label for the tag list, read by screen readers. */
+    tags: string;
+    /** Shown when `projects.items` is empty. */
+    empty: string;
   };
 };
 
@@ -106,7 +125,7 @@ export type SiteContent = {
     facts: ProfileFact[];
     motto: { text: string; translation?: string };
   };
-  gallery: SectionCopy & { items: Illustration[] };
+  projects: SectionCopy & { items: Project[] };
   works: SectionCopy & { links: ExternalLink[] };
   footer: {
     farewell: string;
