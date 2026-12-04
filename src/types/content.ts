@@ -148,7 +148,8 @@ export type SiteContent = {
   nameMeaning: SectionCopy & { parts: NamePart[] };
   profile: SectionCopy & {
     portrait: Illustration;
-    role: string;
+    /** Her title, shown small above the facts, in Japanese and English. */
+    role: { ja: string; en: string };
     facts: ProfileFact[];
     motto: { text: string; translation?: string };
   };

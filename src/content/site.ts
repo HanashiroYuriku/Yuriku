@@ -169,7 +169,7 @@ export const site: SiteContent = {
     eyebrow: "人物 · Profile",
     title: "Hanashiro Yuriku",
     portrait: illustrations.portrait,
-    role: "PM",
+    role: { ja: "花城の城主", en: "Keeper of The Castle" },
     facts: [
       { label: "Role", kanji: "役", value: "PM" },
       { label: "Likes", kanji: "好", value: "Coffee, matcha, tea, the moon" },
@@ -351,7 +351,7 @@ export const site: SiteContent = {
 
   footer: {
     farewell: "また夕暮れに",
-    farewellTranslation: "Until the next dusk — the jasmine will still be here.",
+    farewellTranslation: "Until the next dusk, the jasmine will still be here.",
     links: [
       { label: "GitHub", href: GITHUB_URL },
       { label: "Portfolio", href: PORTFOLIO_URL },

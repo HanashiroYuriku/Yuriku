@@ -70,8 +70,14 @@ export function Profile({
           </figure>
 
           <div>
-            <p className="text-xs font-medium tracking-[0.2em] text-balance text-jade-deep uppercase sm:tracking-[0.25em]">
-              {section.role}
+            <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs font-medium tracking-[0.2em] text-jade-deep uppercase sm:tracking-[0.25em]">
+              <span lang="ja" className="font-mincho text-sm tracking-[0.2em] normal-case">
+                {section.role.ja}
+              </span>
+              <span aria-hidden="true" className="hidden text-gold sm:inline">
+                ◆
+              </span>
+              <span>{section.role.en}</span>
             </p>
             <dl className="mt-6 divide-y divide-gold/25 border-y border-gold/25">
               {section.facts.map((fact) => (
