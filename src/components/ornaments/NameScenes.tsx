@@ -277,24 +277,25 @@ export function NameScene({ motif, ...rest }: NameSceneProps) {
 }
 
 /**
- * The castle between two jasmine blossoms, on a gentle rise: the small device in the middle
+ * A torii gate between two jasmine blossoms, on a gentle rise: the small device in the middle
  * of each section's gold rule. One colour (`currentColor`). Decorative.
  */
-export function CastleBloom(props: Omit<SVGProps<SVGSVGElement>, "children">) {
+export function ToriiBloom(props: Omit<SVGProps<SVGSVGElement>, "children">) {
   return (
     <svg viewBox="0 74 200 112" fill="currentColor" aria-hidden="true" focusable="false" {...props}>
       <path d="M8 184Q100 168 192 184V186H8Z" />
-      <path
-        d={keep(100, 180, [
-          [60, 20],
-          [44, 16],
-          [28, 14],
-        ])}
-      />
-      <Blossom x={42} y={160} s={0.38} r={8} />
-      <Blossom x={158} y={160} s={0.38} r={-8} />
-      <Blossom x={16} y={174} s={0.2} r={-20} />
-      <Blossom x={184} y={174} s={0.2} r={20} />
+      {/* kasagi (the upswept top beam) and the shimaki under it */}
+      <path d="M42 86Q100 98 158 86L155 96Q100 106 45 96Z" />
+      <rect x={54} y={101} width={92} height={6} />
+      {/* the two pillars, slightly splayed */}
+      <path d="M67 107H77L79 182H65Z M123 107H133L135 182H121Z" />
+      {/* nuki (the tie beam) and the gakuzuka strut between the beams */}
+      <rect x={56} y={124} width={88} height={7} />
+      <rect x={96} y={107} width={8} height={17} />
+      <Blossom x={38} y={162} s={0.36} r={8} />
+      <Blossom x={162} y={162} s={0.36} r={-8} />
+      <Blossom x={14} y={175} s={0.2} r={-20} />
+      <Blossom x={186} y={175} s={0.2} r={20} />
     </svg>
   );
 }
