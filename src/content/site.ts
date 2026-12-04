@@ -209,7 +209,7 @@ export const site: SiteContent = {
         summary:
           "A Next.js template in TypeScript and Tailwind CSS, shaped for monitoring dashboards and telemetry visualisation.",
         date: "August 2026",
-        status: "On hold",
+        status: "Maintained",
         tags: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"],
         features: ["Dashboard layout", "Responsive design", "Component-driven UI"],
         links: [{ label: "Repository", href: `${GITHUB_URL}/sandrone` }],
@@ -268,7 +268,7 @@ export const site: SiteContent = {
         summary:
           "Built on the Ayaka template: an API that works out Genshin Impact character ascensions, tracks weapon upgrades and plans daily farming.",
         date: "April 2026",
-        status: "Ongoing",
+        status: "On hold",
         tags: ["Go", "PostgreSQL", "Fiber"],
         features: [
           "RESTful design",

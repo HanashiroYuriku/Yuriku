@@ -183,6 +183,25 @@
   }
 }
 
+/* The moon: a slowly breathing halo and a cloud drifting across (transform/opacity only). */
+.moon-halo {
+  animation: moon-halo 9s ease-in-out infinite;
+}
+@keyframes moon-halo {
+  50% {
+    opacity: 0.6;
+    transform: scale(0.94);
+  }
+}
+.moon-cloud {
+  animation: moon-cloud 26s ease-in-out infinite alternate;
+}
+@keyframes moon-cloud {
+  to {
+    transform: translateX(14%);
+  }
+}
+
 /* Scroll reveal: only hidden once JS has marked the page, so content never stays invisible. */
 .js [data-reveal]:not([data-revealed]) {
   opacity: 0;
