@@ -8,7 +8,9 @@ Built with Next.js (App Router, TypeScript strict), Tailwind CSS v4, `next/font`
 `next/image`. It deploys to Vercel with no extra configuration.
 
 **The theme, colours, type, paper pieces and motion rules are in
-[docs/DESIGN.md](docs/DESIGN.md).** Read it before changing anything visual.
+[docs/DESIGN.md](docs/DESIGN.md).** Read it before changing anything visual. Every hidden
+detail (what answers when pressed, what changes by date) is listed in
+[docs/EASTER-EGGS.md](docs/EASTER-EGGS.md).
 
 ## Run it
 

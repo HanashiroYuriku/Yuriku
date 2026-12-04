@@ -28,3 +28,5 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - All copy lives in `src/content/site.ts`. After adding kanji or kana anywhere, run
   `npm run fonts:jp`.
 - Keep contrast at WCAG AA and respect `prefers-reduced-motion`.
+- When adding, changing or removing an easter egg or date-based detail, update
+  `docs/EASTER-EGGS.md` in the same commit.
