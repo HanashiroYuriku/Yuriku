@@ -102,6 +102,18 @@ Kanji stay in Mincho. No tracked uppercase on cards; that style belongs to secti
   `.night-fog`, `.petal`, `animate-rise`, `animate-float`. Reuse them before adding new keyframes.
 - Easing: `ease-(--ease-soft)` for UI, `--ease-petal` for drifting things.
 
+## Time, moon and seasons
+
+The page follows the visitor's own clock and calendar: the sky deepens at night (19:00–05:00),
+the hero moon shows tonight's real phase, and a few seasonal moments appear on their days
+(see `src/lib/season.ts` and the README). Rules for adding a season:
+
+- It is decided **before first paint** (`<html data-season>`), and shown with CSS, so there
+  is no flash and no extra JavaScript. Notes use `.season-note` with `data-season-note`.
+- Keep it a light touch: one change of colour or glow, and at most one short note. The page
+  must look complete on every ordinary day.
+- Japanese text in a note needs `npm run fonts:jp`.
+
 ## Interaction and speech
 
 Yuriku "talks" through one speech bubble at a time: `speak(line, at)` in `src/lib/speech.ts`.

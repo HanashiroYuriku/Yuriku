@@ -133,8 +133,15 @@ characters still render, in the visitor's system Mincho font.
   「願い事を… make a wish」 note (the words are in `footer.wish`). The Instagram and TikTok
   links hang as paper lanterns (`footer.links`). `src/app/not-found.tsx` is a themed "path
   that has not bloomed yet" page.
-- **Previewing.** Add `?moon=0.5` (0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter)
-  and/or `?time=night` or `?time=dusk` to the URL to see other phases and skies.
+- **Seasons.** The visitor's calendar marks four moments of the Japanese year
+  (`src/lib/season.ts`): 花見 (25 March – 10 April) turns the petals to cherry blossom; 七夕
+  (1–7 July) lights the tanzaku and adds a note under them; on a full moon between 7 September
+  and 8 October the moon's note reads 「中秋の名月」; and the footer wishes 「よいお年を」 from
+  28 December, then 「あけましておめでとう」 on 1–3 January. The words live in
+  `hero.moon.harvestMoon`, `works.tanabata` and `footer.seasons`.
+- **Previewing.** Add `?moon=0.5` (0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter),
+  `?time=night` or `?time=dusk`, and/or `?date=07-07` (or `?date=2026-12-31`) to the URL to
+  see other phases, skies and seasons.
 
 ## Notes
 
