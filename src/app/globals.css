@@ -242,6 +242,28 @@
   }
 }
 
+/* The 花城 seal stamps down when pressed (TalkingSeal sets data-stamp for a moment). */
+.talking-seal {
+  transition: transform 0.3s var(--ease-soft);
+}
+.talking-seal:hover {
+  transform: rotate(-4deg) scale(1.04);
+}
+.talking-seal[data-stamp] {
+  animation: seal-stamp 0.6s var(--ease-soft);
+}
+@keyframes seal-stamp {
+  0% {
+    transform: translateY(-10%) scale(1.12) rotate(-6deg);
+  }
+  35% {
+    transform: translateY(0) scale(0.9) rotate(0deg);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+}
+
 /*
  * Night: after 19:00 and before 05:00 on the visitor's clock (set by a tiny script in the
  * layout before first paint), the hero sky deepens, the moon glows brighter and the castle

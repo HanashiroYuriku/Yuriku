@@ -66,6 +66,13 @@ export const site: SiteContent = {
     skipToContent: "Skip to content",
     navLabel: "Sections",
     opensInNewTab: "opens in a new tab",
+    seal: {
+      label: "Press the Hanashiro seal",
+      speech: {
+        ja: "ぽんっ！花城の印、押しといたよ〜",
+        en: "Pon! Stamped with the Hanashiro seal~",
+      },
+    },
     projects: {
       role: "Role",
       tags: "Stack and topics",
@@ -79,7 +86,7 @@ export const site: SiteContent = {
   meta: {
     title: "Hanashiro Yuriku · 花城優莉玖",
     description:
-      "The home of Hanashiro Yuriku — the pen name behind a handful of software projects. Illustrations, the meaning of the name, and links to code and work, under a jasmine-scented dusk sky.",
+      "The home of Hanashiro Yuriku; the pen name behind a handful of software projects. Illustrations, the meaning of the name, and links to code and work, under a jasmine-scented dusk sky.",
     url: "https://yuriku.seleniasync.com",
     locale: "en_US",
   },
@@ -126,7 +133,7 @@ export const site: SiteContent = {
         reading: "Hanashiro",
         kana: "はなしろ",
         meaning: "Flower castle",
-        note: "A white castle wrapped in blossoms — the home this site is named after.",
+        note: "A white castle wrapped in blossoms; the home this site is named after.",
         motif: "castle",
       },
       {
@@ -172,7 +179,7 @@ export const site: SiteContent = {
     ],
     motto: {
       text: "まず動かし、次に磨き、二度は書かず。",
-      translation: "Make it work, then make it right — and never write it twice.",
+      translation: "Make it work, then make it right; and never write it twice.",
     },
   },
 

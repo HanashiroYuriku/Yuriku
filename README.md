@@ -119,11 +119,12 @@ characters still render, in the visitor's system Mincho font.
   decides this before the first paint, so there is no flash.
 - **She talks.** Pressing the moon scatters jasmine petals and Yuriku bounces and says
   「月、めっちゃ綺麗ねー！笑」 in her speech bubble; pressing Yuriku herself makes her say
-  「やっほー、ゆりくだよ！」. Anything can make her speak through `speak()` in
-  `src/lib/speech.ts`; her one bubble shows the latest line. Both work with the
-  keyboard (Tab, then Enter) and are read out by screen readers. The words live in
-  `hero.moon` and `hero.hello` in `src/content/site.ts`; run `npm run fonts:jp` after
-  changing them.
+  「やっほー、ゆりくだよ！」. Pressing the 花城 seal (beside the motto, and in the footer)
+  stamps it down and she answers in a bubble beside that seal. Anything can make her speak
+  through `speak(line, at)` in `src/lib/speech.ts`; only one bubble shows at a time, the
+  latest line, beside whatever was pressed. All of these work with the keyboard (Tab, then
+  Enter) and are read out by screen readers. The words live in `hero.moon`, `hero.hello`
+  and `ui.seal` in `src/content/site.ts`; run `npm run fonts:jp` after changing them.
 - **Footer and 404.** The footer closes under a young crescent; `src/app/not-found.tsx` is a
   themed "path that has not bloomed yet" page.
 - **Previewing.** Add `?moon=0.5` (0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter)

@@ -12,7 +12,7 @@ type SpeechCardProps = {
   /** Position and maximum width of the card (it is otherwise as wide as its text). */
   className?: string;
   /** Which corner the little tail points from, towards the speaker. */
-  tail?: "top-left" | "bottom-left" | "none";
+  tail?: "top-left" | "top-right" | "bottom-left" | "none";
 };
 
 /** Something said aloud, in Japanese with an English line under it, on a slip of washi. */
@@ -22,16 +22,17 @@ export function SpeechCard({ open, speech, lineId, className, tail = "none" }: S
       {open && (
         <div
           key={lineId}
-          className="relative animate-rise rounded-xl border border-gold/50 bg-jasmine/95 washi px-4 py-3 text-left shadow-lift"
+          className="relative animate-rise rounded-xl border border-gold/50 bg-jasmine washi px-4 py-3 text-left shadow-lift"
         >
           {tail !== "none" && (
             <span
               aria-hidden="true"
               className={cn(
-                "absolute left-6 size-3 rotate-45 border-gold/50 bg-jasmine",
-                tail === "top-left"
-                  ? "-top-1.5 border-t border-l"
-                  : "-bottom-1.5 border-r border-b",
+                "absolute size-3 rotate-45 border-gold/50 bg-jasmine",
+                tail === "top-right" ? "right-6" : "left-6",
+                tail === "bottom-left"
+                  ? "-bottom-1.5 border-r border-b"
+                  : "-top-1.5 border-t border-l",
               )}
             />
           )}

@@ -94,6 +94,8 @@ export type UiCopy = {
   skipToContent: string;
   navLabel: string;
   opensInNewTab: string;
+  /** The 花城 seal (in Profile and the footer) answers when pressed. */
+  seal: Talkative;
   projects: {
     /** Label before the role, e.g. "Role". */
     role: string;

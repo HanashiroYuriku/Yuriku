@@ -2,17 +2,19 @@ import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
 import { JasmineVine } from "@/components/ornaments/JasmineVine";
 import { Moon } from "@/components/ornaments/Moon";
 import { Petals } from "@/components/ornaments/Petals";
-import { Seal } from "@/components/ui/Seal";
-import type { SiteContent } from "@/types/content";
+import { TalkingSeal } from "@/components/ui/TalkingSeal";
+import type { SiteContent, Talkative } from "@/types/content";
 
 type FooterProps = {
   footer: SiteContent["footer"];
   name: SiteContent["name"];
   opensInNewTab: string;
+  /** The seal answers when pressed. */
+  seal: Talkative;
 };
 
 /** Night has fallen: a crescent moon, the seal, a farewell, and the way out. */
-export function Footer({ footer, name, opensInNewTab }: FooterProps) {
+export function Footer({ footer, name, opensInNewTab, seal }: FooterProps) {
   return (
     <footer className="relative isolate overflow-hidden bg-night px-5 pt-16 pb-10 text-jasmine sm:px-6">
       <Petals count={6} className="opacity-40" />
@@ -33,7 +35,13 @@ export function Footer({ footer, name, opensInNewTab }: FooterProps) {
             className="hidden w-[150px] -rotate-6 opacity-80 min-[420px]:block"
           />
           <JasmineKamon size={64} detailed className="text-gold" />
-          <Seal size={60} className="rotate-2" />
+          <TalkingSeal
+            {...seal}
+            size={60}
+            className="rotate-2"
+            cardClassName="absolute top-full right-0 mt-3 max-w-[15rem]"
+            tail="top-right"
+          />
           <JasmineVine
             width={150}
             leafColor="var(--color-jade-light)"

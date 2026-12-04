@@ -4,12 +4,19 @@ import { JasmineVine } from "@/components/ornaments/JasmineVine";
 import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
 import { JaPhrases } from "@/components/ui/JaPhrases";
-import { Seal } from "@/components/ui/Seal";
+import { TalkingSeal } from "@/components/ui/TalkingSeal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import type { SiteContent } from "@/types/content";
+import type { SiteContent, Talkative } from "@/types/content";
 
 /** Character card: the portrait in a round moon window (丸窓) beside a short list of facts. */
-export function Profile({ section }: { section: SiteContent["profile"] }) {
+export function Profile({
+  section,
+  seal,
+}: {
+  section: SiteContent["profile"];
+  /** The seal beside the motto answers when pressed. */
+  seal: Talkative;
+}) {
   const headingId = `${section.id}-title`;
   const { portrait } = section;
   return (
@@ -89,7 +96,7 @@ export function Profile({ section }: { section: SiteContent["profile"] }) {
               ))}
             </dl>
             <figure className="mt-8 flex items-start gap-4">
-              <Seal size={52} className="mt-1 -rotate-3" />
+              <TalkingSeal {...seal} size={52} className="mt-1 -rotate-3" />
               <div>
                 <blockquote>
                   <p lang="ja" className="font-mincho text-xl leading-snug text-twilight">

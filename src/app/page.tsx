@@ -14,7 +14,7 @@ export default function Home() {
       <main id="main">
         <Hero name={site.name} hero={site.hero} />
         <NameMeaning section={site.nameMeaning} />
-        <Profile section={site.profile} />
+        <Profile section={site.profile} seal={site.ui.seal} />
         <Projects
           section={site.projects}
           labels={site.ui.projects}
@@ -22,7 +22,12 @@ export default function Home() {
         />
         <Works section={site.works} opensInNewTab={site.ui.opensInNewTab} />
       </main>
-      <Footer footer={site.footer} name={site.name} opensInNewTab={site.ui.opensInNewTab} />
+      <Footer
+        footer={site.footer}
+        name={site.name}
+        opensInNewTab={site.ui.opensInNewTab}
+        seal={site.ui.seal}
+      />
     </>
   );
 }
