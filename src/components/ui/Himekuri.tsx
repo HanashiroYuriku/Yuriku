@@ -77,8 +77,8 @@ function Page({
  * from the visitor's own clock (lib/tonight). Pressing it tears the top page away; underneath
  * is the same day, of course, and Yuriku says so.
  *
- * The server cannot know the date, so it renders a blank pad of the same size, filled in after
- * hydration; nothing moves. The torn page is a copy that falls (transform and opacity only),
+ * The server cannot know the date, so it renders an invisible blank pad of the same size; the
+ * calendar fades in, already filled in, once the page runs in the browser. Nothing moves. The torn page is a copy that falls (transform and opacity only),
  * hidden under reduced motion.
  */
 export function Himekuri({ calendar, className }: HimekuriProps) {
@@ -101,7 +101,13 @@ export function Himekuri({ calendar, className }: HimekuriProps) {
     `${calendar.weekdays[tonight.weekday].en}, ${calendar.months[tonight.month].en} ${tonight.day} · ${calendar.times[tonight.time].en} · ${calendar.moons[tonight.moon].en}`;
 
   return (
-    <div className={cn("sway", className)}>
+    <div
+      className={cn(
+        "sway transition-opacity duration-700 ease-(--ease-soft)",
+        !tonight && "opacity-0",
+        className,
+      )}
+    >
       {/* the nail and the string it hangs from */}
       <span aria-hidden="true" className="mx-auto block size-1.5 rounded-full bg-gold/80" />
       <span aria-hidden="true" className="mx-auto block h-3 w-px bg-horizon-gold/70" />

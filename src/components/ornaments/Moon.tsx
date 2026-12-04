@@ -49,7 +49,8 @@ const WISH_MS = 2600;
  * an optional wisp of cloud. All motion is transform and opacity only, and stops under
  * reduced motion (see globals.css).
  *
- * The server renders a full moon; in the browser it settles on tonight's phase.
+ * The server cannot know tonight's phase, so a live moon is rendered invisible and fades in
+ * on tonight's phase once the page is running in the browser.
  */
 export function Moon({
   className,
@@ -104,7 +105,14 @@ export function Moon({
       aria-hidden={actionLabel ? undefined : true}
       className={cn("group/moon aspect-square", !actionLabel && "pointer-events-none", className)}
     >
-      <div className="relative size-full">
+      {/* tonight's moon stays hidden until the browser knows tonight, then fades in, so the
+          server's placeholder full moon never flashes and switches */}
+      <div
+        className={cn(
+          "relative size-full transition-opacity duration-700 ease-(--ease-soft)",
+          phase === undefined && !tonight && "opacity-0",
+        )}
+      >
         {/* halo: a plain gradient, cheaper than an SVG blur; fainter for a thin moon */}
         {/* opacity rounded, so the server and the browser write the same style attribute */}
         <div
