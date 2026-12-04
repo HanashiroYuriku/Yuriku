@@ -1,5 +1,6 @@
 import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
 import { JasmineVine } from "@/components/ornaments/JasmineVine";
+import { Moon } from "@/components/ornaments/Moon";
 import { Petals } from "@/components/ornaments/Petals";
 import { Seal } from "@/components/ui/Seal";
 import type { SiteContent } from "@/types/content";
@@ -10,11 +11,17 @@ type FooterProps = {
   opensInNewTab: string;
 };
 
-/** Night has fallen: the seal, a farewell, and the way out. */
+/** Night has fallen: a crescent moon, the seal, a farewell, and the way out. */
 export function Footer({ footer, name, opensInNewTab }: FooterProps) {
   return (
     <footer className="relative isolate overflow-hidden bg-night px-5 pt-16 pb-10 text-jasmine sm:px-6">
       <Petals count={6} className="opacity-40" />
+      {/* the page opens under a full moon and closes under a young crescent */}
+      <Moon
+        phase={0.13}
+        cloud={false}
+        className="absolute top-8 right-[7%] w-10 sm:top-10 sm:right-[10%] sm:w-14"
+      />
       <div className="relative mx-auto flex max-w-4xl flex-col items-center text-center">
         <div className="flex items-center gap-2 sm:gap-4">
           <JasmineVine
