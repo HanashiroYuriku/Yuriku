@@ -117,6 +117,16 @@ characters still render, in the visitor's system Mincho font.
 
 - **Real phase.** The hero moon shows tonight's actual phase, worked out in the visitor's
   browser (`src/lib/moon.ts`). On a full moon a small 「今宵は満月」 appears beneath it.
+- **The castle's calendar.** Above the hero eyebrow, a line such as 「師走四日 · 宵 · 三日月」
+  (December 4 · evening · crescent moon) gives today in the old month names, the hour in words
+  and the moon's traditional name, all from the visitor's clock. Its words live in
+  `hero.calendar`; the rules (which hours are 宵, which moon age is 十三夜) are in
+  `src/lib/tonight.ts`, which the moon and the favicon share.
+- **Favicon.** Once the page is open, the tab icon becomes tonight's moon in its phase. The
+  jasmine crest in `src/app/icon.svg` stays the icon for bookmarks and search results.
+- **Furigana.** Hovering a project card or a tanzaku (or tabbing into it) shows the reading of
+  its kanji above it: いち for 壱, くら for 庫. Tanzaku readings are `kanjiReading` in
+  `works.links`; card numbers read themselves.
 - **Night.** Between 19:00 and 05:00 on the visitor's clock the hero sky deepens, the moon
   glows brighter and the castle windows light up. A tiny script in `src/app/layout.tsx`
   decides this before the first paint, so there is no flash.
