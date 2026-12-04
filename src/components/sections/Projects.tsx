@@ -1,7 +1,9 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { JasmineVine } from "@/components/ornaments/JasmineVine";
 import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
-import { Card } from "@/components/ui/Card";
+import { WashiSheet } from "@/components/ui/WashiSheet";
+import { cn } from "@/lib/cn";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Project, SiteContent, UiCopy } from "@/types/content";
@@ -23,7 +25,7 @@ type ProjectsProps = {
   opensInNewTab: string;
 };
 
-const GRID = "grid gap-6 sm:grid-cols-2 lg:grid-cols-3";
+const GRID = "grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3";
 
 /**
  * Project cards on washi paper: number, date and status, name and kind, summary, stack,
@@ -39,6 +41,7 @@ export function Projects({ section, labels, opensInNewTab }: ProjectsProps) {
     <Reveal as="li" key={project.id} delay={(i % 3) * 110}>
       <ProjectCard
         project={project}
+        index={i}
         number={formalNumeral(i + 1)}
         labels={labels}
         opensInNewTab={opensInNewTab}
@@ -98,21 +101,48 @@ export function Projects({ section, labels, opensInNewTab }: ProjectsProps) {
   );
 }
 
-/** Status pill colours, by the lower-cased status. Unknown statuses get the quiet style. */
+/** Ink colour of the status stamp, by the lower-cased status. Unknown statuses get plain ink. */
 const STATUS_TONE: Record<string, string> = {
-  ongoing: "bg-jade/10 text-jade-deep ring-jade/35",
-  maintained: "bg-violet/10 text-violet ring-violet/35",
-  finished: "bg-gold/15 text-gold-deep ring-gold/50",
+  ongoing: "text-jade-deep border-jade/60",
+  maintained: "text-violet border-violet/60",
+  finished: "text-gold-deep border-gold-deep/50",
 };
-const QUIET_TONE = "bg-ink/5 text-ink-soft ring-ink/15";
+const QUIET_TONE = "text-ink-soft border-ink/30";
+
+/** Each sheet is pinned a little crooked, with its own colour of washi tape. */
+const TILTS = ["-0.7deg", "0.5deg", "-0.3deg", "0.6deg", "-0.5deg", "0.35deg"];
+const TAPES = [
+  "bg-lavender/60",
+  "bg-horizon-pink/70",
+  "bg-jade-light/45",
+  "bg-horizon-gold/80",
+  "bg-amethyst-light/60",
+];
+
+/** A loose, hand-drawn ring, as if the number had been circled in ink. */
+function InkCircle({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" className={className}>
+      <path
+        d="M39 13C33 5 18 4 10 12C3 19 4 33 13 40C22 46 37 43 42 33C45 26 44 18 37 10"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.8}
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
 
 function ProjectCard({
   project,
+  index,
   number,
   labels,
   opensInNewTab,
 }: {
   project: Project;
+  index: number;
   number: string;
   labels: UiCopy["projects"];
   opensInNewTab: string;
@@ -121,28 +151,38 @@ function ProjectCard({
   const hasLinks = !!project.links?.length;
 
   return (
-    <Card as="article" interactive className="group flex h-full flex-col p-6 sm:p-7">
+    <WashiSheet
+      as="article"
+      style={{ "--tilt": TILTS[index % TILTS.length] } as CSSProperties}
+      className="group flex h-full rotate-(--tilt) flex-col p-6 pt-8 transition duration-500 ease-(--ease-soft) hover:-translate-y-1 hover:rotate-0 sm:p-7 sm:pt-9"
+    >
+      {/* washi tape holding the sheet up */}
       <span
         aria-hidden="true"
-        className="absolute top-0 left-6 h-1 w-12 rounded-b-full bg-linear-to-r from-gold to-horizon-gold"
+        className={cn(
+          "washi-tape absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2",
+          index % 2 ? "rotate-2" : "-rotate-3",
+          TAPES[index % TAPES.length],
+        )}
       />
 
-      {/* number and status */}
+      {/* number, circled in ink, and the status, stamped */}
       <div className="flex items-center justify-between gap-3">
         <span
           lang="ja"
           aria-hidden="true"
-          className="grid h-10 min-w-10 place-items-center rounded-md px-1.5 font-mincho text-lg font-bold text-violet ring-1 ring-violet/35 transition-colors duration-500 group-hover:bg-violet group-hover:text-jasmine"
+          className="relative grid h-12 min-w-12 place-items-center px-1.5 font-mincho text-lg font-bold text-violet"
         >
+          <InkCircle className="absolute inset-0 size-full text-violet/55 transition-transform duration-700 ease-(--ease-soft) group-hover:rotate-12" />
           {number}
         </span>
         {project.status && (
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ${
-              STATUS_TONE[project.status.toLowerCase()] ?? QUIET_TONE
-            }`}
+            className={cn(
+              "-rotate-3 rounded-[3px] border-[1.5px] px-2 py-0.5 text-[0.7rem] font-semibold tracking-[0.18em] uppercase",
+              STATUS_TONE[project.status.toLowerCase()] ?? QUIET_TONE,
+            )}
           >
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
             {project.status}
           </span>
         )}
@@ -168,10 +208,8 @@ function ProjectCard({
           {project.date}
         </p>
       )}
-      <h3 className="mt-1.5 font-display text-[1.7rem] leading-tight text-twilight">
-        {project.title}
-      </h3>
-      {project.subtitle && <p className="text-sm text-ink-soft">{project.subtitle}</p>}
+      <h3 className="mt-1 font-hand text-[1.65rem] leading-snug text-twilight">{project.title}</h3>
+      {project.subtitle && <p className="mt-1 text-sm text-ink-soft">{project.subtitle}</p>}
 
       <p className="mt-4 text-[0.95rem] leading-relaxed text-ink-soft">{project.summary}</p>
       {project.role && (
@@ -184,7 +222,7 @@ function ProjectCard({
         {project.tags.map((tag) => (
           <li
             key={tag}
-            className="rounded-full bg-jade/10 px-2.5 py-0.5 text-xs text-jade-deep ring-1 ring-jade/30"
+            className="rounded-sm border border-dashed border-jade/45 px-2 py-0.5 text-xs text-jade-deep"
           >
             {tag}
           </li>
@@ -201,7 +239,7 @@ function ProjectCard({
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative z-10 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-violet underline decoration-gold/50 underline-offset-4 transition hover:text-twilight hover:decoration-gold"
+                className="relative z-10 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-violet underline decoration-gold/60 decoration-wavy underline-offset-4 transition hover:text-twilight hover:decoration-gold"
               >
                 {link.label}
                 <span aria-hidden="true">↗</span>
@@ -215,7 +253,7 @@ function ProjectCard({
             // their height. The panel is positioned against the card (the nearest positioned
             // ancestor); the toggle stays above it so it can close it again.
             <details className="group/feat">
-              <summary className="relative z-10 inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-full border border-violet/30 bg-jasmine/70 px-3.5 text-sm font-medium text-violet transition select-none hover:border-violet/60 hover:bg-white [&::-webkit-details-marker]:hidden">
+              <summary className="relative z-10 inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 px-1 font-hand text-base text-violet transition select-none hover:text-twilight [&::-webkit-details-marker]:hidden">
                 <span className="group-open/feat:hidden">
                   {labels.features}{" "}
                   <span className="text-ink-soft">({project.features!.length})</span>
@@ -228,9 +266,9 @@ function ProjectCard({
                   +
                 </span>
               </summary>
-              <div className="absolute inset-0 z-[5] flex flex-col overflow-y-auto bg-jasmine washi p-6 pb-24 sm:p-7 sm:pb-24">
-                <p className="flex items-baseline justify-between gap-3 border-b border-gold/30 pb-3">
-                  <span className="font-display text-xl text-twilight">
+              <div className="absolute inset-1.5 z-[5] flex flex-col overflow-y-auto bg-[#f8f3e8] washi p-6 pt-8 pb-24 sm:p-7 sm:pt-9 sm:pb-24">
+                <p className="flex items-baseline justify-between gap-3 border-b border-dashed border-gold/50 pb-3">
+                  <span className="font-hand text-xl text-twilight">
                     {labels.features}
                     <span className="text-ink-soft"> · {project.title}</span>
                   </span>
@@ -254,6 +292,6 @@ function ProjectCard({
           )}
         </div>
       )}
-    </Card>
+    </WashiSheet>
   );
 }

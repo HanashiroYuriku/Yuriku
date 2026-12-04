@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Cormorant_Garamond, Inter, Kalam } from "next/font/google";
 import localFont from "next/font/local";
+import { PaperFilters } from "@/components/ornaments/PaperFilters";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -17,6 +18,17 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
+});
+
+// Handwriting, for the notes on the project cards. Windows shows Segoe Script (see
+// --font-hand in globals.css); Kalam is its free stand-in elsewhere. Below the fold, so not
+// preloaded, and only downloaded where Segoe Script is missing.
+const kalam = Kalam({
+  variable: "--font-kalam",
+  subsets: ["latin"],
+  weight: ["400"],
+  display: "swap",
+  preload: false,
 });
 
 // A self-hosted Noto Serif JP subset with only the characters the site uses (~16 KB per weight).
@@ -66,7 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${inter.variable} ${notoSerifJp.variable} antialiased`}
+      className={`${cormorant.variable} ${inter.variable} ${kalam.variable} ${notoSerifJp.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -77,7 +89,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         */}
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
       </head>
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        <PaperFilters />
+        {children}
+      </body>
     </html>
   );
 }
