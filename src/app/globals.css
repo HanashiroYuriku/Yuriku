@@ -30,7 +30,7 @@
   --color-gold: #d6b25e;
   --color-gold-deep: #8a6a1f; /* gold for small text on paper (AA) */
   --color-seal: #b8283e; /* only for the 花城 seal */
-  --color-thread: #d4485f; /* the red string of fate (赤い糸), and the strings things hang on */
+  --color-thread: #d4485f; /* red cord: the strings things hang on, and the mizuhiki (水引) */
 
   /* type — the variables come from next/font in layout.tsx */
   --font-display: var(--font-cormorant), "Cormorant Garamond", "Times New Roman", serif;
@@ -538,38 +538,6 @@
     opacity: 0;
   }
 }
-/*
- * The red string of fate (赤い糸): tied in a knot under the crest on the window sill, it runs
- * down the page's edge to the lanterns in the footer (RedThread.tsx), drawn as the visitor
- * scrolls. Tugging it (pressing the knot sets html[data-tug]) sends a soft glow along it.
- */
-.thread-glow {
-  opacity: 0;
-}
-html[data-tug] .thread-glow {
-  animation: thread-glow 1.6s var(--ease-soft);
-}
-@keyframes thread-glow {
-  25% {
-    opacity: 0.55;
-  }
-}
-html[data-tug] .thread-knot {
-  animation: thread-knot 0.6s var(--ease-soft);
-}
-@keyframes thread-knot {
-  40% {
-    scale: 1.6;
-  }
-}
-.thread-bow {
-  opacity: 0;
-  transition: opacity 0.6s var(--ease-soft);
-}
-.thread-bow[data-tied] {
-  opacity: 1;
-}
-
 @keyframes himekuri-shade {
   0% {
     opacity: 0;

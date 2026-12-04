@@ -167,11 +167,6 @@ export type SiteContent = {
      */
     greeting: Speech;
     /**
-     * The red string of fate (運命の赤い糸), knotted under the crest on her window sill, which
-     * runs down the whole page to the lanterns in the footer. Pressing the knot tugs it.
-     */
-    thread: Talkative;
-    /**
      * The tear-off day calendar (日めくり) hanging beside the window: the old month name, the
      * day, the weekday, the hour in words and the moon's name, from the visitor's own clock
      * (lib/tonight). `tear` is pressing it: the page tears away, and she has a word about it.

@@ -4,7 +4,6 @@ import { JasmineVine } from "@/components/ornaments/JasmineVine";
 import { Moon } from "@/components/ornaments/Moon";
 import { Fireflies, ShootingStars } from "@/components/ornaments/NightLife";
 import { Petals } from "@/components/ornaments/Petals";
-import { ThreadEnd } from "@/components/ornaments/RedThread";
 import { Stars } from "@/components/ornaments/Stars";
 import { TalkingSeal } from "@/components/ui/TalkingSeal";
 import type { SiteContent, Talkative } from "@/types/content";
@@ -86,9 +85,7 @@ export function Footer({ footer, name, opensInNewTab, seal }: FooterProps) {
           </p>
         ))}
         {/* the way out, as paper lanterns (提灯) hung on short strings */}
-        <ul className="relative mt-8 flex flex-wrap justify-center gap-x-8 gap-y-4">
-          {/* the red string of fate from Yuriku's finger ends here, in a bow (RedThread) */}
-          <ThreadEnd className="top-[45%] -left-5" />
+        <ul className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-4">
           {footer.links.map((link, i) => (
             <li
               key={link.href}

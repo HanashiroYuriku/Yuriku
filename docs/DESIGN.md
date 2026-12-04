@@ -49,11 +49,9 @@ be reused.
   `gold` (crests, rules; small text on paper: `gold-deep`).
 - **`seal`** red is **only** for the 花城 seal and the "finished" stamp. Do not use it as a
   general accent.
-- **`thread`** is the red string of fate (運命の赤い糸), a brighter scarlet than the seal: a
-  twisted cord (dark edge, red core, light strands) knotted under the crest on Yuriku's
-  window sill, which runs down the page's left margin to a bow beside
-  the footer lanterns (`RedThread.tsx`), and every string something hangs on (the day
-  calendar, the tanzaku, the lanterns). Use it for strings only.
+- **`thread`** is red cord, a brighter scarlet than the seal (a nod to the red string of
+  fate, 赤い糸): every string something hangs on (the day calendar, the tanzaku, the
+  lanterns) and the red of the mizuhiki knots. Use it for cords only.
 
 Contrast is WCAG AA everywhere. The `-deep` variants exist for small text on paper; plain
 `jade`/`gold` are for shapes and large text only.
@@ -88,6 +86,7 @@ on hold indigo `#46549a` 休止.
 | `Seal`                  | `src/components/ui/Seal.tsx`                | the red 花城 seal (落款); `TalkingSeal` is the pressable one                                       |
 | `CrestTile` / `HexTile` | `src/components/ornaments/CrestTile.tsx`    | the jasmine crest in a hexagon (night or soft tone); replaced every "gem" icon                     |
 | `JasmineKamon`          | `src/components/ornaments/JasmineKamon.tsx` | the crest itself: logo, footer, small marks                                                        |
+| `MizuhikiTie`           | `src/components/ornaments/Mizuhiki.tsx`     | a red-and-gold mizuhiki cord in an awaji knot (あわじ結び), laid across the seam between sections  |
 
 Rules of thumb: paper things **tilt a little** (`rotate-(--tilt)`) and **straighten on
 hover**; nothing on paper has a hard drop shadow or rounded-full pill shape; links on paper
@@ -103,9 +102,6 @@ Kanji stay in Mincho. No tracked uppercase on cards; that style belongs to secti
 - CSS only, and only `transform` and `opacity`, so it stays cheap.
 - Everything stops under `prefers-reduced-motion` (see the end of `globals.css`); decorative
   extras such as falling stars and petal bursts are hidden entirely there.
-- The red string draws itself as the visitor scrolls, always a little ahead of the bottom of
-  the screen (JavaScript, measured from the page, re-measured on resize). Its course runs in
-  the left margin, so keep that strip clear of text. Under reduced motion it is simply there.
 - Shared classes: `.sway` (tanzaku, lanterns), `.twinkle`, `.firefly`, `.shooting-star`,
   `.night-fog`, `.petal`, `animate-rise`, `animate-float`. Reuse them before adding new keyframes.
 - Easing: `ease-(--ease-soft)` for UI, `--ease-petal` for drifting things.
