@@ -275,3 +275,26 @@ export function NameScene({ motif, ...rest }: NameSceneProps) {
     </svg>
   );
 }
+
+/**
+ * The castle between two jasmine blossoms, on a gentle rise: the small device in the middle
+ * of each section's gold rule. One colour (`currentColor`). Decorative.
+ */
+export function CastleBloom(props: Omit<SVGProps<SVGSVGElement>, "children">) {
+  return (
+    <svg viewBox="0 74 200 112" fill="currentColor" aria-hidden="true" focusable="false" {...props}>
+      <path d="M8 184Q100 168 192 184V186H8Z" />
+      <path
+        d={keep(100, 180, [
+          [60, 20],
+          [44, 16],
+          [28, 14],
+        ])}
+      />
+      <Blossom x={42} y={160} s={0.38} r={8} />
+      <Blossom x={158} y={160} s={0.38} r={-8} />
+      <Blossom x={16} y={174} s={0.2} r={-20} />
+      <Blossom x={184} y={174} s={0.2} r={20} />
+    </svg>
+  );
+}

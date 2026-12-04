@@ -1,4 +1,4 @@
-import { Jewel } from "@/components/ornaments/Jewel";
+import { CastleBloom } from "@/components/ornaments/NameScenes";
 import { cn } from "@/lib/cn";
 import { Reveal } from "./Reveal";
 
@@ -14,7 +14,7 @@ type SectionHeadingProps = {
   className?: string;
 };
 
-/** Eyebrow, h2 and a gold rule with an amethyst jewel, over a large faint kanji. */
+/** Eyebrow, h2 and a gold rule with the castle between two jasmine blossoms, over a large faint kanji. */
 export function SectionHeading({
   id,
   kanji,
@@ -53,9 +53,11 @@ export function SectionHeading({
       >
         {title}
       </h2>
-      <div className="relative mt-5 flex items-center justify-center gap-3" aria-hidden="true">
+      <div className="relative mt-5 flex items-end justify-center gap-3" aria-hidden="true">
         <span className="h-px w-14 bg-linear-to-r from-transparent to-gold sm:w-20" />
-        <Jewel size={18} />
+        <CastleBloom
+          className={cn("h-auto w-16 shrink-0", dusk ? "text-horizon-gold" : "text-gold")}
+        />
         <span className="h-px w-14 bg-linear-to-l from-transparent to-gold sm:w-20" />
       </div>
       {intro && (
