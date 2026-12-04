@@ -2,7 +2,10 @@ import { useId, type SVGProps } from "react";
 
 type JewelProps = Omit<SVGProps<SVGSVGElement>, "color"> & {
   size?: number | string;
-  /** Add the slow light sweep across the facets (disabled automatically for reduced motion). */
+  /**
+   * Add the slow light sweep across the facets. Off by default: an animated SVG repaints on
+   * the main thread, so keep it to one or two prominent jewels.
+   */
   shimmer?: boolean;
 };
 
@@ -10,7 +13,7 @@ type JewelProps = Omit<SVGProps<SVGSVGElement>, "color"> & {
  * A small faceted jade jewel (玖) seen from above: a hexagonal table surrounded by six
  * triangular facets in three tones of jade, with an optional moving glint.
  */
-export function Jewel({ size = 20, shimmer = true, ...rest }: JewelProps) {
+export function Jewel({ size = 20, shimmer = false, ...rest }: JewelProps) {
   const id = useId().replace(/:/g, "");
   const clipId = `jewel-clip-${id}`;
   const glintId = `jewel-glint-${id}`;

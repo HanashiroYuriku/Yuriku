@@ -62,6 +62,14 @@ Next.js serves resized AVIF/WebP versions on demand; the files in `public/` stay
 If you change the portrait, run `npm run og:portrait` to refresh the JPEG copy used by the
 Open Graph image. The OG renderer cannot read WebP.
 
+## Japanese font
+
+Kanji and kana use a self-hosted Noto Serif JP subset (`src/assets/fonts/`). It holds only
+the characters that appear in `src/`, which keeps it at about 16 KB per weight instead of the
+~70 KB of render-blocking CSS the full Google font needs. **After adding new kanji or kana
+to the content, run `npm run fonts:jp`** to regenerate the subset. Until then, new
+characters still render, in the visitor's system Mincho font.
+
 ## Notes
 
 - Motion (petals, jewel glint, window float, lamp flicker, scroll reveals) is CSS only and

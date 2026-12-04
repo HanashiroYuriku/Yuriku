@@ -140,16 +140,7 @@ export function Skyline({
       <path d={nearPath} fill={nearColor} />
       <g fill={lampColor}>
         {[...mainKeep.lamps, ...turret.lamps].map((l, i) => (
-          <rect
-            key={i}
-            className="lamp"
-            x={l.x}
-            y={l.y}
-            width={l.w}
-            height={l.h}
-            rx={1.5}
-            style={{ animationDelay: `${(i * 0.7) % 5}s` }}
-          />
+          <rect key={i} x={l.x} y={l.y} width={l.w} height={l.h} opacity={0.9} rx={1.5} />
         ))}
       </g>
     </svg>

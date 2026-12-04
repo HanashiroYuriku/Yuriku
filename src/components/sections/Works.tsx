@@ -36,7 +36,7 @@ export function Works({ section, opensInNewTab }: WorksProps) {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex h-full flex-col overflow-hidden rounded-card border border-gold/40 bg-twilight/50 p-7 text-jasmine shadow-[0_20px_50px_-24px_rgb(28_23_51/0.9)] backdrop-blur-sm transition duration-500 ease-(--ease-soft) hover:-translate-y-1 hover:border-gold hover:bg-twilight/70"
+                className="group relative flex h-full flex-col overflow-hidden rounded-card border border-gold/40 bg-twilight/60 p-7 text-jasmine shadow-[0_20px_50px_-24px_rgb(28_23_51/0.9)] transition duration-500 ease-(--ease-soft) hover:-translate-y-1 hover:border-gold hover:bg-twilight/70"
               >
                 {/* lantern glow that warms on hover */}
                 <span
@@ -65,7 +65,7 @@ export function Works({ section, opensInNewTab }: WorksProps) {
                   <span className="mt-2 leading-relaxed text-lavender">{link.description}</span>
                 )}
                 <span className="mt-6 flex items-center gap-2 text-sm text-jasmine/70">
-                  <Jewel size={14} shimmer={false} />
+                  <Jewel size={14} />
                   {link.href.replace(/^https?:\/\//, "")}
                 </span>
                 <span className="sr-only"> ({opensInNewTab})</span>

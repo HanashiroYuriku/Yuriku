@@ -11,7 +11,7 @@ const motifs: Record<NameMotif, ReactNode> = {
   castle: <CastleRoof size={40} className="text-violet" />,
   grace: <Ribbon size={40} className="text-lavender" />,
   jasmine: <Jasmine size={42} detailed color="#fff" outline="var(--color-gold)" />,
-  jewel: <Jewel size={34} />,
+  jewel: <Jewel size={34} shimmer />,
 };
 
 /** 名の由来: one card per part of the name. */

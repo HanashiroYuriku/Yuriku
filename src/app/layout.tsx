@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter, Noto_Serif_JP } from "next/font/google";
+import { Cormorant_Garamond, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -18,11 +19,14 @@ const inter = Inter({
   display: "swap",
 });
 
-// Japanese glyphs are served in small unicode-range slices, so nothing is preloaded.
-const notoSerifJp = Noto_Serif_JP({
+// A self-hosted Noto Serif JP subset with only the characters the site uses (~16 KB per weight).
+// Regenerate with `npm run fonts:jp` after adding new kanji; others fall back to system Mincho.
+const notoSerifJp = localFont({
   variable: "--font-noto-serif-jp",
-  weight: ["500", "700"],
-  preload: false,
+  src: [
+    { path: "../assets/fonts/noto-serif-jp-subset-500.woff2", weight: "500" },
+    { path: "../assets/fonts/noto-serif-jp-subset-700.woff2", weight: "700" },
+  ],
   display: "swap",
 });
 

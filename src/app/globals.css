@@ -122,6 +122,12 @@
   animation: petal-fall var(--petal-duration) linear var(--petal-delay) infinite;
   will-change: transform;
 }
+/* Fewer petals on small screens: lighter for phones, and the sky is narrower anyway. */
+@media (max-width: 640px) {
+  .petal:nth-child(n + 8) {
+    display: none;
+  }
+}
 .petal-inner {
   display: block;
   animation: petal-sway calc(var(--petal-duration) / 3) var(--ease-petal) var(--petal-delay)
@@ -161,19 +167,6 @@
   85%,
   100% {
     transform: translateX(90px) skewX(-18deg);
-  }
-}
-
-.lamp {
-  animation: lamp-flicker 5s ease-in-out infinite;
-}
-@keyframes lamp-flicker {
-  0%,
-  100% {
-    opacity: 0.95;
-  }
-  50% {
-    opacity: 0.55;
   }
 }
 

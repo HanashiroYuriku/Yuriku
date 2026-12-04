@@ -91,6 +91,7 @@ export function Hero({ name, hero }: HeroProps) {
             {/* keystone jewel and jasmine sprigs */}
             <Jewel
               size={34}
+              shimmer
               className="absolute -top-[1.35rem] left-1/2 -translate-x-1/2 drop-shadow-[0_2px_6px_rgb(28_23_51/0.4)]"
             />
             <Jasmine
