@@ -555,10 +555,12 @@ html[data-season="shogatsu"] [data-season-note="shogatsu"] {
 html[data-season="hanami"] {
   --petal-color: #f6c9d6;
 }
-/* 七夕: the tanzaku glow softly, like wishes lit from within */
+/* The tanzaku always glow a little, like wishes lit from within; brightest for 七夕. */
+.tanzaku {
+  filter: drop-shadow(0 0 8px rgb(246 217 168 / 0.3)) drop-shadow(0 0 22px rgb(233 184 200 / 0.16));
+}
 html[data-season="tanabata"] .tanzaku {
-  filter: drop-shadow(0 0 10px rgb(246 217 168 / 0.45))
-    drop-shadow(0 0 26px rgb(233 184 200 / 0.25));
+  filter: drop-shadow(0 0 12px rgb(246 217 168 / 0.6)) drop-shadow(0 0 32px rgb(233 184 200 / 0.35));
 }
 
 /* Scroll reveal: only hidden once JS has marked the page, so content never stays invisible. */

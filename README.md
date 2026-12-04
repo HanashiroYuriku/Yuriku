@@ -135,7 +135,7 @@ characters still render, in the visitor's system Mincho font.
   that has not bloomed yet" page.
 - **Seasons.** The visitor's calendar marks four moments of the Japanese year
   (`src/lib/season.ts`): 花見 (25 March – 10 April) turns the petals to cherry blossom; 七夕
-  (1–7 July) lights the tanzaku and adds a note under them; on a full moon between 7 September
+  (1–7 July) brightens the tanzaku's glow and adds a note under them; on a full moon between 7 September
   and 8 October the moon's note reads 「中秋の名月」; and the footer wishes 「よいお年を」 from
   28 December, then 「あけましておめでとう」 on 1–3 January. The words live in
   `hero.moon.harvestMoon`, `works.tanabata` and `footer.seasons`.
