@@ -449,17 +449,22 @@
 /*
  * A page torn away, the way a hand does it: the bottom corner curls up and towards you (a 3D
  * turn about a slanting line, so the paper looks bent), the page comes free of the binding,
- * then falls in one smooth arc, turning steadily and fading. A shade sweeps over the curl.
- * Every keyframe lists the same transform functions, so each one glides into the next.
+ * then falls, turning steadily and fading. A shade sweeps over the curl.
+ *
+ * The curl (transform), the fall (translate) and the turn (rotate) are three animations
+ * running at once, each in a single smooth curve: the fall begins gently while the curl is
+ * still settling, so the motion never stops between tearing and falling.
  */
 .himekuri-torn {
   z-index: 20;
   box-shadow: 0 6px 12px -4px rgb(28 23 51 / 0.3);
   transform-origin: 20% 0;
   animation:
-    himekuri-tear 1.6s forwards,
+    himekuri-curl 1.6s forwards,
+    himekuri-fall 1.6s cubic-bezier(0.4, 0, 0.8, 0.55) forwards,
+    himekuri-turn 1.6s cubic-bezier(0.5, 0, 0.6, 1) forwards,
     himekuri-fade 1.6s forwards;
-  will-change: transform, opacity;
+  will-change: transform, translate, rotate, opacity;
   pointer-events: none;
 }
 .himekuri-torn::before {
@@ -471,21 +476,33 @@
   opacity: 0;
   animation: himekuri-shade 1.6s forwards;
 }
-@keyframes himekuri-tear {
+@keyframes himekuri-curl {
   0% {
-    transform: perspective(320px) translate(0, 0) rotate3d(1, -1, 0, 0deg) rotate(0deg);
-    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+    transform: perspective(320px) rotate3d(1, -1, 0, 0deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1);
   }
-  32% {
-    transform: perspective(320px) translate(0, -3px) rotate3d(1, -1, 0, 48deg) rotate(-5deg);
+  35% {
+    transform: perspective(320px) rotate3d(1, -1, 0, 48deg);
     animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
   }
-  46% {
-    transform: perspective(320px) translate(6px, 4px) rotate3d(1, -1, 0, 40deg) rotate(2deg);
-    animation-timing-function: cubic-bezier(0.4, 0, 0.7, 0.75);
-  }
   100% {
-    transform: perspective(320px) translate(44px, 175px) rotate3d(1, -1, 0, 12deg) rotate(26deg);
+    transform: perspective(320px) rotate3d(1, -1, 0, 12deg);
+  }
+}
+@keyframes himekuri-fall {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 44px 175px;
+  }
+}
+@keyframes himekuri-turn {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 26deg;
   }
 }
 @keyframes himekuri-fade {
@@ -501,7 +518,7 @@
   0% {
     opacity: 0;
   }
-  32% {
+  35% {
     opacity: 1;
   }
   100% {
