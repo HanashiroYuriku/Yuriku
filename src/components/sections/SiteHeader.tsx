@@ -11,7 +11,7 @@ type SiteHeaderProps = {
 /** Slim fixed header: crest and name on the left, in-page anchors on the right. */
 export function SiteHeader({ name, nameKanji, nav, ui }: SiteHeaderProps) {
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-gold/20 bg-twilight/90 shadow-[0_8px_24px_-16px_rgb(28_23_51/0.8)]">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-gold/25 bg-[#4a3f7a]/80 shadow-[0_8px_24px_-18px_rgb(28_23_51/0.6)] backdrop-blur-md">
       <a
         href="#main"
         className="sr-only rounded-full bg-jasmine px-4 py-2 text-sm text-twilight focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
@@ -29,7 +29,7 @@ export function SiteHeader({ name, nameKanji, nav, ui }: SiteHeaderProps) {
             <span className="font-display text-lg tracking-wide">{name}</span>
             <span
               lang="ja"
-              className="mt-0.5 font-mincho text-[0.65rem] tracking-[0.3em] text-lavender"
+              className="mt-0.5 font-mincho text-[0.65rem] tracking-[0.3em] text-[#d8ccf4]"
             >
               {nameKanji}
             </span>
