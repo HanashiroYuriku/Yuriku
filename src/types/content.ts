@@ -109,6 +109,11 @@ export type UiCopy = {
     close: string;
     /** Toggle that unfolds the older projects; the count is added after it. */
     more: string;
+    /**
+     * Two kanji stamped on a card for each status (keyed by the lower-cased status, e.g.
+     * "on hold"). A status without a stamp shows its English word only.
+     */
+    stamps: Record<string, string>;
   };
 };
 

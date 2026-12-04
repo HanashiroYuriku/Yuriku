@@ -80,6 +80,12 @@ export const site: SiteContent = {
       features: "Highlights",
       close: "Close",
       more: "More projects",
+      stamps: {
+        ongoing: "進行",
+        maintained: "保守",
+        finished: "完了",
+        "on hold": "休止",
+      },
     },
   },
 

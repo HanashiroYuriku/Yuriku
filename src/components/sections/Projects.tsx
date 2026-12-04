@@ -101,13 +101,17 @@ export function Projects({ section, labels, opensInNewTab }: ProjectsProps) {
   );
 }
 
-/** Ink colour of the status stamp, by the lower-cased status. Unknown statuses get plain ink. */
-const STATUS_TONE: Record<string, string> = {
-  ongoing: "text-jade-deep border-jade/60",
-  maintained: "text-violet border-violet/60",
-  finished: "text-gold-deep border-gold-deep/50",
+/**
+ * Ink of the status stamp, by the lower-cased status, like the coloured stamps on an omikuji
+ * fortune slip. Unknown statuses get plain ink.
+ */
+const STAMP_TONE: Record<string, string> = {
+  ongoing: "bg-jade-deep",
+  maintained: "bg-violet",
+  finished: "bg-seal",
+  "on hold": "bg-[#46549a]",
 };
-const QUIET_TONE = "text-ink-soft border-ink/30";
+const QUIET_STAMP = "bg-ink-soft";
 
 /** Each sheet is pinned a little crooked, with its own colour of washi tape. */
 const TILTS = ["-0.7deg", "0.5deg", "-0.3deg", "0.6deg", "-0.5deg", "0.35deg"];
@@ -134,6 +138,34 @@ function InkCircle({ className }: { className?: string }) {
   );
 }
 
+/**
+ * The status as a stamp: two kanji set vertically in white inside a thin inner frame, on a
+ * coloured block, with the English word written small beneath it.
+ */
+function StatusStamp({ status, kanji }: { status: string; kanji?: string }) {
+  const tone = STAMP_TONE[status.toLowerCase()] ?? QUIET_STAMP;
+  return (
+    <span className="flex shrink-0 rotate-6 flex-col items-center gap-1.5">
+      {kanji && (
+        <span
+          aria-hidden="true"
+          className={cn("rounded-md p-[3px] shadow-[0_2px_4px_rgb(43_36_24/0.25)]", tone)}
+        >
+          <span
+            lang="ja"
+            className="block rounded-[4px] border border-white/85 px-1 py-1.5 font-mincho text-lg leading-none font-bold tracking-[0.12em] text-white [writing-mode:vertical-rl]"
+          >
+            {kanji}
+          </span>
+        </span>
+      )}
+      <span className="text-[0.62rem] font-semibold tracking-[0.16em] text-ink-soft uppercase">
+        {status}
+      </span>
+    </span>
+  );
+}
+
 function ProjectCard({
   project,
   index,
@@ -148,7 +180,6 @@ function ProjectCard({
   opensInNewTab: string;
 }) {
   const hasFeatures = !!project.features?.length;
-  const hasLinks = !!project.links?.length;
 
   return (
     <WashiSheet
@@ -167,7 +198,7 @@ function ProjectCard({
       />
 
       {/* number, circled in ink, and the status, stamped */}
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-start justify-between gap-3">
         <span
           lang="ja"
           aria-hidden="true"
@@ -177,14 +208,10 @@ function ProjectCard({
           {number}
         </span>
         {project.status && (
-          <span
-            className={cn(
-              "-rotate-3 rounded-[3px] border-[1.5px] px-2 py-0.5 text-[0.7rem] font-semibold tracking-[0.18em] uppercase",
-              STATUS_TONE[project.status.toLowerCase()] ?? QUIET_TONE,
-            )}
-          >
-            {project.status}
-          </span>
+          <StatusStamp
+            status={project.status}
+            kanji={labels.stamps[project.status.toLowerCase()]}
+          />
         )}
       </div>
 
@@ -200,9 +227,9 @@ function ProjectCard({
         </div>
       )}
 
-      {/* kind and date, name */}
+      {/* kind and date, name, links */}
       {(project.category || project.date) && (
-        <p className="mt-5 text-xs tracking-[0.12em] text-ink-soft uppercase">
+        <p className="mt-4 text-xs tracking-[0.12em] text-ink-soft uppercase">
           {project.category && <span className="text-jade-deep">{project.category}</span>}
           {project.category && project.date && <span aria-hidden="true"> · </span>}
           {project.date}
@@ -210,8 +237,25 @@ function ProjectCard({
       )}
       <h3 className="mt-1 font-hand text-[1.65rem] leading-snug text-twilight">{project.title}</h3>
       {project.subtitle && <p className="mt-1 text-sm text-ink-soft">{project.subtitle}</p>}
+      {!!project.links?.length && (
+        <div className="flex flex-wrap gap-x-5">
+          {project.links.map((link) => (
+            <a
+              key={link.href + link.label}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-violet underline decoration-gold/60 decoration-wavy underline-offset-4 transition hover:text-twilight hover:decoration-gold"
+            >
+              {link.label}
+              <span aria-hidden="true">↗</span>
+              <span className="sr-only"> ({opensInNewTab})</span>
+            </a>
+          ))}
+        </div>
+      )}
 
-      <p className="mt-4 text-[0.95rem] leading-relaxed text-ink-soft">{project.summary}</p>
+      <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-soft">{project.summary}</p>
       {project.role && (
         <p className="mt-3 text-sm text-ink">
           <span className="text-jade-deep">{labels.role}</span> · {project.role}
@@ -229,68 +273,45 @@ function ProjectCard({
         ))}
       </ul>
 
-      {/* footer: links on the left, the highlights toggle on the right */}
-      {(hasLinks || hasFeatures) && (
-        <div className="mt-auto flex items-center justify-between gap-4 pt-6">
-          <div className="flex flex-wrap gap-x-5">
-            {project.links?.map((link) => (
-              <a
-                key={link.href + link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative z-10 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-violet underline decoration-gold/60 decoration-wavy underline-offset-4 transition hover:text-twilight hover:decoration-gold"
-              >
-                {link.label}
-                <span aria-hidden="true">↗</span>
-                <span className="sr-only"> ({opensInNewTab})</span>
-              </a>
-            ))}
+      {hasFeatures && (
+        // The list opens as a sheet over this card only, so the cards beside it keep their
+        // height. The panel is positioned against the card (the nearest positioned ancestor);
+        // the toggle stays above it so it can close it again, and the list scrolls in its own
+        // box that ends above the toggle, so the two never overlap.
+        <details className="group/feat mt-auto pt-4">
+          <summary className="relative z-10 ml-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 px-1 font-hand text-base text-violet transition select-none hover:text-twilight [&::-webkit-details-marker]:hidden">
+            <span className="group-open/feat:hidden">
+              {labels.features} <span className="text-ink-soft">({project.features!.length})</span>
+            </span>
+            <span className="hidden group-open/feat:inline">{labels.close}</span>
+            <span
+              aria-hidden="true"
+              className="text-base leading-none transition-transform duration-300 group-open/feat:rotate-45"
+            >
+              +
+            </span>
+          </summary>
+          <div className="absolute inset-1.5 z-[5] flex flex-col bg-[#f8f3e8] washi px-6 pt-8 pb-20 sm:px-7 sm:pt-9">
+            <p className="flex flex-col gap-0.5 border-b border-dashed border-gold/50 pb-3">
+              <span className="font-hand text-xl text-twilight">
+                {labels.features}
+                <span className="text-ink-soft"> · {project.title}</span>
+              </span>
+              {project.license && <span className="text-xs text-ink-soft">{project.license}</span>}
+            </p>
+            <ul className="mt-3 grid min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-lavender)_transparent] content-start gap-y-1.5 overflow-y-auto pr-2 text-sm leading-snug text-ink">
+              {project.features!.map((feature) => (
+                <li key={feature} className="flex gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-[0.4em] size-1.5 shrink-0 rotate-45 bg-violet/70"
+                  />
+                  {feature}
+                </li>
+              ))}
+            </ul>
           </div>
-
-          {hasFeatures && (
-            // The list opens as a sheet over this card only, so the cards beside it keep
-            // their height. The panel is positioned against the card (the nearest positioned
-            // ancestor); the toggle stays above it so it can close it again.
-            <details className="group/feat">
-              <summary className="relative z-10 inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 px-1 font-hand text-base text-violet transition select-none hover:text-twilight [&::-webkit-details-marker]:hidden">
-                <span className="group-open/feat:hidden">
-                  {labels.features}{" "}
-                  <span className="text-ink-soft">({project.features!.length})</span>
-                </span>
-                <span className="hidden group-open/feat:inline">{labels.close}</span>
-                <span
-                  aria-hidden="true"
-                  className="text-base leading-none transition-transform duration-300 group-open/feat:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <div className="absolute inset-1.5 z-[5] flex flex-col overflow-y-auto bg-[#f8f3e8] washi p-6 pt-8 pb-24 sm:p-7 sm:pt-9 sm:pb-24">
-                <p className="flex items-baseline justify-between gap-3 border-b border-dashed border-gold/50 pb-3">
-                  <span className="font-hand text-xl text-twilight">
-                    {labels.features}
-                    <span className="text-ink-soft"> · {project.title}</span>
-                  </span>
-                  {project.license && (
-                    <span className="shrink-0 text-xs text-ink-soft">{project.license}</span>
-                  )}
-                </p>
-                <ul className="mt-3 grid gap-x-4 gap-y-1.5 text-sm leading-snug text-ink">
-                  {project.features!.map((feature) => (
-                    <li key={feature} className="flex gap-2.5">
-                      <span
-                        aria-hidden="true"
-                        className="mt-[0.4em] size-1.5 shrink-0 rotate-45 bg-violet/70"
-                      />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </details>
-          )}
-        </div>
+        </details>
       )}
     </WashiSheet>
   );
