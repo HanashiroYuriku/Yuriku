@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Jasmine } from "@/components/ornaments/Jasmine";
 import { JasmineVine } from "@/components/ornaments/JasmineVine";
-import { CrestTile } from "@/components/ornaments/CrestTile";
+import { CrestTile, HexTile } from "@/components/ornaments/CrestTile";
 import { CastleRoof, Ribbon } from "@/components/ornaments/Motifs";
 import { NameScene } from "@/components/ornaments/NameScenes";
 import { Card } from "@/components/ui/Card";
@@ -10,10 +10,29 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { NameMotif, SiteContent } from "@/types/content";
 
+/** Each card's emblem on a hexagonal tile, both in the card's own colour. */
 const motifs: Record<NameMotif, ReactNode> = {
-  castle: <CastleRoof size={40} className="text-violet" />,
-  grace: <Ribbon size={40} className="text-lavender" />,
-  jasmine: <Jasmine size={42} detailed color="#fff" outline="var(--color-gold)" />,
+  castle: (
+    <HexTile size={45} className="bg-lavender/30">
+      <CastleRoof size={30} className="text-violet" />
+    </HexTile>
+  ),
+  grace: (
+    <HexTile size={45} className="bg-horizon-pink/45">
+      <Ribbon size={30} className="text-[#a77fae]" />
+    </HexTile>
+  ),
+  jasmine: (
+    <HexTile size={45} className="bg-jade-light/20">
+      <Jasmine
+        size={32}
+        detailed
+        color="#fff"
+        outline="var(--color-jade)"
+        centerColor="var(--color-jade-light)"
+      />
+    </HexTile>
+  ),
   jewel: <CrestTile size={36} tone="soft" />,
 };
 
