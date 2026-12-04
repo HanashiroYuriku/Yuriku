@@ -171,7 +171,7 @@ export const site: SiteContent = {
     portrait: illustrations.portrait,
     role: { ja: "花城の城主", en: "Keeper of The Castle" },
     facts: [
-      { label: "Role", kanji: "役", value: "PM" },
+      { label: "Role", kanji: "役", value: "Lady of the castle, gatherer of jasmine" },
       { label: "Likes", kanji: "好", value: "Coffee, matcha, tea, the moon" },
       { label: "Dislikes", kanji: "苦", value: "Flaky tests, rushing" },
       { label: "Colours", kanji: "色", value: "Jasmine white, dusk violet, jade" },
