@@ -1,0 +1,59 @@
+import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
+import type { NavItem } from "@/types/content";
+
+type SiteHeaderProps = {
+  name: string;
+  nameKanji: string;
+  nav: NavItem[];
+};
+
+/** Slim fixed header: crest and name on the left, in-page anchors on the right. */
+export function SiteHeader({ name, nameKanji, nav }: SiteHeaderProps) {
+  return (
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-gold/20 bg-twilight/75 backdrop-blur-md supports-[backdrop-filter]:bg-twilight/60">
+      <a
+        href="#main"
+        className="sr-only rounded-full bg-jasmine px-4 py-2 text-sm text-twilight focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
+      >
+        Skip to content
+      </a>
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6">
+        <a href="#top" className="group flex min-h-11 items-center gap-2.5 text-jasmine">
+          <JasmineKamon
+            size={30}
+            className="text-gold transition-transform duration-700 ease-(--ease-soft) group-hover:rotate-[60deg]"
+          />
+          <span className="sr-only sm:not-sr-only sm:flex sm:flex-col sm:leading-none">
+            <span className="font-display text-lg tracking-wide">{name}</span>
+            <span
+              lang="ja"
+              className="mt-0.5 font-mincho text-[0.65rem] tracking-[0.3em] text-lavender"
+            >
+              {nameKanji}
+            </span>
+          </span>
+        </a>
+        <nav aria-label="Sections">
+          <ul className="flex items-center gap-0.5 sm:gap-2">
+            {nav.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  className="group flex min-h-11 min-w-11 flex-col items-center justify-center rounded-lg px-2 text-jasmine/85 transition-colors hover:text-jasmine sm:px-3"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="font-mincho text-[0.65rem] leading-none text-gold transition-transform group-hover:-translate-y-0.5"
+                  >
+                    {item.kanji}
+                  </span>
+                  <span className="mt-1 text-xs tracking-wide sm:text-sm">{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}

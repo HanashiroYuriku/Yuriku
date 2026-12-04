@@ -1,0 +1,117 @@
+import Image from "next/image";
+import { Jasmine } from "@/components/ornaments/Jasmine";
+import { Jewel } from "@/components/ornaments/Jewel";
+import { Petals } from "@/components/ornaments/Petals";
+import { Skyline } from "@/components/ornaments/Skyline";
+import { Stars } from "@/components/ornaments/Stars";
+import { Button } from "@/components/ui/Button";
+import type { SiteContent } from "@/types/content";
+
+type HeroProps = {
+  name: SiteContent["name"];
+  hero: SiteContent["hero"];
+};
+
+/**
+ * The dusk sky with the distant white castle, drifting jasmine, and Yuriku framed in an arched
+ * castle window. The window's paper background lets the illustrations' white ground blend in.
+ */
+export function Hero({ name, hero }: HeroProps) {
+  const { illustration } = hero;
+  return (
+    <section
+      id="top"
+      aria-labelledby="hero-title"
+      className="relative isolate overflow-hidden pt-24 sky-dusk sm:pt-28"
+    >
+      <Stars className="h-[55%]" />
+      <Petals className="z-20" />
+
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-5 pb-[clamp(5rem,14vw,10rem)] sm:px-6 md:grid-cols-[1.05fr_0.95fr] md:gap-8 lg:min-h-[calc(100svh-7rem)]">
+        {/* ── text ─────────────────────────────────────────────── */}
+        <div className="text-center md:text-left">
+          <p className="flex animate-rise flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-medium tracking-[0.25em] text-horizon-gold uppercase sm:text-sm md:justify-start">
+            <span lang="ja" className="font-mincho tracking-[0.3em]">
+              {hero.eyebrow.ja}
+            </span>
+            <span aria-hidden="true" className="hidden text-gold sm:inline">
+              ◆
+            </span>
+            <span>{hero.eyebrow.en}</span>
+          </p>
+          <h1 id="hero-title" className="mt-5 animate-rise [animation-delay:120ms]">
+            <span
+              lang="ja"
+              className="block font-mincho text-[2.6rem] leading-none font-bold tracking-[0.18em] text-jasmine drop-shadow-[0_2px_18px_rgb(43_35_80/0.45)] sm:text-6xl lg:text-7xl"
+            >
+              {name.kanji}
+            </span>
+            <span className="mt-4 block font-display text-4xl font-medium tracking-wide text-jasmine italic sm:text-5xl lg:text-6xl">
+              {name.romaji}
+            </span>
+          </h1>
+          <p
+            lang="ja"
+            className="mt-3 animate-rise font-mincho text-sm tracking-[0.4em] text-lavender [animation-delay:220ms]"
+          >
+            {name.kana}
+          </p>
+          <p className="mx-auto mt-6 max-w-md animate-rise text-base leading-relaxed text-jasmine/90 [animation-delay:320ms] sm:text-lg md:mx-0">
+            {hero.tagline}
+          </p>
+          <div className="mt-8 flex animate-rise flex-wrap justify-center gap-3 [animation-delay:420ms] md:justify-start">
+            <Button href={hero.primaryCta.href}>{hero.primaryCta.label}</Button>
+            <Button href={hero.secondaryCta.href} variant="ghost">
+              {hero.secondaryCta.label}
+            </Button>
+          </div>
+        </div>
+
+        {/* ── arched castle window ─────────────────────────────── */}
+        <div className="relative mx-auto w-[min(80vw,22rem)] animate-rise [animation-delay:200ms] lg:w-[25rem]">
+          <div className="motion-safe:animate-float">
+            <figure className="relative">
+              {/* outer gold trim */}
+              <div
+                className="absolute -inset-2.5 rounded-(--radius-arch) border border-gold/70"
+                aria-hidden="true"
+              />
+              <div className="relative isolate aspect-[3/4.35] overflow-hidden rounded-(--radius-arch) bg-linear-to-b from-mist via-jasmine to-[#f8e6ea] shadow-[0_30px_60px_-20px_rgb(28_23_51/0.6)] ring-2 ring-gold">
+                <Image
+                  src={illustration.src}
+                  alt={illustration.alt}
+                  placeholder="blur"
+                  preload
+                  sizes="(min-width: 1024px) 400px, (min-width: 768px) 352px, 80vw"
+                  className="absolute inset-x-0 bottom-0 h-[92%] w-full object-contain object-bottom mix-blend-multiply"
+                />
+              </div>
+              <figcaption className="sr-only">{illustration.caption}</figcaption>
+            </figure>
+            {/* keystone jewel and jasmine sprigs */}
+            <Jewel
+              size={34}
+              className="absolute -top-[1.35rem] left-1/2 -translate-x-1/2 drop-shadow-[0_2px_6px_rgb(28_23_51/0.4)]"
+            />
+            <Jasmine
+              size={58}
+              detailed
+              className="absolute -bottom-4 -left-5 rotate-12 text-jasmine drop-shadow-[0_4px_10px_rgb(43_35_80/0.35)]"
+            />
+            <Jasmine
+              size={38}
+              className="absolute bottom-8 -left-8 -rotate-12 text-jasmine drop-shadow-[0_4px_10px_rgb(43_35_80/0.3)]"
+            />
+            <Jasmine
+              size={44}
+              detailed
+              className="absolute -right-5 bottom-14 rotate-[30deg] text-jasmine drop-shadow-[0_4px_10px_rgb(43_35_80/0.35)]"
+            />
+          </div>
+        </div>
+      </div>
+
+      <Skyline className="absolute inset-x-0 bottom-0 z-0 h-[clamp(120px,20vw,280px)] w-full" />
+    </section>
+  );
+}
