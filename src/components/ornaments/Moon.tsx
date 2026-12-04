@@ -8,10 +8,9 @@ import {
   useSyncExternalStore,
   type CSSProperties,
 } from "react";
-import { SpeechCard } from "@/components/ui/SpeechCard";
 import { cn } from "@/lib/cn";
 import { illumination, moonPhase, moonShadowPath } from "@/lib/moon";
-import { useFlash } from "@/lib/use-flash";
+import { speak } from "@/lib/speech";
 import type { Speech } from "@/types/content";
 import { JASMINE_PETAL_PATH } from "./Jasmine";
 
@@ -42,7 +41,10 @@ type MoonProps = {
   phase?: number;
   /** A thin wisp of cloud drifting in front. */
   cloud?: boolean;
-  /** Makes the moon a button: a burst of jasmine petals and these words on a little card. */
+  /**
+   * Makes the moon a button: a burst of jasmine petals, and Yuriku says these words in her
+   * own speech bubble (see lib/speech).
+   */
   say?: { label: string; speech: Speech };
   /** Shown under the moon when tonight's moon is (nearly) full. */
   fullMoonNote?: Speech;
@@ -63,16 +65,15 @@ export function Moon({ className, phase, cloud = true, say, fullMoonNote }: Moon
   const shadow = moonShadowPath(shown, R);
   const isLiveFull = phase === undefined && livePhase !== null && illumination(livePhase) >= 0.97;
 
-  // on a click: a burst of petals (several may overlap) and a few words
+  // on a click: a burst of petals (several may overlap), and Yuriku says something about it
   const [bursts, setBursts] = useState<number[]>([]);
-  const [saying, flashSaying] = useFlash(5200);
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
 
   const sayIt = () => {
     const burst = Date.now();
     setBursts((b) => [...b, burst]);
-    flashSaying();
+    if (say) speak(say.speech);
     timers.current.push(
       window.setTimeout(() => setBursts((b) => b.filter((x) => x !== burst)), 1800),
     );
@@ -193,14 +194,6 @@ export function Moon({ className, phase, cloud = true, say, fullMoonNote }: Moon
                 }),
               )}
             </div>
-
-            {/* what Yuriku says about the moon, for a few seconds */}
-            <SpeechCard
-              open={saying}
-              speech={say.speech}
-              tail="top-left"
-              className="absolute top-[112%] left-0 max-w-[17rem] md:left-[35%]"
-            />
           </>
         )}
       </div>

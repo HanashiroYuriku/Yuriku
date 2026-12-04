@@ -1,28 +1,29 @@
 "use client";
 
 import { cn } from "@/lib/cn";
-import { useFlash } from "@/lib/use-flash";
+import { speak, useSpeech } from "@/lib/speech";
 import type { Speech } from "@/types/content";
 import { SpeechCard } from "./SpeechCard";
 
 type SayHelloProps = {
   /** Accessible name of the button, e.g. "Say hi to Yuriku". */
   label: string;
+  /** What she says when pressed. */
   speech: Speech;
   /** Position and shape of the (invisible) button over the picture. */
   className?: string;
-  /** Position of the speech card. */
+  /** Position of her speech bubble. */
   cardClassName?: string;
 };
 
 /**
- * An invisible button laid over an illustration: pressing it makes the character say hello
- * in a speech card, and sets `data-hop` for a moment so CSS can make her hop (see
- * `.hero-figure` in globals.css).
+ * Yuriku's voice in the hero: an invisible button over her picture, and her speech bubble.
+ * The bubble shows whatever she is saying (see lib/speech), whether she was pressed or
+ * something else made her talk, such as the moon. While she starts a line, `data-hop` is set
+ * so CSS makes her bounce (see `.hero-figure` in globals.css).
  */
 export function SayHello({ label, speech, className, cardClassName }: SayHelloProps) {
-  const [saying, flashSaying] = useFlash(4200);
-  const [hopping, flashHopping] = useFlash(750);
+  const current = useSpeech();
 
   return (
     <>
@@ -30,17 +31,20 @@ export function SayHello({ label, speech, className, cardClassName }: SayHelloPr
         type="button"
         aria-label={label}
         title={label}
-        data-hop={hopping ? "" : undefined}
-        onClick={() => {
-          flashSaying();
-          flashHopping();
-        }}
+        data-hop={current.bouncing ? "" : undefined}
+        onClick={() => speak(speech)}
         className={cn(
           "say-hello cursor-pointer focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-gold/70 focus-visible:outline-dashed",
           className,
         )}
       />
-      <SpeechCard open={saying} speech={speech} tail="bottom-left" className={cardClassName} />
+      <SpeechCard
+        open={current.speech !== null}
+        speech={current.speech ?? speech}
+        lineId={current.id}
+        tail="bottom-left"
+        className={cardClassName}
+      />
     </>
   );
 }

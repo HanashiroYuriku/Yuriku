@@ -117,8 +117,10 @@ characters still render, in the visitor's system Mincho font.
 - **Night.** Between 19:00 and 05:00 on the visitor's clock the hero sky deepens, the moon
   glows brighter and the castle windows light up. A tiny script in `src/app/layout.tsx`
   decides this before the first paint, so there is no flash.
-- **She talks.** Pressing the moon scatters jasmine petals and Yuriku says 「月、めっちゃ綺麗ねー！笑」;
-  pressing Yuriku herself makes her hop and say 「やっほー、ゆりくだよ！」. Both work with the
+- **She talks.** Pressing the moon scatters jasmine petals and Yuriku bounces and says
+  「月、めっちゃ綺麗ねー！笑」 in her speech bubble; pressing Yuriku herself makes her say
+  「やっほー、ゆりくだよ！」. Anything can make her speak through `speak()` in
+  `src/lib/speech.ts`; her one bubble shows the latest line. Both work with the
   keyboard (Tab, then Enter) and are read out by screen readers. The words live in
   `hero.moon` and `hero.hello` in `src/content/site.ts`; run `npm run fonts:jp` after
   changing them.
