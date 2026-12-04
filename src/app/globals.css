@@ -158,21 +158,6 @@
   }
 }
 
-.jewel-glint {
-  transform: translateX(-70px) skewX(-18deg);
-  animation: jewel-glint 6s var(--ease-soft) infinite;
-}
-@keyframes jewel-glint {
-  0%,
-  55% {
-    transform: translateX(-70px) skewX(-18deg);
-  }
-  85%,
-  100% {
-    transform: translateX(90px) skewX(-18deg);
-  }
-}
-
 .twinkle {
   animation: twinkle 4s ease-in-out infinite;
 }
@@ -333,7 +318,6 @@ html[data-time="night"] .castle-lamps {
   .petals {
     display: none;
   }
-  .jewel-glint,
   .moon-petal {
     display: none;
   }

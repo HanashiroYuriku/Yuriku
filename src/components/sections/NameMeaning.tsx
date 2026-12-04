@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Jasmine } from "@/components/ornaments/Jasmine";
 import { JasmineVine } from "@/components/ornaments/JasmineVine";
-import { Jewel } from "@/components/ornaments/Jewel";
+import { CrestTile } from "@/components/ornaments/CrestTile";
 import { CastleRoof, Ribbon } from "@/components/ornaments/Motifs";
 import { NameScene } from "@/components/ornaments/NameScenes";
 import { Card } from "@/components/ui/Card";
@@ -14,7 +14,7 @@ const motifs: Record<NameMotif, ReactNode> = {
   castle: <CastleRoof size={40} className="text-violet" />,
   grace: <Ribbon size={40} className="text-lavender" />,
   jasmine: <Jasmine size={42} detailed color="#fff" outline="var(--color-gold)" />,
-  jewel: <Jewel size={34} shimmer />,
+  jewel: <CrestTile size={36} />,
 };
 
 /** Each card is washed in its own colour from the bottom up, with a faint scene behind the words. */

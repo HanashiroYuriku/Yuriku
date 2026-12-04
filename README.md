@@ -21,16 +21,16 @@ Node 20 or newer.
 
 ## Where things live
 
-| What                                                   | Where                                                                                                         |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| All copy, links, profile, projects                     | `src/content/site.ts` (typed by `src/types/content.ts`)                                                       |
-| Illustrations                                          | `public/images/yuriku/`                                                                                       |
-| Design tokens (colours, fonts, radii, shadows, motion) | `src/app/globals.css` (`@theme` block)                                                                        |
-| Page sections                                          | `src/components/sections/`                                                                                    |
-| Small reusable pieces                                  | `src/components/ui/` (Button, Card, SectionHeading, Seal, Reveal)                                             |
-| SVG ornaments                                          | `src/components/ornaments/` (Jasmine, JasmineVine, JasmineKamon, Jewel, Moon, Petals, Skyline, Stars, Motifs) |
-| Metadata, favicon, OG image                            | `src/app/layout.tsx`, `src/app/icon.svg`, `src/app/opengraph-image.tsx`                                       |
-| Helper scripts                                         | `scripts/` (cut-out, OG portrait, Japanese font subset)                                                       |
+| What                                                   | Where                                                                                                                         |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| All copy, links, profile, projects                     | `src/content/site.ts` (typed by `src/types/content.ts`)                                                                       |
+| Illustrations                                          | `public/images/yuriku/`                                                                                                       |
+| Design tokens (colours, fonts, radii, shadows, motion) | `src/app/globals.css` (`@theme` block)                                                                                        |
+| Page sections                                          | `src/components/sections/`                                                                                                    |
+| Small reusable pieces                                  | `src/components/ui/` (Button, Card, SectionHeading, Seal, Reveal)                                                             |
+| SVG ornaments                                          | `src/components/ornaments/` (Jasmine, JasmineVine, JasmineKamon, CrestTile, Moon, NameScenes, Petals, Skyline, Stars, Motifs) |
+| Metadata, favicon, OG image                            | `src/app/layout.tsx`, `src/app/icon.svg`, `src/app/opengraph-image.tsx`                                                       |
+| Helper scripts                                         | `scripts/` (cut-out, OG portrait, Japanese font subset)                                                                       |
 
 Components never contain copy. To change any text or link, edit `src/content/site.ts`.
 The site's address, `https://yuriku.seleniasync.com`, lives in `meta.url`; metadata, the
@@ -132,7 +132,7 @@ characters still render, in the visitor's system Mincho font.
 
 ## Notes
 
-- Motion (petals, jewel glint, window float, star twinkle, moon halo and cloud, scroll reveals) is CSS only and
+- Motion (petals, window float, star twinkle, moon halo and cloud, scroll reveals) is CSS only and
   switches off under `prefers-reduced-motion`.
 - The small TTF files in `src/assets/og-fonts/` are subsets of Noto Serif JP, Cormorant
   Garamond and Inter (SIL Open Font License), used only to draw the OG image at build time.

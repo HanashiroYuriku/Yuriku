@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { JasmineVine } from "@/components/ornaments/JasmineVine";
 import { Moon } from "@/components/ornaments/Moon";
-import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
+import { CrestTile } from "@/components/ornaments/CrestTile";
 import { Petals } from "@/components/ornaments/Petals";
 import { Skyline } from "@/components/ornaments/Skyline";
 import { Stars } from "@/components/ornaments/Stars";
@@ -110,12 +110,7 @@ export function Hero({ name, hero }: HeroProps) {
               />
             </figure>
             {/* the Hanashiro crest set into the window sill, gold on a night-blue tile */}
-            <span
-              aria-hidden="true"
-              className="absolute -bottom-[1.85rem] left-1/2 grid size-[3.1rem] -translate-x-1/2 place-items-center bg-night [clip-path:polygon(50%_0,93.3%_25%,93.3%_75%,50%_100%,6.7%_75%,6.7%_25%)]"
-            >
-              <JasmineKamon size={40} className="text-gold" />
-            </span>
+            <CrestTile size={40} className="absolute -bottom-[1.55rem] left-1/2 -translate-x-1/2" />
             {/* jasmine climbing the left jamb, and a sprig reaching out from the sill */}
             <JasmineVine
               width="82%"
