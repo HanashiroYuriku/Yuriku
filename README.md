@@ -35,12 +35,14 @@ Node 20 or newer.
 | Small reusable pieces                                  | `src/components/ui/` (Button, WashiSheet, NavList, SectionHeading, Seal, TalkingSeal, Reveal)                                                          |
 | SVG ornaments                                          | `src/components/ornaments/` (Jasmine, JasmineVine, JasmineKamon, CrestTile, Moon, NameScenes, NightLife, PaperFilters, Petals, Skyline, Stars, Motifs) |
 | Metadata, favicon, OG image                            | `src/app/layout.tsx`, `src/app/icon.svg`, `src/app/opengraph-image.tsx`                                                                                |
+| Structured data (JSON-LD Person and WebSite)           | `src/lib/structured-data.ts`, rendered in `src/app/page.tsx`                                                                                           |
 | Helper scripts                                         | `scripts/` (cut-out, OG portrait, Japanese font subset)                                                                                                |
 
 Components never contain copy. To change any text or link, edit `src/content/site.ts`.
 The site's address, `https://yuriku.seleniasync.com`, lives in `meta.url`; metadata, the
-sitemap and robots.txt all use it. On Vercel, add that domain under Project → Settings →
-Domains.
+sitemap, robots.txt and the structured data all use it. The structured data lists every link
+in Works and the footer as the same person's profiles (`sameAs`). On Vercel, add that domain
+under Project → Settings → Domains.
 
 ## Add a project
 

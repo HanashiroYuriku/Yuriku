@@ -7,10 +7,16 @@ import { Projects } from "@/components/sections/Projects";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { Works } from "@/components/sections/Works";
 import { site } from "@/content/site";
+import { structuredDataJson } from "@/lib/structured-data";
 
 export default function Home() {
   return (
     <>
+      {/* schema.org Person and WebSite, for search engines (lib/structured-data) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: structuredDataJson() }}
+      />
       <SiteHeader name={site.name.romaji} nameKanji={site.name.kanji} nav={site.nav} ui={site.ui} />
       <main id="main">
         <Hero name={site.name} hero={site.hero} />
