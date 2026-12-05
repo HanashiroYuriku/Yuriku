@@ -1,5 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
 import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
+import { Fireflies } from "@/components/ornaments/NightLife";
 import { FirstStars, Stars } from "@/components/ornaments/Stars";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -128,6 +129,7 @@ export function Works({ section, opensInNewTab }: WorksProps) {
       {/* and on into night, meeting the footer's colour at the bottom */}
       <div className="skip-offscreen relative overflow-hidden bg-linear-to-b from-dusk via-twilight to-night px-5 pt-16 pb-24 sm:px-6 sm:pb-32">
         <Stars className="opacity-60" />
+        <Fireflies time="dusk" className="opacity-60" />
         <SectionHeading
           id={headingId}
           kanji={section.kanji}

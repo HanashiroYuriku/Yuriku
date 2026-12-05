@@ -16,16 +16,42 @@ const FIREFLIES: Array<[number, number, number, number, number, number]> = [
 ];
 
 /**
- * Fireflies (蛍) wandering low over the footer, each glowing and fading on its own beat.
+ * The first few of the evening, over Works, clear of the tanzaku and drifting upwards as if
+ * rising from the footer's field: three under the tanzaku, and on a wide screen two more out
+ * at the sides (on a phone the tanzaku fill the width, so those are hidden).
+ */
+const DUSK_FIREFLIES: Array<[number, number, number, number, number, number]> = [
+  [27, 95, 18, -24, 11, -4],
+  [74, 93, -14, -28, 12, -8],
+  [52, 97, -12, -22, 13, -1],
+  [9, 74, 14, -26, 12, -2],
+  [91, 80, -16, -22, 13, -6],
+];
+
+/**
+ * Fireflies (蛍), each glowing and fading on its own beat. `night` is the full swarm wandering
+ * low over the footer; `dusk` is the few that have come out over Works, smaller and fainter.
  * Motion is transform and opacity only; the last few are hidden on small screens.
  */
-export function Fireflies({ className }: { className?: string }) {
+export function Fireflies({
+  className,
+  time = "night",
+}: {
+  className?: string;
+  time?: "night" | "dusk";
+}) {
+  const flies = time === "dusk" ? DUSK_FIREFLIES : FIREFLIES;
+  const shownOnPhones = time === "dusk" ? 3 : 6;
   return (
     <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0", className)}>
-      {FIREFLIES.map(([x, y, dx, dy, dur, delay], i) => (
+      {flies.map(([x, y, dx, dy, dur, delay], i) => (
         <span
           key={i}
-          className={cn("firefly", i >= 6 && "max-sm:hidden")}
+          className={cn(
+            "firefly",
+            time === "dusk" && "firefly--faint",
+            i >= shownOnPhones && "max-sm:hidden",
+          )}
           style={
             {
               left: `${x}%`,

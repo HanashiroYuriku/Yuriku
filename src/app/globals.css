@@ -226,6 +226,12 @@
     firefly-wander var(--ff-dur) ease-in-out var(--ff-delay) infinite alternate,
     firefly-glow 3.4s ease-in-out var(--ff-delay) infinite;
 }
+/* the first fireflies of the evening (Works): smaller, with a softer glow */
+.firefly--faint {
+  width: 3px;
+  height: 3px;
+  box-shadow: 0 0 6px 2px rgb(246 217 168 / 0.45);
+}
 @keyframes firefly-wander {
   50% {
     transform: translate(calc(var(--ff-x) * -0.6), var(--ff-y));

@@ -24,15 +24,15 @@ The name gives the motifs:
 
 ## The scroll, top to bottom
 
-| Section  | Time of day        | Surface                                 | Key pieces                                                                                            |
-| -------- | ------------------ | --------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Hero     | dusk (night 19–05) | sky gradient, castle skyline            | real moon phase, arched window, washi button + handwritten link                                       |
-| Name     | late afternoon     | paper, fading in from the hero's mist   | four cards, each with a tinted wash and a faint scene (castle, crane, jasmine, jewel)                 |
-| Profile  | —                  | one large washi sheet                   | role 「花城の城主 · Keeper of The Castle」, facts, portrait                                           |
-| Projects | —                  | paper cards, tilted, held by washi tape | kanji numbers (壱 弐 参…), omikuji-style status stamps, handwritten titles, the 花城 seal at the foot |
-| (fall)   | sunset → evening   | `.dusk-fall` gradient                   | eased in OKLab so it never shows a band or a bend; stars come out as it darkens, first the 一番星     |
-| Works    | evening            | dusk → twilight → night                 | tanzaku on strings from a bamboo branch, swaying                                                      |
-| Footer   | night              | night → deeper night, low mist          | crescent moon (press it: a star falls, 「願い事を…」), fireflies, shooting stars, lanterns (提灯)     |
+| Section  | Time of day        | Surface                                 | Key pieces                                                                                                |
+| -------- | ------------------ | --------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Hero     | dusk (night 19–05) | sky gradient, castle skyline            | real moon phase, arched window, washi button + handwritten link                                           |
+| Name     | late afternoon     | paper, fading in from the hero's mist   | four cards, each with a tinted wash and a faint scene (castle, crane, jasmine, jewel)                     |
+| Profile  | —                  | one large washi sheet                   | role 「花城の城主 · Keeper of The Castle」, facts, portrait                                               |
+| Projects | —                  | paper cards, tilted, held by washi tape | kanji numbers (壱 弐 参…), omikuji-style status stamps, handwritten titles, the 花城 seal at the foot     |
+| (fall)   | sunset → evening   | `.dusk-fall` gradient                   | eased in OKLab so it never shows a band or a bend; stars come out as it darkens, first the 一番星         |
+| Works    | evening            | dusk → twilight → night                 | tanzaku on strings from a bamboo branch, swaying; the first few fireflies, faint and clear of the tanzaku |
+| Footer   | night              | night → deeper night, low mist          | crescent moon (press it: a star falls, 「願い事を…」), fireflies, shooting stars, lanterns (提灯)         |
 
 Section headings share one shape (`SectionHeading`): a big faint kanji behind, a small
 「kanji · EYEBROW」 line, a Cormorant title, and the **torii with jasmine** as the divider.
