@@ -1,6 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
 import { JasmineKamon } from "@/components/ornaments/JasmineKamon";
-import { Stars } from "@/components/ornaments/Stars";
+import { FirstStars, Stars } from "@/components/ornaments/Stars";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WashiSheet } from "@/components/ui/WashiSheet";
@@ -14,9 +14,15 @@ type WorksProps = {
 /** Tanzaku come in the five colours of Tanabata; these are the evening's softer four. */
 const PAPERS = ["#e7def6", "#f5dde4", "#d9eee6", "#f4e7c9"];
 
-/** An address with soft breaks after each dot and slash, so it wraps between its parts. */
+/**
+ * An address with soft breaks where it reads well when it wraps: after each slash, and for a
+ * bare host after its first label (dionisius. | seleniasync.com), never inside the domain.
+ */
 function breakable(address: string) {
-  return address.split(/(?<=[./])/).map((part, i) => (
+  const parts = address.includes("/")
+    ? address.split(/(?<=\/)/)
+    : address.split(/(?<=^[^.]+\.)(?=[^.]+\.)/);
+  return parts.map((part, i) => (
     <Fragment key={i}>
       {i > 0 && <wbr />}
       {part}
@@ -116,7 +122,9 @@ export function Works({ section, opensInNewTab }: WorksProps) {
   return (
     <section id={section.id} aria-labelledby={headingId} className="relative isolate">
       {/* dusk deepening from paper into evening */}
-      <div aria-hidden="true" className="dusk-fall h-80 sm:h-[30rem]" />
+      <div aria-hidden="true" className="dusk-fall relative h-80 sm:h-[30rem]">
+        <FirstStars />
+      </div>
       {/* and on into night, meeting the footer's colour at the bottom */}
       <div className="skip-offscreen relative overflow-hidden bg-linear-to-b from-dusk via-twilight to-night px-5 pt-16 pb-24 sm:px-6 sm:pb-32">
         <Stars className="opacity-60" />
