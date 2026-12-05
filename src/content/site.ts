@@ -257,7 +257,7 @@ export const site: SiteContent = {
         id: "nicole",
         title: "Nicole",
         subtitle: "Laravel cPanel template",
-        category: "Personal project",
+        category: "Yuriku's Project",
         summary:
           "A Laravel and Inertia.js starter that runs on plain cPanel hosting with only PHP and MySQL. It carries the Sandrone UI and ships a kiosk ordering example with a cashier queue, receipts and a stock ledger.",
         date: "December 2026",
@@ -282,7 +282,7 @@ export const site: SiteContent = {
         id: "aino",
         title: "Aino",
         subtitle: "ASP.NET Core MVC template",
-        category: "Personal project",
+        category: "Yuriku's Project",
         summary:
           "A starter template for ASP.NET Core MVC applications, with modular design patterns for monolithic web systems.",
         date: "September 2026",
@@ -295,7 +295,7 @@ export const site: SiteContent = {
         id: "pulonia",
         title: "Pulonia",
         subtitle: "Network pinger service",
-        category: "Personal project",
+        category: "Yuriku's Project",
         summary:
           "A background telemetry service that watches store network health and ping latency across distributed branches.",
         date: "August 2026",
@@ -308,7 +308,7 @@ export const site: SiteContent = {
         id: "sandrone",
         title: "Sandrone",
         subtitle: "Next.js frontend template",
-        category: "Personal project",
+        category: "Yuriku's Project",
         summary:
           "A strictly typed, modular Next.js template for SaaS, ERP, kiosk and dashboard apps. One codebase builds for a Node server, a container or a static host, and an in-browser mock API lets every flow run before a backend exists.",
         date: "August 2026",
@@ -335,7 +335,7 @@ export const site: SiteContent = {
         id: "columbina",
         title: "Columbina",
         subtitle: ".NET backend template",
-        category: "Personal project",
+        category: "Yuriku's Project",
         summary:
           "A .NET API template built on Clean Architecture, CQRS and vertical slices, with a focus on scalability, security and easy teamwork. Unit tests and Docker are still to come.",
         date: "July 2026",
@@ -361,7 +361,7 @@ export const site: SiteContent = {
         id: "robin",
         title: "Robin",
         subtitle: "Lyrics player for the terminal",
-        category: "Personal project",
+        category: "Yuriku's Project",
         summary:
           "A terminal app that plays song lyrics with a synchronised typewriter effect, built with a strict separation of concerns and careful terminal state handling.",
         date: "May 2026",
@@ -381,7 +381,7 @@ export const site: SiteContent = {
         id: "furina",
         title: "Furina",
         subtitle: "RESTful API",
-        category: "Personal project",
+        category: "Yuriku's Project",
         summary:
           "Built on the Ayaka template: an API that works out Genshin Impact character ascensions, tracks weapon upgrades and plans daily farming.",
         date: "April 2026",
@@ -400,7 +400,7 @@ export const site: SiteContent = {
         id: "ayaka",
         title: "Ayaka",
         subtitle: "Go backend template",
-        category: "Personal project",
+        category: "Yuriku's Project",
         summary:
           "A production-ready Go API template on Clean (Hexagonal) Architecture. Auth, migrations, logging and secure defaults are in place from the start, so a new project begins with business logic on day one.",
         date: "April 2026",

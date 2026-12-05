@@ -56,7 +56,7 @@ groups the cards by status (Maintained, Finished, Ongoing, On hold; see `STATUS_
   id: "ayaka",
   title: "Ayaka",
   subtitle: "Go backend template",
-  category: "Personal project",
+  category: "Yuriku's Project",
   summary: "One or two sentences: what it is and why it matters.",
   role: "Backend",
   date: "April 2026",

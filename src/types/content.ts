@@ -76,7 +76,7 @@ export type Project = {
   title: string;
   /** What kind of thing it is, shown under the name, e.g. "Go backend template". */
   subtitle?: string;
-  /** Where it came from, e.g. "Personal project", "Internship". */
+  /** Where it came from, e.g. "Yuriku's Project", "Internship". */
   category?: string;
   /** One or two sentences: what it is and why it matters. */
   summary: string;
