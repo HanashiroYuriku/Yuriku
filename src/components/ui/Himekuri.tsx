@@ -45,7 +45,9 @@ function Page({
       <span
         aria-hidden="true"
         className={cn(
-          "block font-display text-[2.4rem] leading-[0.95] font-semibold sm:text-5xl",
+          // lining figures: Cormorant's default old-style 3, 4, 5, 7 and 9 dip below the
+          // baseline and ran into the weekday
+          "block font-display text-[2.4rem] leading-[0.95] font-semibold lining-nums sm:text-5xl",
           dayColour(tonight.weekday),
         )}
       >
