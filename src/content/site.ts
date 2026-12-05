@@ -275,6 +275,7 @@ export const site: SiteContent = {
           "One-ZIP cPanel release",
           "Feature tests",
         ],
+        license: "MIT License",
         links: [{ label: "Repository", href: `${GITHUB_URL}/Nicole` }],
       },
       {
