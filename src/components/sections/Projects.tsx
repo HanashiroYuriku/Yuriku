@@ -39,15 +39,25 @@ type ProjectsProps = {
 
 const GRID = "grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3";
 
+/** Cards are grouped by status in this order (lower-cased); unknown statuses come last. */
+const STATUS_ORDER = ["maintained", "finished", "ongoing", "on hold"];
+const statusRank = (project: Project) => {
+  const rank = STATUS_ORDER.indexOf(project.status?.toLowerCase() ?? "");
+  return rank === -1 ? STATUS_ORDER.length : rank;
+};
+
 /**
  * Project cards on washi paper: number, date and status, name and kind, summary, stack,
- * a foldable list of highlights, and links. The newest `section.shown` cards show at once;
- * the rest fold away under a "More projects" toggle.
+ * a foldable list of highlights, and links. Cards are grouped by status (STATUS_ORDER),
+ * newest first within each group, as `section.items` lists them. The first `section.shown`
+ * cards show at once; the rest fold away under a "More projects" toggle.
  */
 export function Projects({ section, labels, opensInNewTab }: ProjectsProps) {
   const headingId = `${section.id}-title`;
-  const first = section.items.slice(0, section.shown);
-  const rest = section.items.slice(section.shown);
+  // a stable sort, so each group keeps the content's newest-first order
+  const items = section.items.toSorted((a, b) => statusRank(a) - statusRank(b));
+  const first = items.slice(0, section.shown);
+  const rest = items.slice(section.shown);
 
   const renderCard = (project: Project, i: number) => (
     <Reveal as="li" key={project.id} delay={(i % 3) * 110}>

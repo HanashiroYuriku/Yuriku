@@ -44,7 +44,9 @@ Domains.
 
 ## Add a project
 
-Add an entry at the top of `projects.items` in `src/content/site.ts` (newest first). Only
+Add an entry at the top of `projects.items` in `src/content/site.ts` (newest first). The page
+groups the cards by status (Maintained, Finished, Ongoing, On hold; see `STATUS_ORDER` in
+`src/components/sections/Projects.tsx`) and keeps this order within each group. Only
 `title`, `summary` and `tags` are required; the rest appear when present:
 
 ```ts
