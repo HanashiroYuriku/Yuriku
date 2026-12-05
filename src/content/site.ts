@@ -254,6 +254,30 @@ export const site: SiteContent = {
     shown: 9,
     items: [
       {
+        id: "nicole",
+        title: "Nicole",
+        subtitle: "Laravel cPanel template",
+        category: "Personal project",
+        summary:
+          "A Laravel and Inertia.js starter that runs on plain cPanel hosting with only PHP and MySQL. It carries the Sandrone UI and ships a kiosk ordering example with a cashier queue, receipts and a stock ledger.",
+        date: "December 2026",
+        status: "Maintained",
+        tags: ["Laravel", "Inertia.js", "React", "TypeScript", "MySQL", "Tailwind CSS"],
+        features: [
+          "Username login and RBAC",
+          "Activity log",
+          "Server-side data tables",
+          "Excel and PDF export",
+          "Kiosk ordering and cashier queue",
+          "Stock ledger",
+          "Thermal receipt printing",
+          "Polling instead of WebSocket",
+          "One-ZIP cPanel release",
+          "Feature tests",
+        ],
+        links: [{ label: "Repository", href: `${GITHUB_URL}/Nicole` }],
+      },
+      {
         id: "aino",
         title: "Aino",
         subtitle: "ASP.NET Core MVC template",
