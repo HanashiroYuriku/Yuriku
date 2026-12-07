@@ -489,8 +489,20 @@ export function WindowView({ className }: { className?: string }) {
       />
       <path d={castle.d} style={{ fill: "var(--wv-castle)" }} />
       <g className="wv-lamps">
-        {castle.lamps.map((l) => (
-          <rect key={`${l.x}-${l.y}`} x={l.x} y={l.y} width={l.w * 0.6} height={l.h} rx="0.8" />
+        {/* at night each window flickers softly like a lantern, each on its own pace */}
+        {castle.lamps.map((l, i) => (
+          <rect
+            key={`${l.x}-${l.y}`}
+            x={l.x}
+            y={l.y}
+            width={l.w * 0.6}
+            height={l.h}
+            rx="0.8"
+            style={{
+              animationDuration: `${2.6 + ((i * 0.7) % 1.9)}s`,
+              animationDelay: `${-i * 0.9}s`,
+            }}
+          />
         ))}
       </g>
       <path d={hall(258, 300, 22, 9)} style={{ fill: "var(--wv-castle)" }} opacity="0.85" />

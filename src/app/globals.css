@@ -894,6 +894,29 @@ html[data-time="night"] .window-view .wv-stars {
 }
 html[data-time="night"] .window-view .wv-lamps {
   fill: var(--color-horizon-gold);
+  filter: drop-shadow(0 0 1.5px rgb(246 217 168 / 0.9));
+}
+/* the lit castle windows flicker softly, like lanterns (still under reduced motion) */
+html[data-time="night"] .window-view .wv-lamps rect {
+  animation: wv-flicker 3s ease-in-out infinite;
+}
+@keyframes wv-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0.72;
+  }
+  38% {
+    opacity: 0.95;
+  }
+  61% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.9;
+  }
 }
 /* the bamboo lattice, in the dark, catches less light */
 html[data-time="night"] .window-view .wv-lattice {
