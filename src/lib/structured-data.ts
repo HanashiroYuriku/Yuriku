@@ -8,7 +8,10 @@ import { siteUrl } from "@/lib/site-url";
  */
 export function structuredData() {
   const personId = `${siteUrl}/#person`;
-  const sameAs = [...site.works.links, ...site.footer.links].map((link) => link.href);
+  const links = [...site.works.links, ...site.footer.links].map((link) => link.href);
+  // profiles go in sameAs; a mailto: link is the person's email instead
+  const sameAs = links.filter((href) => href.startsWith("http"));
+  const email = links.find((href) => href.startsWith("mailto:"))?.slice("mailto:".length);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -21,6 +24,7 @@ export function structuredData() {
         image: new URL(site.profile.portrait.src.src, siteUrl).href,
         description: site.hero.tagline,
         sameAs,
+        ...(email && { email }),
       },
       {
         "@type": "WebSite",

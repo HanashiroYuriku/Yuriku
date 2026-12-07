@@ -21,9 +21,12 @@ export type ExternalLink = {
 };
 
 /** The marks `SocialIcon` can draw. */
-export type SocialIconName = "instagram" | "tiktok";
+export type SocialIconName = "instagram" | "tiktok" | "email";
 
-/** A footer link shown as an icon; `label` stays as its accessible name. */
+/**
+ * A footer link shown as an icon; `label` stays as its accessible name. `https:` links open in
+ * a new tab; a `mailto:` link opens the visitor's mail app.
+ */
 export type SocialLink = ExternalLink & { icon: SocialIconName };
 
 /** One illustration of Yuriku. `src` is a static import, so size and blur come for free. */

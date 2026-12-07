@@ -87,38 +87,41 @@ export function Footer({ footer, name, opensInNewTab, seal }: FooterProps) {
         ))}
         {/* the way out, as paper lanterns (提灯) hung on short strings */}
         <ul className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-4">
-          {footer.links.map((link, i) => (
-            <li
-              key={link.href}
-              className="sway"
-              style={{ "--sway-delay": `${-i * 2.6}s` } as CSSProperties}
-            >
-              <a
-                href={link.href}
-                title={link.label}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col items-center rounded-lg focus-visible:outline-offset-4"
+          {footer.links.map((link, i) => {
+            // profiles open in a new tab; the mail lantern opens the visitor's mail app
+            const external = link.href.startsWith("http");
+            return (
+              <li
+                key={link.href}
+                className="sway"
+                style={{ "--sway-delay": `${-i * 2.6}s` } as CSSProperties}
               >
-                <span aria-hidden="true" className="h-3 w-[1.5px] bg-thread" />
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-9 rounded-t-sm bg-[#2a2140] ring-1 ring-gold/50"
-                />
-                <span className="lantern-body flex min-h-14 min-w-20 items-center justify-center rounded-[42%/38%] px-5 py-2 text-[#4a2a1c]">
-                  <SocialIcon name={link.icon} size={26} />
-                  <span className="sr-only">
-                    {link.label} ({opensInNewTab})
+                <a
+                  href={link.href}
+                  title={link.label}
+                  {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+                  className="group flex flex-col items-center rounded-lg focus-visible:outline-offset-4"
+                >
+                  <span aria-hidden="true" className="h-3 w-[1.5px] bg-thread" />
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-9 rounded-t-sm bg-[#2a2140] ring-1 ring-gold/50"
+                  />
+                  <span className="lantern-body flex min-h-14 min-w-20 items-center justify-center rounded-[42%/38%] px-5 py-2 text-[#4a2a1c]">
+                    <SocialIcon name={link.icon} size={26} />
+                    <span className="sr-only">
+                      {external ? `${link.label} (${opensInNewTab})` : link.label}
+                    </span>
                   </span>
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-9 rounded-b-sm bg-[#2a2140] ring-1 ring-gold/50"
-                />
-                <span aria-hidden="true" className="h-3 w-0.5 rounded-b-full bg-thread" />
-              </a>
-            </li>
-          ))}
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-9 rounded-b-sm bg-[#2a2140] ring-1 ring-gold/50"
+                  />
+                  <span aria-hidden="true" className="h-3 w-0.5 rounded-b-full bg-thread" />
+                </a>
+              </li>
+            );
+          })}
         </ul>
         <div
           aria-hidden="true"

@@ -22,6 +22,7 @@ const GITHUB_URL = "https://github.com/HanashiroYuriku";
 const PORTFOLIO_URL = "https://dionisius.seleniasync.com";
 const INSTAGRAM_URL = "https://www.instagram.com/hanashiroyuriku/";
 const TIKTOK_URL = "https://www.tiktok.com/@hanashiroyuriku";
+const EMAIL = "yuriku@seleniasync.com";
 
 const illustrations = {
   fullBody: {
@@ -463,6 +464,7 @@ export const site: SiteContent = {
     links: [
       { label: "Instagram", href: INSTAGRAM_URL, icon: "instagram" },
       { label: "TikTok", href: TIKTOK_URL, icon: "tiktok" },
+      { label: `Email ${EMAIL}`, href: `mailto:${EMAIL}`, icon: "email" },
     ],
     copyright:
       "Hanashiro Yuriku. Illustrations and ornaments are original; please ask before reuse.",

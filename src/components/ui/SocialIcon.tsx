@@ -32,6 +32,11 @@ export function SocialIcon({ name, size = 24, ...rest }: SocialIconProps) {
           <circle cx="12" cy="12" r="4.2" />
           <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
         </>
+      ) : name === "email" ? (
+        <>
+          <rect x="3" y="5" width="18" height="14" rx="2.5" />
+          <path d="M3.8 6.6 12 12.6l8.2-6" />
+        </>
       ) : (
         <path d="M13.8 3v12.4a3.6 3.6 0 1 1-3.6-3.6M13.8 3c0 2.7 2.1 4.8 4.8 4.8" />
       )}

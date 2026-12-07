@@ -149,8 +149,8 @@ characters still render, in the visitor's system Mincho font.
   and `ui.seal` in `src/content/site.ts`; run `npm run fonts:jp` after changing them.
 - **Footer and 404.** The footer closes at night under a young crescent, with fireflies,
   shooting stars and low mist. Pressing the crescent drops a falling star and a fading
-  「願い事を… make a wish」 note (the words are in `footer.wish`). The Instagram and TikTok
-  links hang as paper lanterns (`footer.links`). `src/app/not-found.tsx` is a themed "path
+  「願い事を… make a wish」 note (the words are in `footer.wish`). The Instagram, TikTok
+  and email links hang as paper lanterns (`footer.links`; the email one opens the mail app). `src/app/not-found.tsx` is a themed "path
   that has not bloomed yet" page.
 - **Seasons.** The visitor's calendar marks four moments of the Japanese year
   (`src/lib/season.ts`): 花見 (25 March – 10 April) turns the petals to cherry blossom; 七夕
