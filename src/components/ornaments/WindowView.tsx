@@ -36,9 +36,9 @@ const STARS: Array<[number, number, number]> = [
 
 /** Each bird: where it starts (x, y), its size, how far it glides (px), and its pace (s). */
 const BIRDS: Array<[number, number, number, number, number, number]> = [
-  [48, 132, 1, 26, 17, 0],
-  [70, 120, 0.8, 34, 21, -6],
-  [36, 112, 0.65, 20, 14, -3],
+  [46, 142, 1, 26, 17, 0],
+  [74, 132, 0.8, 30, 21, -6],
+  [28, 128, 0.65, 20, 14, -3],
   [262, 150, 0.6, -24, 19, -9],
 ];
 
@@ -80,21 +80,22 @@ export function WindowView({ className }: { className?: string }) {
         ))}
       </g>
 
-      {/* the window's own moon, high on the right, half hidden by her raised hand */}
-      <circle className="wv-moon-glow" cx="236" cy="84" r="62" fill="url(#wv-moon-glow)" />
-      <circle cx="236" cy="84" r="23" fill="#fffaf0" />
+      {/* the window's own moon, high on the left, clear of her hair and raised hand */}
+      <circle className="wv-moon-glow" cx="64" cy="78" r="72" fill="url(#wv-moon-glow)" />
+      <circle cx="64" cy="78" r="28" fill="#fffaf0" />
       <g fill="#e6d6b6" opacity="0.35">
-        <circle cx="229" cy="78" r="5" />
-        <circle cx="243" cy="92" r="6.5" />
-        <circle cx="240" cy="74" r="2.5" />
+        <circle cx="56" cy="71" r="6" />
+        <circle cx="73" cy="88" r="8" />
+        <circle cx="69" cy="66" r="3" />
       </g>
 
-      {/* birds gliding over the sky, each its own way, now and then beating their wings */}
+      {/* birds gliding over the sky, each its own way */}
       <g fill="none" style={{ stroke: "var(--wv-bird)" }} strokeWidth="1.3" strokeLinecap="round">
         {BIRDS.map(([x, y, s, dx, dur, delay]) => (
-          <g
+          <path
             key={`${x}-${y}`}
             className="wv-bird"
+            d={bird(x, y, s)}
             style={
               {
                 "--dx": `${dx}px`,
@@ -102,13 +103,7 @@ export function WindowView({ className }: { className?: string }) {
                 animationDelay: `${delay}s`,
               } as CSSProperties
             }
-          >
-            <path
-              className="wv-wing"
-              d={bird(x, y, s)}
-              style={{ animationDelay: `${delay * 0.37}s` }}
-            />
-          </g>
+          />
         ))}
       </g>
 

@@ -692,7 +692,7 @@ html[data-time="night"] .sky-dusk {
 .window-view .wv-lamps {
   fill: var(--wv-castle);
 }
-/* its gentle life: birds gliding to and fro and now and then beating their wings, the moon's
+/* its gentle life: birds gliding to and fro, the moon's
    glow breathing, wisps of mist drifting (all still under reduced motion) */
 .wv-bird {
   animation: wv-glide 18s ease-in-out infinite alternate;
@@ -703,24 +703,6 @@ html[data-time="night"] .sky-dusk {
   }
   to {
     transform: translate(var(--dx), 2px);
-  }
-}
-.wv-wing {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: wv-flap 3.4s ease-in-out infinite;
-}
-@keyframes wv-flap {
-  0%,
-  70%,
-  82%,
-  94%,
-  100% {
-    transform: none;
-  }
-  76%,
-  88% {
-    transform: scaleY(0.4);
   }
 }
 .wv-moon-glow {
