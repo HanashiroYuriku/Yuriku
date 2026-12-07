@@ -5,7 +5,7 @@ import { Moon } from "@/components/ornaments/Moon";
 import { Fireflies, ShootingStars } from "@/components/ornaments/NightLife";
 import { Petals } from "@/components/ornaments/Petals";
 import { Stars } from "@/components/ornaments/Stars";
-import { MailLantern } from "@/components/ui/MailLantern";
+import { PeekingLantern } from "@/components/ui/PeekingLantern";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { TalkingSeal } from "@/components/ui/TalkingSeal";
 import type { SiteContent, Talkative } from "@/types/content";
@@ -89,9 +89,10 @@ export function Footer({ footer, name, opensInNewTab, seal }: FooterProps) {
         {/* the way out, as paper lanterns (提灯) hung on short strings */}
         <ul className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-4">
           {footer.links.map((link, i) => {
-            // profiles open in a new tab; the mail lantern opens the visitor's mail app (and
-            // copies the address, with Yuriku peeking out to say so)
+            // profiles open in a new tab; the mail lantern opens the visitor's mail app. A
+            // lantern with a `peek` has Yuriku look out above it (PeekingLantern)
             const external = link.href.startsWith("http");
+            const last = footer.links.length - 1;
             const linkClass =
               "group flex flex-col items-center rounded-lg focus-visible:outline-offset-4";
             const lantern = (
@@ -120,25 +121,26 @@ export function Footer({ footer, name, opensInNewTab, seal }: FooterProps) {
                 className="sway"
                 style={{ "--sway-delay": `${-i * 2.6}s` } as CSSProperties}
               >
-                {external ? (
+                {link.peek ? (
+                  <PeekingLantern
+                    href={link.href}
+                    label={link.label}
+                    external={external}
+                    peek={link.peek}
+                    align={i === 0 ? "start" : i === last ? "end" : "center"}
+                    className={linkClass}
+                  >
+                    {lantern}
+                  </PeekingLantern>
+                ) : (
                   <a
                     href={link.href}
                     title={link.label}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...(external && { target: "_blank", rel: "noopener noreferrer" })}
                     className={linkClass}
                   >
                     {lantern}
                   </a>
-                ) : (
-                  <MailLantern
-                    href={link.href}
-                    label={link.label}
-                    mail={footer.mail}
-                    className={linkClass}
-                  >
-                    {lantern}
-                  </MailLantern>
                 )}
               </li>
             );

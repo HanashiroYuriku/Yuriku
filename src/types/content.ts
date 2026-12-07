@@ -24,10 +24,22 @@ export type ExternalLink = {
 export type SocialIconName = "instagram" | "tiktok" | "email";
 
 /**
+ * Yuriku peeking out of a little round window (丸窓) above a footer lantern, with one of her
+ * faces cut from the expression sheet, saying `says`. For a profile she speaks when the
+ * visitor comes back from it; for mail, as the address is copied (or `notCopied`, showing the
+ * address, when the browser would not copy it).
+ */
+export type LanternPeek = {
+  face: { src: StaticImageData; alt: string };
+  says: Speech;
+  notCopied?: Speech;
+};
+
+/**
  * A footer link shown as an icon; `label` stays as its accessible name. `https:` links open in
  * a new tab; a `mailto:` link opens the visitor's mail app.
  */
-export type SocialLink = ExternalLink & { icon: SocialIconName };
+export type SocialLink = ExternalLink & { icon: SocialIconName; peek?: LanternPeek };
 
 /** One illustration of Yuriku. `src` is a static import, so size and blur come for free. */
 export type Illustration = {
@@ -216,11 +228,6 @@ export type SiteContent = {
     copyright: string;
     /** Pressing the footer's crescent: a star falls and this note appears beside the moon. */
     wish: { label: string; note: Speech };
-    /**
-     * Pressing the mail lantern also copies the address; Yuriku peeks out of a little round
-     * window (丸窓) above it and says so, or shows the address if it could not be copied.
-     */
-    mail: { face: { src: StaticImageData; alt: string }; copied: Speech; notCopied: Speech };
     /** Seasonal greetings under the farewell: the last days of December, then 1 to 3 January. */
     seasons: { nenmatsu: Speech; shogatsu: Speech };
   };

@@ -15,7 +15,8 @@ type SpeechCardProps = {
    * Which corner the little tail points from, towards the speaker. "top-left-then-bottom" is
    * for a card that sits below the speaker on phones and above her from `md` up.
    */
-  tail?: "top-left" | "top-right" | "bottom-left" | "top-left-then-bottom" | "right" | "none";
+  tail?:
+    "top-left" | "top-right" | "bottom-left" | "top-left-then-bottom" | "left" | "right" | "none";
 };
 
 const TAILS = {
@@ -24,6 +25,7 @@ const TAILS = {
   "bottom-left": "left-6 -bottom-1.5 border-r border-b",
   "top-left-then-bottom":
     "left-6 -top-1.5 border-t border-l md:top-auto md:-bottom-1.5 md:border-t-0 md:border-l-0 md:border-r md:border-b",
+  left: "-left-1.5 bottom-5 border-b border-l",
   right: "-right-1.5 bottom-5 border-t border-r",
 } as const;
 

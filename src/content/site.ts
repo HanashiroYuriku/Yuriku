@@ -13,6 +13,8 @@ import type { Illustration, SiteContent } from "@/types/content";
 
 import doublePeace from "../../public/images/yuriku/double-peace.webp";
 import expressions from "../../public/images/yuriku/expressions.webp";
+import faceDeadpan from "../../public/images/yuriku/face-deadpan.webp";
+import faceGentle from "../../public/images/yuriku/face-gentle.webp";
 import faceSmug from "../../public/images/yuriku/face-smug.webp";
 import fullBody from "../../public/images/yuriku/full-body.webp";
 import peaceHandOnHipCutout from "../../public/images/yuriku/peace-hand-on-hip-cutout.webp";
@@ -463,20 +465,42 @@ export const site: SiteContent = {
     farewell: "また夕暮れに",
     farewellTranslation: "Until the next dusk, the jasmine will still be here.",
     links: [
-      { label: "Instagram", href: INSTAGRAM_URL, icon: "instagram" },
-      { label: "TikTok", href: TIKTOK_URL, icon: "tiktok" },
-      { label: `Email ${EMAIL}`, href: `mailto:${EMAIL}`, icon: "email" },
+      // each lantern has Yuriku peek out above it: back from her profiles, or as the mail
+      // address is copied
+      {
+        label: "Instagram",
+        href: INSTAGRAM_URL,
+        icon: "instagram",
+        peek: {
+          face: { src: faceDeadpan, alt: "" },
+          says: { ja: "…ストーカーしてたでしょ？笑", en: "You were stalking me, weren't you? lol" },
+        },
+      },
+      {
+        label: "TikTok",
+        href: TIKTOK_URL,
+        icon: "tiktok",
+        peek: {
+          face: { src: faceGentle, alt: "" },
+          says: { ja: "私の編集、どうだった？", en: "So, how were my edits?" },
+        },
+      },
+      {
+        label: `Email ${EMAIL}`,
+        href: `mailto:${EMAIL}`,
+        icon: "email",
+        peek: {
+          face: { src: faceSmug, alt: "" },
+          says: { ja: "メアド、コピーしといたよ〜", en: "Copied my email for you~" },
+          notCopied: { ja: `メアドはこれだよ → ${EMAIL}`, en: "That's my email, write to me~" },
+        },
+      },
     ],
     copyright:
       "Hanashiro Yuriku. Illustrations and ornaments are original; please ask before reuse.",
     wish: {
       label: "Wish upon the moon",
       note: { ja: "願い事を…", en: "make a wish" },
-    },
-    mail: {
-      face: { src: faceSmug, alt: "" },
-      copied: { ja: "メアド、コピーしといたよ〜", en: "Copied my email for you~" },
-      notCopied: { ja: `メアドはこれだよ → ${EMAIL}`, en: "That's my email, write to me~" },
     },
     seasons: {
       nenmatsu: { ja: "よいお年を", en: "Have a good new year." },
