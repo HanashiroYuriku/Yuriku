@@ -30,7 +30,7 @@ const GREETED_KEY = "yuriku-greeted";
  * Yuriku's voice in the hero: an invisible button over her picture, and her speech bubble.
  * The bubble shows whatever she is saying (see lib/speech), whether she was pressed or
  * something else made her talk, such as the moon. While she starts a line, `data-hop` is set
- * so CSS makes her bounce (see `.hero-figure` in globals.css).
+ * on the figure around her so CSS makes her bounce (see `.hero-figure` in globals.css).
  */
 export function SayHello({ label, speech, className, cardClassName, greeting }: SayHelloProps) {
   const current = useSpeech();
@@ -72,6 +72,12 @@ export function SayHello({ label, speech, className, cardClassName, greeting }: 
     };
   }, [greeting]);
 
+  // on the figure rather than the button: a `:has()` rule would make the browser recheck the
+  // whole figure on every change
+  useEffect(() => {
+    button.current?.closest(".hero-figure")?.toggleAttribute("data-hop", current.bouncing);
+  }, [current.bouncing]);
+
   return (
     <>
       <button
@@ -79,7 +85,6 @@ export function SayHello({ label, speech, className, cardClassName, greeting }: 
         type="button"
         aria-label={label}
         title={label}
-        data-hop={current.bouncing ? "" : undefined}
         onClick={() => speak(speech)}
         className={cn(
           "say-hello cursor-pointer focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-gold/70 focus-visible:outline-dashed",
