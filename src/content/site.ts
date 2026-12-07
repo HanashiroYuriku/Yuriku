@@ -74,7 +74,8 @@ export const site: SiteContent = {
     navLabel: "Sections",
     opensInNewTab: "opens in a new tab",
     seal: {
-      label: "Press the Hanashiro seal",
+      // starts with the 花城 the seal shows, so voice control ("click 花城") finds it
+      label: "花城 — press the Hanashiro seal",
       speech: {
         ja: "ぽんっ！花城の印、押しといたよ〜",
         en: "Pon! Stamped with the Hanashiro seal~",
