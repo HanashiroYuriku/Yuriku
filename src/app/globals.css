@@ -757,6 +757,20 @@ html[data-time="night"] .window-view .wv-lamps {
 html[data-time="night"] .window-view .wv-lattice {
   opacity: 0.78;
 }
+/* the bamboo of the frame and lattice glows softly, a little more at night */
+.window-view {
+  --bamboo-glow: var(--color-horizon-gold);
+  --bamboo-glow-strength: 0.75;
+}
+html[data-time="night"] .window-view {
+  --bamboo-glow-strength: 0.95;
+}
+.window-frame {
+  filter: drop-shadow(0 0 4px rgb(246 217 168 / 0.7)) drop-shadow(0 0 12px rgb(246 217 168 / 0.35));
+}
+html[data-time="night"] .window-frame {
+  filter: drop-shadow(0 0 5px rgb(246 217 168 / 0.85)) drop-shadow(0 0 16px rgb(246 217 168 / 0.45));
+}
 html[data-time="night"] .moon-glow {
   transform: scale(1.25);
 }

@@ -69,6 +69,18 @@ export function WindowView({ className }: { className?: string }) {
           <stop offset="0" style={{ stopColor: "var(--wv-mist)", stopOpacity: 0 }} />
           <stop offset="1" style={{ stopColor: "var(--wv-mist)" }} />
         </linearGradient>
+        {/* a soft warm glow around the bamboo */}
+        <filter id="wv-bamboo-glow" x="-10%" y="-10%" width="120%" height="120%">
+          <feDropShadow
+            dx="0"
+            dy="0"
+            stdDeviation="2.4"
+            style={{
+              floodColor: "var(--bamboo-glow)",
+              floodOpacity: "var(--bamboo-glow-strength)",
+            }}
+          />
+        </filter>
       </defs>
 
       <rect width={W} height={H} fill="url(#wv-sky)" />
@@ -147,7 +159,7 @@ export function WindowView({ className }: { className?: string }) {
       </g>
 
       {/* a lattice of thin bamboo (竹格子), lashed with cord where the poles cross */}
-      <g className="wv-lattice">
+      <g className="wv-lattice" filter="url(#wv-bamboo-glow)">
         <Bamboo d="M0 168 H300 M0 312 H300" width={4.2} node={30} />
         <Bamboo d="M100 0 V435 M200 0 V435" width={4.2} node={34} />
         <g stroke="#5b3f22" strokeWidth="1.3" strokeLinecap="round">
@@ -202,7 +214,7 @@ export function WindowFrame({ className }: { className?: string }) {
     <svg
       aria-hidden="true"
       viewBox={`0 0 ${W} ${H}`}
-      className={`overflow-visible ${className ?? ""}`}
+      className={`window-frame overflow-visible ${className ?? ""}`}
     >
       <Bamboo d={d} width={7} node={38} />
     </svg>
