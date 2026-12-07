@@ -77,7 +77,7 @@ export function Hero({ name, hero }: HeroProps) {
         <div className="relative mx-auto w-[min(80vw,22rem)] animate-rise [animation-delay:200ms] lg:w-[25rem]">
           {/* the moon rising beside the window */}
           <Moon
-            className="absolute top-[5%] -left-[12%] w-[22%] md:top-[6%] md:-left-[28%] md:w-[25%]"
+            className="absolute -top-[1%] -left-[12%] w-[22%] md:top-[6%] md:-left-[28%] md:w-[25%]"
             say={moon}
             fullMoonNote={moon.fullMoon}
             harvestMoonNote={moon.harvestMoon}

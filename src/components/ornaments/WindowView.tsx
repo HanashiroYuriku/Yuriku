@@ -36,10 +36,10 @@ const STARS: Array<[number, number, number]> = [
 
 /** Each bird: where it starts (x, y), its size, how far it glides (px), and its pace (s). */
 const BIRDS: Array<[number, number, number, number, number, number]> = [
-  [28, 156, 0.8, 18, 17, 0],
-  [46, 168, 0.65, 16, 14, -3],
-  [262, 150, 0.6, -24, 19, -9],
-  [272, 118, 0.55, -16, 21, -6],
+  [250, 68, 1.1, -18, 17, 0],
+  [268, 84, 0.85, -14, 21, -6],
+  [242, 92, 0.7, -12, 14, -3],
+  [34, 76, 0.75, 10, 19, -9],
 ];
 
 /** A bird in flight, seen from afar: two soft wings. */
@@ -92,7 +92,7 @@ export function WindowView({ className }: { className?: string }) {
       </g>
 
       {/* birds gliding over the sky, each its own way */}
-      <g fill="none" style={{ stroke: "var(--wv-bird)" }} strokeWidth="1.3" strokeLinecap="round">
+      <g fill="none" style={{ stroke: "var(--wv-bird)" }} strokeWidth="1.6" strokeLinecap="round">
         {BIRDS.map(([x, y, s, dx, dur, delay]) => (
           <path
             key={`${x}-${y}`}
