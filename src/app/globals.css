@@ -684,7 +684,6 @@ html[data-time="night"] .sky-dusk {
   --wv-hill-near: #9483c8;
   --wv-castle: #fbf6ee;
   --wv-mist: #f8e6ea;
-  --wv-lattice: var(--color-dusk);
 }
 .window-view .wv-stars {
   opacity: 0;
@@ -747,13 +746,16 @@ html[data-time="night"] .window-view {
   --wv-hill-near: #252f68;
   --wv-castle: #dfe3f5;
   --wv-mist: #b9c3ea;
-  --wv-lattice: #0f1533;
 }
 html[data-time="night"] .window-view .wv-stars {
   opacity: 0.85;
 }
 html[data-time="night"] .window-view .wv-lamps {
   fill: var(--color-horizon-gold);
+}
+/* the bamboo lattice, in the dark, catches less light */
+html[data-time="night"] .window-view .wv-lattice {
+  opacity: 0.78;
 }
 html[data-time="night"] .moon-glow {
   transform: scale(1.25);

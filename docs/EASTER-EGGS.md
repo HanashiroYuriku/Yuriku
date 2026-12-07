@@ -38,18 +38,18 @@ All of them are real buttons: Tab to them, then Enter. Screen readers read the w
 
 ## By the visitor's clock and calendar
 
-| When                     | What                                                                                                                                           | Where it is decided                   |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| always                   | the hero moon is tonight's real phase                                                                                                          | `src/lib/moon.ts`, `tonight.ts`       |
-| always                   | the day calendar (日めくり) beside the window: 師走 / 4 / 金曜日 / 宵・三日月; the day is red on Sundays, blue on Saturdays                    | `src/lib/tonight.ts`, `hero.calendar` |
-| always                   | the browser tab icon is tonight's moon                                                                                                         | `MoonFavicon.tsx`                     |
-| 19:00–05:00              | the hero sky deepens, the moon glows brighter, castle windows light up; the view through her window turns deep blue with stars, its castle lit | boot script in `layout.tsx`           |
-| full moon                | 「今宵は満月」 under the hero moon                                                                                                             | `hero.moon.fullMoon`                  |
-| full moon, 7 Sep – 8 Oct | 「中秋の名月」 instead                                                                                                                         | `hero.moon.harvestMoon`               |
-| 25 Mar – 10 Apr (花見)   | the falling petals turn cherry-blossom pink                                                                                                    | `src/lib/season.ts`                   |
-| 1 – 7 Jul (七夕)         | the tanzaku glow brighter (they always glow a little) and 「七夕」 appears under them                                                          | `works.tanabata`                      |
-| 28 – 31 Dec (年末)       | 「よいお年を」 in the footer                                                                                                                   | `footer.seasons.nenmatsu`             |
-| 1 – 3 Jan (正月)         | 「あけましておめでとう」 in the footer                                                                                                         | `footer.seasons.shogatsu`             |
+| When                     | What                                                                                                                                                                      | Where it is decided                   |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| always                   | the hero moon is tonight's real phase                                                                                                                                     | `src/lib/moon.ts`, `tonight.ts`       |
+| always                   | the day calendar (日めくり) beside the window: 師走 / 4 / 金曜日 / 宵・三日月; the day is red on Sundays, blue on Saturdays                                               | `src/lib/tonight.ts`, `hero.calendar` |
+| always                   | the browser tab icon is tonight's moon                                                                                                                                    | `MoonFavicon.tsx`                     |
+| 19:00–05:00              | the hero sky deepens, the moon glows brighter, castle windows light up; the view through her window turns deep blue with stars, its castle lit, its bamboo lattice dimmer | boot script in `layout.tsx`           |
+| full moon                | 「今宵は満月」 under the hero moon                                                                                                                                        | `hero.moon.fullMoon`                  |
+| full moon, 7 Sep – 8 Oct | 「中秋の名月」 instead                                                                                                                                                    | `hero.moon.harvestMoon`               |
+| 25 Mar – 10 Apr (花見)   | the falling petals turn cherry-blossom pink                                                                                                                               | `src/lib/season.ts`                   |
+| 1 – 7 Jul (七夕)         | the tanzaku glow brighter (they always glow a little) and 「七夕」 appears under them                                                                                     | `works.tanabata`                      |
+| 28 – 31 Dec (年末)       | 「よいお年を」 in the footer                                                                                                                                              | `footer.seasons.nenmatsu`             |
+| 1 – 3 Jan (正月)         | 「あけましておめでとう」 in the footer                                                                                                                                    | `footer.seasons.shogatsu`             |
 
 ## Always moving, never pressed
 

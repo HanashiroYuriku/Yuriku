@@ -146,10 +146,65 @@ export function WindowView({ className }: { className?: string }) {
         />
       </g>
 
-      {/* a light wooden lattice (格子) */}
-      <g style={{ stroke: "var(--wv-lattice)" }} strokeWidth="2.4" opacity="0.32">
-        <path d="M100 0 V435 M200 0 V435 M0 168 H300 M0 312 H300" />
+      {/* a lattice of thin bamboo (竹格子), lashed with cord where the poles cross */}
+      <g className="wv-lattice">
+        <Bamboo d="M0 168 H300 M0 312 H300" width={4.2} node={30} />
+        <Bamboo d="M100 0 V435 M200 0 V435" width={4.2} node={34} />
+        <g stroke="#5b3f22" strokeWidth="1.3" strokeLinecap="round">
+          {LATTICE_CROSSINGS.map(([x, y]) => (
+            <path
+              key={`${x}-${y}`}
+              d={`M${x - 4} ${y - 4} L${x + 4} ${y + 4} M${x + 4} ${y - 4} L${x - 4} ${y + 4}`}
+            />
+          ))}
+        </g>
       </g>
+    </svg>
+  );
+}
+
+const LATTICE_CROSSINGS: Array<[number, number]> = [
+  [100, 168],
+  [200, 168],
+  [100, 312],
+  [200, 312],
+];
+
+/** Cream-brown bamboo: a dark edge, the cane, a thin shine, and its nodes (節) at intervals. */
+const BAMBOO = { edge: "#8a6a3a", cane: "#d9bf8c", shine: "#f3e6c4", node: "#9c7a45" };
+
+/** A bamboo pole (or several) along `d`, `width` thick, with a node every `node` units. */
+function Bamboo({ d, width, node }: { d: string; width: number; node: number }) {
+  return (
+    <g fill="none" strokeLinecap="butt" strokeLinejoin="round">
+      <path d={d} stroke={BAMBOO.edge} strokeWidth={width + 1.6} />
+      <path d={d} stroke={BAMBOO.cane} strokeWidth={width} />
+      <path d={d} stroke={BAMBOO.shine} strokeWidth={width * 0.28} opacity="0.9" />
+      <path
+        d={d}
+        stroke={BAMBOO.node}
+        strokeWidth={width + 2.2}
+        strokeDasharray={`1.6 ${node - 1.6}`}
+      />
+    </g>
+  );
+}
+
+/**
+ * The window's frame: a cane of bamboo bent along the arch, drawn on the window's edge (half
+ * inside, half out), behind Yuriku where she steps out over it. Same 300 × 435 shape as the
+ * view; the bottom corners round like the window's.
+ */
+export function WindowFrame({ className }: { className?: string }) {
+  const r = 20;
+  const d = `M0 150 A150 150 0 0 1 ${W} 150 V${H - r} Q${W} ${H} ${W - r} ${H} H${r} Q0 ${H} 0 ${H - r} Z`;
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox={`0 0 ${W} ${H}`}
+      className={`overflow-visible ${className ?? ""}`}
+    >
+      <Bamboo d={d} width={7} node={38} />
     </svg>
   );
 }
