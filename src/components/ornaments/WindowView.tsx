@@ -299,11 +299,10 @@ function BoughBlossom() {
 
 /**
  * A momiji (紅葉) leaf at (x, y), `r` from its heart to the top tip: five pointed lobes
- * spread like a hand, the lowest two shorter, turned by `turn` radians. Returns the leaf and
- * its stem.
+ * spread like a hand, the lowest two shorter, pointing `up` (radians); its stem would leave
+ * from the heart the other way.
  */
-function momiji(x: number, y: number, r: number, turn: number) {
-  const up = -Math.PI / 2 + turn;
+function momiji(x: number, y: number, r: number, up: number) {
   const at = (a: number, d: number) =>
     `${(x + d * r * Math.cos(up + a)).toFixed(2)} ${(y + d * r * Math.sin(up + a)).toFixed(2)}`;
   const lobes: Array<[number, number]> = [
@@ -319,18 +318,33 @@ function momiji(x: number, y: number, r: number, turn: number) {
     d += `L${at(a - 0.3, 0.55 * len)}L${at(a, len)}L${at(a + 0.3, 0.55 * len)}`;
     d += `L${at((a + next) / 2, 0.3)}`;
   });
-  return { leaf: `${d}Z`, stem: `M${at(Math.PI, 0.1)}L${at(Math.PI - 0.15, 0.6)}` };
+  return `${d}Z`;
 }
 
+/** The three leaves of each cluster: which way each fans out from it, and its size. */
+const LEAF_FAN: Array<[number, number]> = [
+  [-1.05, 1.6],
+  [0, 1.8],
+  [1.05, 1.5],
+];
+
 function BoughLeaves() {
-  const leaves = BOUGH_CLUSTERS.flatMap(([x, y, r]): Array<[number, number, number]> => [
-    [x, y, r * 1.45],
-    [x - r * 1.05, y + r * 0.65, r * 1.1],
-    [x + r * 1.1, y + r * 0.45, r * 1.05],
-  ]).map(([x, y, r], i) => ({ x, y, ...momiji(x, y, r, ((i * 1.3) % 2.4) - 1.2) }));
+  // each cluster's point sits on the bough; its leaves fan out from there, each turned so its
+  // stem runs straight back to that point
+  const leaves = BOUGH_CLUSTERS.flatMap(([bx, by, r], c) =>
+    LEAF_FAN.map(([spread, size]) => {
+      const a = c * 2.4 + spread;
+      const lr = r * size;
+      const x = bx + Math.cos(a) * lr * 0.75;
+      const y = by + Math.sin(a) * lr * 0.75;
+      const baseX = (x - Math.cos(a) * lr * 0.12).toFixed(2);
+      const baseY = (y - Math.sin(a) * lr * 0.12).toFixed(2);
+      return { x, y, leaf: momiji(x, y, lr, a), stem: `M${bx} ${by}L${baseX} ${baseY}` };
+    }),
+  );
   return (
     <>
-      <g fill="none" strokeWidth="0.8" strokeLinecap="round" style={{ stroke: "var(--wv-branch)" }}>
+      <g fill="none" strokeWidth="0.9" strokeLinecap="round" style={{ stroke: "var(--wv-branch)" }}>
         {leaves.map(({ x, y, stem }) => (
           <path key={`${x}-${y}`} d={stem} />
         ))}
