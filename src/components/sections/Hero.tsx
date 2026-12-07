@@ -6,7 +6,7 @@ import { Himekuri } from "@/components/ui/Himekuri";
 import { CrestTile } from "@/components/ornaments/CrestTile";
 import { Petals } from "@/components/ornaments/Petals";
 import { Skyline } from "@/components/ornaments/Skyline";
-import { WindowFrame, WindowView } from "@/components/ornaments/WindowView";
+import { WindowFrame, WindowSill, WindowView } from "@/components/ornaments/WindowView";
 import { Stars } from "@/components/ornaments/Stars";
 import { Button } from "@/components/ui/Button";
 import { SayHello } from "@/components/ui/SayHello";
@@ -115,6 +115,8 @@ export function Hero({ name, hero }: HeroProps) {
                 sizes="(min-width: 1024px) 420px, (min-width: 768px) 370px, 84vw"
                 className="hero-cutout pointer-events-none absolute bottom-0 left-1/2 h-[109%] w-auto max-w-none -translate-x-1/2 drop-shadow-[0_12px_22px_rgb(28_23_51/0.35)]"
               />
+              {/* and the sill in front of her, so she stands behind the window */}
+              <WindowSill className="pointer-events-none absolute inset-0 size-full" />
               <figcaption className="sr-only">{illustration.caption}</figcaption>
               {/* press Yuriku and she says hello (and hops) */}
               <SayHello
