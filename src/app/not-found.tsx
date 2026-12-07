@@ -5,6 +5,7 @@ import { Petals } from "@/components/ornaments/Petals";
 import { Skyline } from "@/components/ornaments/Skyline";
 import { Stars } from "@/components/ornaments/Stars";
 import { Button } from "@/components/ui/Button";
+import { LostCameo } from "@/components/ui/LostCameo";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -41,6 +42,7 @@ export default function NotFound() {
           <span aria-hidden="true">←</span>
           {copy.cta}
         </Button>
+        <LostCameo cameo={copy.cameo} />
       </div>
 
       <Skyline className="absolute inset-x-0 bottom-0 z-0 h-[clamp(120px,20vw,280px)] w-full" />

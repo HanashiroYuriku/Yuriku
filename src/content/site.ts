@@ -16,6 +16,7 @@ import expressions from "../../public/images/yuriku/expressions.webp";
 import faceDeadpan from "../../public/images/yuriku/face-deadpan.webp";
 import faceGentle from "../../public/images/yuriku/face-gentle.webp";
 import faceSmug from "../../public/images/yuriku/face-smug.webp";
+import faceSurprised from "../../public/images/yuriku/face-surprised.webp";
 import fullBody from "../../public/images/yuriku/full-body.webp";
 import peaceHandOnHipCutout from "../../public/images/yuriku/peace-hand-on-hip-cutout.webp";
 import peaceHandOnHip from "../../public/images/yuriku/peace-hand-on-hip.webp";
@@ -513,5 +514,9 @@ export const site: SiteContent = {
     title: "This path has not bloomed yet",
     body: "The page you were looking for isn't here. Perhaps it was never planted, or the evening wind carried it off with the petals.",
     cta: "Back to the castle",
+    cameo: {
+      face: { src: faceSurprised, alt: "" },
+      says: { ja: "えっ、迷子？", en: "Wait, are you lost?" },
+    },
   },
 };

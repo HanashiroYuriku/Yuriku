@@ -24,16 +24,20 @@ export type ExternalLink = {
 export type SocialIconName = "instagram" | "tiktok" | "email";
 
 /**
- * Yuriku peeking out of a little round window (丸窓) above a footer lantern, with one of her
- * faces cut from the expression sheet, saying `says`. For a profile she speaks when the
+ * Yuriku peeking out of a little round window (丸窓), with one of her faces cut from the
+ * expression sheet, saying `says`.
+ */
+export type Cameo = {
+  face: { src: StaticImageData; alt: string };
+  says: Speech;
+};
+
+/**
+ * A cameo above a footer lantern. For a profile she speaks when the
  * visitor comes back from it; for mail, as the address is copied (or `notCopied`, showing the
  * address, when the browser would not copy it).
  */
-export type LanternPeek = {
-  face: { src: StaticImageData; alt: string };
-  says: Speech;
-  notCopied?: Speech;
-};
+export type LanternPeek = Cameo & { notCopied?: Speech };
 
 /**
  * A footer link shown as an icon; `label` stays as its accessible name. `https:` links open in
@@ -237,5 +241,7 @@ export type SiteContent = {
     title: string;
     body: string;
     cta: string;
+    /** She peeks out for a moment, surprised to find someone lost. */
+    cameo: Cameo;
   };
 };
