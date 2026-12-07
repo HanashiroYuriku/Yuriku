@@ -153,12 +153,10 @@ const FIREFLIES: Array<[number, number, number, number, number, number]> = [
  * in spring, momiji in autumn.
  */
 const GROVE: Array<[number, number, number]> = [
-  [10, 338, 1],
-  [32, 333, 0.8],
-  [54, 329, 1.1],
-  [240, 340, 0.9],
-  [264, 334, 1.1],
-  [288, 332, 0.85],
+  [14, 338, 1.7],
+  [64, 328, 1.35],
+  [234, 340, 1.45],
+  [284, 332, 1.75],
 ];
 
 /**
@@ -220,6 +218,51 @@ function Drift({
       </g>
     </g>
   ));
+}
+
+/**
+ * Clusters along the near bough, as [x, y, radius]: blossom in spring, leaves in autumn.
+ */
+const BOUGH_CLUSTERS: Array<[number, number, number]> = [
+  [6, 30, 5],
+  [22, 38, 6],
+  [48, 15, 6.5],
+  [38, 24, 4.5],
+  [64, 50, 5.5],
+  [86, 60, 7],
+  [74, 64, 4.5],
+  [56, 80, 6],
+  [62, 70, 4],
+];
+
+/**
+ * A bough reaching in close past the window's top-left corner, across the window's moon, so
+ * the little trees on the hills read as far away. It sways a little.
+ */
+function Bough() {
+  return (
+    <g className="wv-bough">
+      <g fill="none" strokeLinecap="round" style={{ stroke: "var(--wv-branch)" }}>
+        <path d="M-6 28 Q28 32 56 50 Q72 60 92 60" strokeWidth="3.4" />
+        <path d="M28 34 Q38 22 50 14" strokeWidth="2" />
+        <path d="M56 50 Q62 66 56 82" strokeWidth="1.8" />
+      </g>
+      <g style={{ fill: "var(--wv-crown)" }}>
+        {BOUGH_CLUSTERS.map(([x, y, r]) => (
+          <g key={`${x}-${y}`}>
+            <circle cx={x} cy={y} r={r} />
+            <circle cx={x - r * 0.7} cy={y + r * 0.4} r={r * 0.65} />
+            <circle cx={x + r * 0.75} cy={y + r * 0.3} r={r * 0.6} />
+          </g>
+        ))}
+      </g>
+      <g style={{ fill: "var(--wv-crown-light)" }}>
+        {BOUGH_CLUSTERS.map(([x, y, r]) => (
+          <circle key={`${x}-${y}`} cx={x - r * 0.3} cy={y - r * 0.35} r={r * 0.3} />
+        ))}
+      </g>
+    </g>
+  );
 }
 
 /** A small round-crowned tree standing on the ridge at (x, y): a trunk and a few puffs. */
@@ -393,6 +436,14 @@ export function WindowView({ className }: { className?: string }) {
         />
       </g>
 
+      {/* and close by, a bough of the same across the top-left corner of the window */}
+      <g className="wv-kisetsu wv-haru wv-sakura">
+        <Bough />
+      </g>
+      <g className="wv-kisetsu wv-aki wv-momiji">
+        <Bough />
+      </g>
+
       {/* the season in the air: snow in winter, cherry petals in spring, momiji in autumn,
           and fireflies over the hills in summer */}
       <g className="wv-kisetsu wv-fuyu" style={{ fill: "var(--wv-snow)" }}>
@@ -489,6 +540,24 @@ function Bamboo({ d, width, node }: { d: string; width: number; node: number }) 
 export function WindowFrame({ className }: { className?: string }) {
   const r = 20;
   const d = `M0 150 A150 150 0 0 1 ${W} 150 V${H - r} Q${W} ${H} ${W - r} ${H} H${r} Q0 ${H} 0 ${H - r} Z`;
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox={`0 0 ${W} ${H}`}
+      className={`window-frame overflow-visible ${className ?? ""}`}
+    >
+      <Bamboo d={d} width={7} node={38} />
+    </svg>
+  );
+}
+
+/**
+ * The window's sill: the bottom of the same bamboo frame, drawn again in front of Yuriku, so
+ * her legs pass behind it rather than ending in a hard cut on top of it.
+ */
+export function WindowSill({ className }: { className?: string }) {
+  const r = 20;
+  const d = `M0 ${H - r - 6} V${H - r} Q0 ${H} ${r} ${H} H${W - r} Q${W} ${H} ${W} ${H - r} V${H - r - 6}`;
   return (
     <svg
       aria-hidden="true"

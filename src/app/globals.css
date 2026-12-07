@@ -776,6 +776,19 @@ html[data-kisetsu="fuyu"] .window-view .wv-fuyu {
     transform: translateX(var(--sway));
   }
 }
+/* the near bough (春, 秋) sways a little from where it enters the window */
+.wv-bough {
+  transform-origin: 0 28px;
+  animation: wv-bough 7s ease-in-out infinite alternate;
+}
+@keyframes wv-bough {
+  from {
+    transform: rotate(-1.2deg);
+  }
+  to {
+    transform: rotate(1.2deg);
+  }
+}
 .wv-turn {
   transform-box: fill-box;
   transform-origin: center;
@@ -820,6 +833,7 @@ html[data-time="night"] .window-view {
    greener hills and fireflies (夏), momiji and its leaves with a warmer near hill (秋) */
 .window-view {
   --wv-trunk: #6f5a86;
+  --wv-branch: #4f3d63;
   --wv-petal: #f9cfdc;
   --wv-leaf: #e0674f;
   --wv-leaf-2: #ef9a4e;
@@ -843,6 +857,7 @@ html[data-kisetsu="aki"] .window-view {
 }
 html[data-time="night"] .window-view {
   --wv-trunk: #1d2250;
+  --wv-branch: #151a40;
   --wv-petal: #e9c3dc;
   --wv-leaf: #c25a5c;
   --wv-leaf-2: #cf8256;
