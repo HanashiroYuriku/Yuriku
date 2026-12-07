@@ -23,7 +23,7 @@ export function Profile({
     <section
       id={section.id}
       aria-labelledby={headingId}
-      className="on-paper relative overflow-hidden bg-mist washi px-5 py-20 sm:px-6 sm:py-28"
+      className="on-paper skip-offscreen relative overflow-hidden bg-mist washi px-5 py-20 [--est-height:1170px] sm:px-6 sm:py-28 sm:[--est-height:1020px] md:[--est-height:820px] lg:[--est-height:680px]"
     >
       <JasmineKamon
         size={420}

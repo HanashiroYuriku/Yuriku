@@ -51,7 +51,7 @@ export function NameMeaning({ section }: { section: SiteContent["nameMeaning"] }
     <section
       id={section.id}
       aria-labelledby={headingId}
-      className="on-paper relative -mt-1 overflow-hidden bg-jasmine washi px-5 pt-20 pb-24 sm:px-6 sm:pt-28 sm:pb-32"
+      className="on-paper skip-offscreen relative -mt-1 overflow-hidden bg-jasmine washi px-5 pt-20 pb-24 [--est-height:1370px] sm:px-6 sm:pt-28 sm:pb-32 sm:[--est-height:820px] md:[--est-height:770px] lg:[--est-height:520px]"
     >
       {/* the paper's grain fades in below the hero's mist, so there is no seam */}
       <div

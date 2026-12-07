@@ -127,7 +127,7 @@ export function Works({ section, opensInNewTab }: WorksProps) {
         <FirstStars />
       </div>
       {/* and on into night, meeting the footer's colour at the bottom */}
-      <div className="skip-offscreen relative overflow-hidden bg-linear-to-b from-dusk via-twilight to-night px-5 pt-16 pb-24 sm:px-6 sm:pb-32">
+      <div className="skip-offscreen relative overflow-hidden bg-linear-to-b from-dusk via-twilight to-night px-5 pt-16 pb-24 [--est-height:650px] sm:px-6 sm:pb-32 sm:[--est-height:710px]">
         <Stars className="opacity-60" />
         <Fireflies time="dusk" className="opacity-60" />
         <SectionHeading

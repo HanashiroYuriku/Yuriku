@@ -76,7 +76,7 @@ export function Projects({ section, labels, opensInNewTab }: ProjectsProps) {
     <section
       id={section.id}
       aria-labelledby={headingId}
-      className="on-paper relative overflow-hidden bg-jasmine washi px-5 py-20 sm:px-6 sm:py-28"
+      className="on-paper skip-offscreen relative overflow-hidden bg-jasmine washi px-5 py-20 [--est-height:4650px] sm:px-6 sm:py-28 sm:[--est-height:2700px] md:[--est-height:2520px] lg:[--est-height:2000px]"
     >
       {/* the paper grain fades out at the foot, into the plain colour where dusk begins */}
       <div

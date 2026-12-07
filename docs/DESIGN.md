@@ -149,12 +149,16 @@ Measured with Chrome traces while scrolling the whole page on a 360 px, 2× scre
 - **The paper filters are cheap.** Turning off every `washi-deckle` filter made no measurable
   difference to paint or raster time, so paper can be added freely.
 - **What costs is the number of animated elements**, not their kind: on every frame of a
-  scroll Chrome touches each running animation, even ones far off screen. The animated skies
-  below the fold (the Works container, footer) carry `.skip-offscreen`
-  (`content-visibility: auto`), which skips them while away. Use it only on boxes that already
-  clip their overflow, and not on the sections between, so nav jumps land exactly. **Never on
-  the hero**: it is on screen at load, and the first paint would use the height guess, making
-  the page below jump (a 0.07 layout shift at 768 px when it was tried).
+  scroll Chrome touches each running animation, even ones far off screen. Every section below
+  the hero (Name, Profile, Projects, the Works container, footer) carries `.skip-offscreen`
+  (`content-visibility: auto`), which skips its style and layout while away: the first render
+  of a phone went from a 939 ms task to 399 ms (4× CPU throttle). Use it only on boxes that
+  already clip their overflow, and give each one `--est-height`, its measured height
+  **without padding** at each breakpoint, so the scrollbar and nav jumps stay put. Projects
+  changes height with the screen width, so a first jump past it (to Works) can land up to
+  ~50 px off; measure again when a section grows a lot. **Never on the hero**: it is on
+  screen at load, and the first paint would use the height guess, making the page below jump
+  (a 0.07 layout shift at 768 px when it was tried).
 - Before adding a new looping animation, prefer fewer, larger moving things over many small
   ones.
 - LCP is the hero cut-out (about 1.2 s unthrottled). Fonts: Inter, Cormorant, and the two

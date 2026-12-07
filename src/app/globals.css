@@ -167,6 +167,10 @@
  * remembers the real height once seen; the length is the first guess. Never on the hero: the
  * first paint would use that guess and the page below would jump (layout shift).
  */
+/* Sections below the fold skip style and layout until they come near (the page opens on the
+   hero). --est-height is its measured height without padding (the browser adds the padding),
+   so the scrollbar and anchor jumps stay put; once drawn, the browser remembers the real one
+   (`auto`). Measure again when a section grows a lot, such as Projects with new projects. */
 .skip-offscreen {
   content-visibility: auto;
   contain-intrinsic-size: auto var(--est-height, 900px);

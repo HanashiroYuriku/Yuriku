@@ -21,7 +21,7 @@ type FooterProps = {
 /** Night has fallen: a crescent moon, the seal, a farewell, and the way out. */
 export function Footer({ footer, name, opensInNewTab, seal }: FooterProps) {
   return (
-    <footer className="skip-offscreen relative isolate overflow-hidden bg-linear-to-b from-night via-night to-[#120e24] px-5 pt-16 pb-10 text-jasmine sm:px-6">
+    <footer className="skip-offscreen relative isolate overflow-hidden bg-linear-to-b from-night via-night to-[#120e24] px-5 pt-16 pb-10 text-jasmine [--est-height:410px] sm:px-6">
       <Stars className="opacity-70" />
       <ShootingStars />
       <Fireflies />
