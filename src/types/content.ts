@@ -216,6 +216,11 @@ export type SiteContent = {
     copyright: string;
     /** Pressing the footer's crescent: a star falls and this note appears beside the moon. */
     wish: { label: string; note: Speech };
+    /**
+     * Pressing the mail lantern also copies the address; Yuriku peeks out of a little round
+     * window (丸窓) above it and says so, or shows the address if it could not be copied.
+     */
+    mail: { face: { src: StaticImageData; alt: string }; copied: Speech; notCopied: Speech };
     /** Seasonal greetings under the farewell: the last days of December, then 1 to 3 January. */
     seasons: { nenmatsu: Speech; shogatsu: Speech };
   };

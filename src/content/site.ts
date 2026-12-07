@@ -13,6 +13,7 @@ import type { Illustration, SiteContent } from "@/types/content";
 
 import doublePeace from "../../public/images/yuriku/double-peace.webp";
 import expressions from "../../public/images/yuriku/expressions.webp";
+import faceSmug from "../../public/images/yuriku/face-smug.webp";
 import fullBody from "../../public/images/yuriku/full-body.webp";
 import peaceHandOnHipCutout from "../../public/images/yuriku/peace-hand-on-hip-cutout.webp";
 import peaceHandOnHip from "../../public/images/yuriku/peace-hand-on-hip.webp";
@@ -471,6 +472,11 @@ export const site: SiteContent = {
     wish: {
       label: "Wish upon the moon",
       note: { ja: "願い事を…", en: "make a wish" },
+    },
+    mail: {
+      face: { src: faceSmug, alt: "" },
+      copied: { ja: "メアド、コピーしといたよ〜", en: "Copied my email for you~" },
+      notCopied: { ja: `メアドはこれだよ → ${EMAIL}`, en: "That's my email, write to me~" },
     },
     seasons: {
       nenmatsu: { ja: "よいお年を", en: "Have a good new year." },

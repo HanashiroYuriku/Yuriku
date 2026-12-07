@@ -14,14 +14,15 @@ new tab.
 
 ## Press it
 
-| Where                                 | What happens                                                                                                                      | Words in `site.ts`   |
-| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
-| Hero moon                             | jasmine petals burst; Yuriku says 「月、めっちゃ綺麗ねー！笑」 in her bubble                                                      | `hero.moon.speech`   |
-| Yuriku in the window                  | she bounces and says 「やっほー、ゆりくだよ！」                                                                                   | `hero.hello.speech`  |
-| Day calendar (日めくり) by the window | today's page curls up at the corner, tears off and falls; underneath is the same day, and she says 「ちょっと！まだ今日だよ〜笑」 | `hero.calendar.tear` |
-| 花城 seal beside the motto (Profile)  | it stamps down; she answers 「ぽんっ！花城の印、押しといたよ〜」 beside it                                                        | `ui.seal.speech`     |
-| 花城 seal in the footer               | the same, with the bubble beside the footer seal                                                                                  | `ui.seal.speech`     |
-| Footer crescent                       | a star falls and 「願い事を… make a wish」 is written, then fades (no bubble)                                                     | `footer.wish`        |
+| Where                                 | What happens                                                                                                                                                         | Words in `site.ts`   |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| Hero moon                             | jasmine petals burst; Yuriku says 「月、めっちゃ綺麗ねー！笑」 in her bubble                                                                                         | `hero.moon.speech`   |
+| Yuriku in the window                  | she bounces and says 「やっほー、ゆりくだよ！」                                                                                                                      | `hero.hello.speech`  |
+| Day calendar (日めくり) by the window | today's page curls up at the corner, tears off and falls; underneath is the same day, and she says 「ちょっと！まだ今日だよ〜笑」                                    | `hero.calendar.tear` |
+| 花城 seal beside the motto (Profile)  | it stamps down; she answers 「ぽんっ！花城の印、押しといたよ〜」 beside it                                                                                           | `ui.seal.speech`     |
+| 花城 seal in the footer               | the same, with the bubble beside the footer seal                                                                                                                     | `ui.seal.speech`     |
+| Footer mail lantern                   | the address is copied and Yuriku peeks out of a little round window (丸窓) above it: 「メアド、コピーしといたよ〜」 (or shows the address if it could not be copied) | `footer.mail`        |
+| Footer crescent                       | a star falls and 「願い事を… make a wish」 is written, then fades (no bubble)                                                                                        | `footer.wish`        |
 
 All of them are real buttons: Tab to them, then Enter. Screen readers read the words.
 

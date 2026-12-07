@@ -573,6 +573,23 @@ a:focus-visible > .lantern-body {
     0 0 30px 8px rgb(246 200 120 / 0.55),
     inset 0 0 8px rgb(138 90 31 / 0.15);
 }
+/* Yuriku peeking out of a little round window (丸窓) above the mail lantern: it pops open. */
+.marumado {
+  animation: marumado-pop 0.5s var(--ease-soft) both;
+}
+@keyframes marumado-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.06);
+  }
+  to {
+    transform: none;
+  }
+}
 
 /* The footer moon's wish: a star falling from beside it, and a note that comes and goes. */
 .moon-wish-star {
