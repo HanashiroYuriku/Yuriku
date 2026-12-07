@@ -692,6 +692,67 @@ html[data-time="night"] .sky-dusk {
 .window-view .wv-lamps {
   fill: var(--wv-castle);
 }
+/* its gentle life: birds gliding to and fro and now and then beating their wings, the moon's
+   glow breathing, wisps of mist drifting (all still under reduced motion) */
+.wv-bird {
+  animation: wv-glide 18s ease-in-out infinite alternate;
+}
+@keyframes wv-glide {
+  50% {
+    transform: translate(calc(var(--dx) * 0.5), -5px);
+  }
+  to {
+    transform: translate(var(--dx), 2px);
+  }
+}
+.wv-wing {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wv-flap 3.4s ease-in-out infinite;
+}
+@keyframes wv-flap {
+  0%,
+  70%,
+  82%,
+  94%,
+  100% {
+    transform: none;
+  }
+  76%,
+  88% {
+    transform: scaleY(0.4);
+  }
+}
+.wv-moon-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wv-glow 7s ease-in-out infinite alternate;
+}
+@keyframes wv-glow {
+  from {
+    opacity: 0.75;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+.wv-wisp {
+  animation: wv-wisp 16s ease-in-out infinite alternate;
+}
+.wv-wisp--slow {
+  animation-duration: 23s;
+  animation-direction: alternate-reverse;
+}
+@keyframes wv-wisp {
+  from {
+    transform: translateX(-14px);
+  }
+  to {
+    transform: translateX(14px);
+  }
+}
 html[data-time="night"] .window-view {
   --wv-sky-0: #18245a;
   --wv-sky-1: #2c3f8c;
@@ -797,6 +858,9 @@ html[data-season="tanabata"] .tanzaku {
     display: none;
   }
   .moon-wish-note {
+    animation: none;
+  }
+  .window-view * {
     animation: none;
   }
   *,

@@ -54,7 +54,8 @@ All of them are real buttons: Tab to them, then Enter. Screen readers read the w
 ## Always moving, never pressed
 
 Petals drifting through the hero; twinkling stars; the evening star; the cloud's wisps
-drifting to and fro across the moon, each its own way and pace; tanzaku and lanterns swaying; fireflies, shooting stars and low mist in the footer. All
+drifting to and fro across the moon, each its own way and pace; in the view through her window, birds gliding and now and then
+beating their wings, the window moon's glow breathing, and wisps of mist along the hills; tanzaku and lanterns swaying; fireflies, shooting stars and low mist in the footer. All
 stop under `prefers-reduced-motion`.
 
 ## For checking (not for visitors)

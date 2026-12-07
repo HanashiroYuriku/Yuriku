@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { hall, keep } from "./Skyline";
 
 /*
@@ -31,6 +32,14 @@ const STARS: Array<[number, number, number]> = [
   [150, 14, 0.7],
   [250, 32, 0.7],
   [40, 228, 0.7],
+];
+
+/** Each bird: where it starts (x, y), its size, how far it glides (px), and its pace (s). */
+const BIRDS: Array<[number, number, number, number, number, number]> = [
+  [48, 132, 1, 26, 17, 0],
+  [70, 120, 0.8, 34, 21, -6],
+  [36, 112, 0.65, 20, 14, -3],
+  [262, 150, 0.6, -24, 19, -9],
 ];
 
 /** A bird in flight, seen from afar: two soft wings. */
@@ -72,7 +81,7 @@ export function WindowView({ className }: { className?: string }) {
       </g>
 
       {/* the window's own moon, high on the right, half hidden by her raised hand */}
-      <circle cx="236" cy="84" r="62" fill="url(#wv-moon-glow)" />
+      <circle className="wv-moon-glow" cx="236" cy="84" r="62" fill="url(#wv-moon-glow)" />
       <circle cx="236" cy="84" r="23" fill="#fffaf0" />
       <g fill="#e6d6b6" opacity="0.35">
         <circle cx="229" cy="78" r="5" />
@@ -80,12 +89,27 @@ export function WindowView({ className }: { className?: string }) {
         <circle cx="240" cy="74" r="2.5" />
       </g>
 
-      {/* birds crossing the sky on the left */}
+      {/* birds gliding over the sky, each its own way, now and then beating their wings */}
       <g fill="none" style={{ stroke: "var(--wv-bird)" }} strokeWidth="1.3" strokeLinecap="round">
-        <path d={bird(48, 132, 1)} />
-        <path d={bird(70, 120, 0.8)} />
-        <path d={bird(36, 112, 0.65)} />
-        <path d={bird(262, 150, 0.6)} />
+        {BIRDS.map(([x, y, s, dx, dur, delay]) => (
+          <g
+            key={`${x}-${y}`}
+            className="wv-bird"
+            style={
+              {
+                "--dx": `${dx}px`,
+                animationDuration: `${dur}s`,
+                animationDelay: `${delay}s`,
+              } as CSSProperties
+            }
+          >
+            <path
+              className="wv-wing"
+              d={bird(x, y, s)}
+              style={{ animationDelay: `${delay * 0.37}s` }}
+            />
+          </g>
+        ))}
       </g>
 
       {/* far mountains */}
@@ -112,6 +136,18 @@ export function WindowView({ className }: { className?: string }) {
       />
       {/* evening mist settling at the sill */}
       <rect y="300" width={W} height="135" fill="url(#wv-mist)" />
+      {/* and two thin wisps of it, drifting along the foot of the hills */}
+      <g style={{ fill: "var(--wv-mist)" }}>
+        <ellipse className="wv-wisp" cx="70" cy="318" rx="70" ry="5" opacity="0.55" />
+        <ellipse
+          className="wv-wisp wv-wisp--slow"
+          cx="230"
+          cy="336"
+          rx="80"
+          ry="6"
+          opacity="0.45"
+        />
+      </g>
 
       {/* a light wooden lattice (格子) */}
       <g style={{ stroke: "var(--wv-lattice)" }} strokeWidth="2.4" opacity="0.32">
