@@ -684,6 +684,7 @@ html[data-time="night"] .sky-dusk {
   --wv-hill-near: #9483c8;
   --wv-castle: #fbf6ee;
   --wv-mist: #f8e6ea;
+  --wv-snow: #fffaf6;
 }
 .window-view .wv-stars {
   opacity: 0;
@@ -734,6 +735,47 @@ html[data-time="night"] .sky-dusk {
     transform: translateX(14px);
   }
 }
+/* the seasons in the view (html[data-kisetsu], see src/lib/season.ts): each layer only in its
+   own season */
+.window-view .wv-kisetsu {
+  display: none;
+}
+html[data-kisetsu="haru"] .window-view .wv-haru,
+html[data-kisetsu="natsu"] .window-view .wv-natsu,
+html[data-kisetsu="aki"] .window-view .wv-aki,
+html[data-kisetsu="fuyu"] .window-view .wv-fuyu {
+  display: inline;
+}
+/* 冬: a flake falls from the top of the window to the hills, wherever it is drawn (--y),
+   swaying side to side on its own pace */
+.wv-snow {
+  animation: wv-snow 13s linear infinite;
+}
+@keyframes wv-snow {
+  from {
+    transform: translateY(calc(-1 * var(--y) - 6px));
+    opacity: 0;
+  }
+  8%,
+  82% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(calc(370px - var(--y)));
+    opacity: 0;
+  }
+}
+.wv-sway {
+  animation: wv-sway 4s ease-in-out infinite alternate;
+}
+@keyframes wv-sway {
+  from {
+    transform: translateX(calc(-1 * var(--sway)));
+  }
+  to {
+    transform: translateX(var(--sway));
+  }
+}
 html[data-time="night"] .window-view {
   --wv-sky-0: #18245a;
   --wv-sky-1: #2c3f8c;
@@ -746,6 +788,7 @@ html[data-time="night"] .window-view {
   --wv-hill-near: #252f68;
   --wv-castle: #dfe3f5;
   --wv-mist: #b9c3ea;
+  --wv-snow: #eef2ff;
 }
 html[data-time="night"] .window-view .wv-stars {
   opacity: 0.85;

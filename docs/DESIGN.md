@@ -118,6 +118,9 @@ space while it is empty, so nothing shifts when it fills in. Rules for adding a 
 
 - It is decided **before first paint** (`<html data-season>`), and shown with CSS, so there
   is no flash and no extra JavaScript. Notes use `.season-note` with `data-season-note`.
+- The four seasons (四季, by month) are a second attribute, `<html data-kisetsu>`, so they run
+  alongside the moments that fall inside them. Only the view through the hero window follows
+  them: a `wv-kisetsu wv-<season>` layer in `WindowView`, a few quiet particles at most.
 - Keep it a light touch: one change of colour or glow, and at most one short note. The page
   must look complete on every ordinary day.
 - Japanese text in a note needs `npm run fonts:jp`.

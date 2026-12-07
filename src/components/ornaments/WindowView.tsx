@@ -9,6 +9,9 @@ import { hall, keep } from "./Skyline";
  *
  * Its colours are CSS variables (`.window-view` in globals.css): dusk by day, deep blue with
  * stars and lit castle windows at night, following html[data-time] like the hero sky.
+ *
+ * It also follows the seasons (html[data-kisetsu], see lib/season): each season's touches are
+ * a `wv-kisetsu wv-<season>` layer, shown only in its season.
  */
 
 const W = 300;
@@ -40,6 +43,60 @@ const BIRDS: Array<[number, number, number, number, number, number]> = [
   [268, 84, 0.85, -14, 21, -6],
   [242, 92, 0.7, -12, 14, -3],
   [34, 76, 0.75, 10, 19, -9],
+];
+
+/** The far mountains' peaks, left to right, as [x, y]; the ridge runs straight between them. */
+const PEAKS: Array<[number, number]> = [
+  [0, 262],
+  [28, 238],
+  [52, 250],
+  [92, 214],
+  [128, 246],
+  [160, 230],
+  [196, 252],
+  [232, 220],
+  [268, 244],
+  [300, 232],
+];
+
+/** The ridges of the castle's hill and of the near hills (their skylines only). */
+const MID_RIDGE = "M0 304 C30 290 70 284 110 292 C150 300 190 306 230 298 C260 292 284 296 300 302";
+const NEAR_RIDGE =
+  "M0 340 C40 326 80 322 130 332 C170 340 220 344 260 334 C278 330 292 330 300 333";
+
+/**
+ * Snow on a peak: down a third of each slope, with a ragged lower edge. `i` is the peak's
+ * index in PEAKS (not the first or last point).
+ */
+function snowCap(i: number) {
+  const [px, py] = PEAKS[i];
+  const along = ([x, y]: [number, number], t: number) => [px + (x - px) * t, py + (y - py) * t];
+  const [lx, ly] = along(PEAKS[i - 1], 0.32);
+  const [rx, ry] = along(PEAKS[i + 1], 0.32);
+  const mx = (lx + rx) / 2;
+  const my = (ly + ry) / 2;
+  return `M${lx} ${ly}L${px} ${py}L${rx} ${ry}L${(mx + rx) / 2} ${my - 2}L${mx + 2} ${my + 3}L${(lx + mx) / 2} ${my - 3}Z`;
+}
+
+/**
+ * Winter (冬): snowflakes as [x, y, radius, fall (s), sway (px), sway pace (s), delay (s)],
+ * mostly down the sides, where she does not stand in front of them.
+ */
+const SNOW: Array<[number, number, number, number, number, number, number]> = [
+  [10, 40, 2.2, 13, 6, 4.2, -2],
+  [28, 210, 1.7, 15, 5, 3.6, -9],
+  [46, 120, 2.6, 11, 7, 4.8, -5],
+  [16, 300, 1.8, 14, 4, 3.4, -12],
+  [62, 260, 1.6, 16, 5, 4.4, -7],
+  [120, 30, 2, 12, 6, 3.8, -3],
+  [184, 60, 1.7, 15, 4, 4.6, -11],
+  [238, 20, 2.4, 13, 7, 4, -6],
+  [252, 280, 1.6, 16, 5, 3.2, -14],
+  [262, 150, 2.1, 12, 6, 4.4, -1],
+  [276, 230, 2.6, 14, 5, 3.8, -8],
+  [288, 70, 1.8, 11, 4, 4.2, -4],
+  [294, 330, 2.1, 15, 6, 3.6, -10],
+  [36, 350, 1.7, 13, 5, 4, -13],
 ];
 
 /** A bird in flight, seen from afar: two soft wings. */
@@ -123,13 +180,25 @@ export function WindowView({ className }: { className?: string }) {
 
       {/* far mountains */}
       <path
-        d="M0 262 L28 238 L52 250 L92 214 L128 246 L160 230 L196 252 L232 220 L268 244 L300 232 V435 H0Z"
+        d={`M${PEAKS.map(([x, y]) => `${x} ${y}`).join(" L")} V${H} H0Z`}
         style={{ fill: "var(--wv-hill-far)" }}
       />
+      {/* in winter, snow on the higher peaks */}
+      <g className="wv-kisetsu wv-fuyu" style={{ fill: "var(--wv-snow)" }} opacity="0.92">
+        {[1, 3, 5, 7].map((i) => (
+          <path key={i} d={snowCap(i)} />
+        ))}
+      </g>
       {/* the castle's hill, with the white castle and a hall across the valley */}
+      <path d={`${MID_RIDGE} V${H} H0Z`} style={{ fill: "var(--wv-hill-mid)" }} />
       <path
-        d="M0 304 C30 290 70 284 110 292 C150 300 190 306 230 298 C260 292 284 296 300 302 V435 H0Z"
-        style={{ fill: "var(--wv-hill-mid)" }}
+        className="wv-kisetsu wv-fuyu"
+        d={MID_RIDGE}
+        fill="none"
+        strokeWidth="3"
+        strokeLinecap="round"
+        style={{ stroke: "var(--wv-snow)" }}
+        opacity="0.75"
       />
       <path d={castle.d} style={{ fill: "var(--wv-castle)" }} />
       <g className="wv-lamps">
@@ -139,9 +208,15 @@ export function WindowView({ className }: { className?: string }) {
       </g>
       <path d={hall(258, 300, 22, 9)} style={{ fill: "var(--wv-castle)" }} opacity="0.85" />
       {/* near hills */}
+      <path d={`${NEAR_RIDGE} V${H} H0Z`} style={{ fill: "var(--wv-hill-near)" }} />
       <path
-        d="M0 340 C40 326 80 322 130 332 C170 340 220 344 260 334 C278 330 292 330 300 333 V435 H0Z"
-        style={{ fill: "var(--wv-hill-near)" }}
+        className="wv-kisetsu wv-fuyu"
+        d={NEAR_RIDGE}
+        fill="none"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        style={{ stroke: "var(--wv-snow)" }}
+        opacity="0.7"
       />
       {/* evening mist settling at the sill */}
       <rect y="300" width={W} height="135" fill="url(#wv-mist)" />
@@ -156,6 +231,38 @@ export function WindowView({ className }: { className?: string }) {
           ry="6"
           opacity="0.45"
         />
+      </g>
+
+      {/* winter: snow falling slowly, each flake swaying its own way (still, where it is, under
+          reduced motion) */}
+      <g className="wv-kisetsu wv-fuyu" style={{ fill: "var(--wv-snow)" }}>
+        {SNOW.map(([x, y, r, fall, sway, swayPace, delay]) => (
+          <g
+            key={`${x}-${y}`}
+            className="wv-sway"
+            style={
+              {
+                "--sway": `${sway}px`,
+                animationDuration: `${swayPace}s`,
+                animationDelay: `${delay}s`,
+              } as CSSProperties
+            }
+          >
+            <circle
+              className="wv-snow"
+              cx={x}
+              cy={y}
+              r={r}
+              style={
+                {
+                  "--y": `${y}px`,
+                  animationDuration: `${fall}s`,
+                  animationDelay: `${delay}s`,
+                } as CSSProperties
+              }
+            />
+          </g>
+        ))}
       </g>
 
       {/* a lattice of thin bamboo (竹格子), lashed with cord where the poles cross */}

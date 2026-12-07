@@ -35,6 +35,26 @@ export function isHarvestMoonSeason(d: Date): boolean {
   return md >= HARVEST_MOON.from && md <= HARVEST_MOON.to;
 }
 
+/**
+ * The four seasons (四季) of the Japanese year, by month, January first: the view through
+ * Yuriku's window follows them (`<html data-kisetsu="…">`). They run alongside the moments
+ * above, which fall inside them (花見 in spring, 年末 in winter).
+ */
+export const KISETSU = [
+  "fuyu",
+  "fuyu",
+  "haru",
+  "haru",
+  "haru",
+  "natsu",
+  "natsu",
+  "natsu",
+  "aki",
+  "aki",
+  "aki",
+  "fuyu",
+] as const;
+
 /** The same rules as a tiny inline script for before first paint (no imports there). */
 const spans = SEASONS.map((s) => [s.id, s.from[0] * 100 + s.from[1], s.to[0] * 100 + s.to[1]]);
-export const SEASON_SCRIPT = `(function(){var q=new URLSearchParams(location.search).get('date')||'',m=/^(?:(\\d{4})-)?(\\d{2})-(\\d{2})$/.exec(q),d=m?new Date(2000,m[2]-1,+m[3]):new Date(),md=(d.getMonth()+1)*100+d.getDate(),S=${JSON.stringify(spans)};for(var i=0;i<S.length;i++)if(md>=S[i][1]&&md<=S[i][2])document.documentElement.dataset.season=S[i][0];})();`;
+export const SEASON_SCRIPT = `(function(){var q=new URLSearchParams(location.search).get('date')||'',m=/^(?:(\\d{4})-)?(\\d{2})-(\\d{2})$/.exec(q),d=m?new Date(2000,m[2]-1,+m[3]):new Date(),md=(d.getMonth()+1)*100+d.getDate(),S=${JSON.stringify(spans)},h=document.documentElement;h.dataset.kisetsu=${JSON.stringify(KISETSU)}[d.getMonth()];for(var i=0;i<S.length;i++)if(md>=S[i][1]&&md<=S[i][2])h.dataset.season=S[i][0];})();`;
