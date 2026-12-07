@@ -746,12 +746,12 @@ html[data-kisetsu="aki"] .window-view .wv-aki,
 html[data-kisetsu="fuyu"] .window-view .wv-fuyu {
   display: inline;
 }
-/* 冬: a flake falls from the top of the window to the hills, wherever it is drawn (--y),
-   swaying side to side on its own pace */
-.wv-snow {
-  animation: wv-snow 13s linear infinite;
+/* snow, petals and leaves: each falls from the top of the window to the hills, wherever it is
+   drawn (--y), swaying side to side on its own pace; petals and leaves also turn */
+.wv-fall {
+  animation: wv-fall 13s linear infinite;
 }
-@keyframes wv-snow {
+@keyframes wv-fall {
   from {
     transform: translateY(calc(-1 * var(--y) - 6px));
     opacity: 0;
@@ -776,6 +776,32 @@ html[data-kisetsu="fuyu"] .window-view .wv-fuyu {
     transform: translateX(var(--sway));
   }
 }
+.wv-turn {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wv-turn 6s linear infinite;
+}
+@keyframes wv-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+/* 夏: a firefly glows up as it drifts a little way, then fades; brighter at night */
+.wv-firefly {
+  opacity: var(--wv-firefly-peak);
+  animation: wv-firefly 5.5s ease-in-out infinite;
+}
+@keyframes wv-firefly {
+  0%,
+  100% {
+    opacity: 0.08;
+    transform: translate(0, 0);
+  }
+  50% {
+    opacity: var(--wv-firefly-peak);
+    transform: translate(var(--dx), var(--dy));
+  }
+}
 html[data-time="night"] .window-view {
   --wv-sky-0: #18245a;
   --wv-sky-1: #2c3f8c;
@@ -789,6 +815,54 @@ html[data-time="night"] .window-view {
   --wv-castle: #dfe3f5;
   --wv-mist: #b9c3ea;
   --wv-snow: #eef2ff;
+}
+/* the seasons' colours in the view, dusk then night: cherry blossom and its petals (春),
+   greener hills and fireflies (夏), momiji and its leaves with a warmer near hill (秋) */
+.window-view {
+  --wv-trunk: #6f5a86;
+  --wv-petal: #f9cfdc;
+  --wv-leaf: #e0674f;
+  --wv-leaf-2: #ef9a4e;
+  --wv-firefly: #f2c94c;
+  --wv-firefly-peak: 0.85;
+}
+.window-view .wv-sakura {
+  --wv-crown: #f4bfd0;
+  --wv-crown-light: #fde6ee;
+}
+.window-view .wv-momiji {
+  --wv-crown: #d8644f;
+  --wv-crown-light: #f0a052;
+}
+html[data-kisetsu="natsu"] .window-view {
+  --wv-hill-mid: #92a8cc;
+  --wv-hill-near: #7c9bb8;
+}
+html[data-kisetsu="aki"] .window-view {
+  --wv-hill-near: #a07cae;
+}
+html[data-time="night"] .window-view {
+  --wv-trunk: #1d2250;
+  --wv-petal: #e9c3dc;
+  --wv-leaf: #c25a5c;
+  --wv-leaf-2: #cf8256;
+  --wv-firefly: #fff0a0;
+  --wv-firefly-peak: 1;
+}
+html[data-time="night"] .window-view .wv-sakura {
+  --wv-crown: #a57fae;
+  --wv-crown-light: #d3b0cf;
+}
+html[data-time="night"] .window-view .wv-momiji {
+  --wv-crown: #8e4462;
+  --wv-crown-light: #b86a5e;
+}
+html[data-time="night"][data-kisetsu="natsu"] .window-view {
+  --wv-hill-mid: #26437a;
+  --wv-hill-near: #1b3962;
+}
+html[data-time="night"][data-kisetsu="aki"] .window-view {
+  --wv-hill-near: #33295f;
 }
 html[data-time="night"] .window-view .wv-stars {
   opacity: 0.85;

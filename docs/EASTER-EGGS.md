@@ -46,6 +46,9 @@ All of them are real buttons: Tab to them, then Enter. Screen readers read the w
 | 19:00–05:00              | the hero sky deepens, the moon glows brighter, castle windows light up; the view through her window turns deep blue with stars, its castle lit, its bamboo lattice dimmer and its bamboo glowing a little brighter | boot script in `layout.tsx`           |
 | full moon                | 「今宵は満月」 under the hero moon                                                                                                                                                                                 | `hero.moon.fullMoon`                  |
 | full moon, 7 Sep – 8 Oct | 「中秋の名月」 instead                                                                                                                                                                                             | `hero.moon.harvestMoon`               |
+| Mar – May (春)           | through her window, cherry trees in blossom on the near hills, and petals drifting down                                                                                                                            | `src/lib/season.ts` (`KISETSU`)       |
+| Jun – Aug (夏)           | through her window, greener hills and fireflies glowing over them (brighter at night)                                                                                                                              | `src/lib/season.ts` (`KISETSU`)       |
+| Sep – Nov (秋)           | through her window, momiji on the near hills, a warmer hillside, and red and orange leaves tumbling down                                                                                                           | `src/lib/season.ts` (`KISETSU`)       |
 | Dec – Feb (冬)           | through her window, snow on the peaks and along the hills, and snow falling slowly                                                                                                                                 | `src/lib/season.ts` (`KISETSU`)       |
 | 25 Mar – 10 Apr (花見)   | the falling petals turn cherry-blossom pink                                                                                                                                                                        | `src/lib/season.ts`                   |
 | 1 – 7 Jul (七夕)         | the tanzaku glow brighter (they always glow a little) and 「七夕」 appears under them                                                                                                                              | `works.tanabata`                      |
@@ -55,7 +58,7 @@ All of them are real buttons: Tab to them, then Enter. Screen readers read the w
 ## Always moving, never pressed
 
 Petals drifting through the hero; twinkling stars; the evening star; the cloud's wisps
-drifting to and fro across the moon, each its own way and pace; in the view through her window, birds gliding, the window moon's glow breathing, and wisps of mist along the hills (and in winter, falling snow); tanzaku and lanterns swaying; fireflies, shooting stars and low mist in the footer. All
+drifting to and fro across the moon, each its own way and pace; in the view through her window, birds gliding, the window moon's glow breathing, and wisps of mist along the hills (and the season's own: falling snow, cherry petals, fireflies or momiji leaves); tanzaku and lanterns swaying; fireflies, shooting stars and low mist in the footer. All
 stop under `prefers-reduced-motion`.
 
 ## For checking (not for visitors)

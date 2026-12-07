@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactElement } from "react";
 import { hall, keep } from "./Skyline";
 
 /*
@@ -79,10 +79,13 @@ function snowCap(i: number) {
 }
 
 /**
- * Winter (冬): snowflakes as [x, y, radius, fall (s), sway (px), sway pace (s), delay (s)],
- * mostly down the sides, where she does not stand in front of them.
+ * Things drifting down through the view as [x, y, size, fall (s), sway (px), sway pace (s),
+ * delay (s)], mostly down the sides, where she does not stand in front of them.
  */
-const SNOW: Array<[number, number, number, number, number, number, number]> = [
+type Drifter = [number, number, number, number, number, number, number];
+
+/** Winter (冬): snowflakes (size is the radius). */
+const SNOW: Drifter[] = [
   [10, 40, 2.2, 13, 6, 4.2, -2],
   [28, 210, 1.7, 15, 5, 3.6, -9],
   [46, 120, 2.6, 11, 7, 4.8, -5],
@@ -98,6 +101,152 @@ const SNOW: Array<[number, number, number, number, number, number, number]> = [
   [294, 330, 2.1, 15, 6, 3.6, -10],
   [36, 350, 1.7, 13, 5, 4, -13],
 ];
+
+/** Spring (春): cherry petals, slower and wider than snow, turning as they go. */
+const PETALS: Drifter[] = [
+  [12, 60, 1, 17, 11, 5.2, -3],
+  [34, 190, 0.85, 19, 13, 4.6, -11],
+  [52, 110, 1.1, 16, 10, 5.8, -7],
+  [20, 290, 0.9, 18, 12, 4.8, -15],
+  [128, 24, 0.9, 20, 11, 5.4, -5],
+  [196, 40, 1, 17, 12, 5, -13],
+  [244, 120, 1.1, 18, 10, 4.4, -2],
+  [266, 250, 0.9, 16, 13, 5.6, -9],
+  [284, 60, 1, 19, 11, 4.8, -16],
+  [292, 320, 0.85, 17, 12, 5.2, -6],
+  [60, 340, 1, 18, 10, 4.6, -12],
+];
+
+/** Autumn (秋): momiji leaves, tumbling; every other one more orange than red. */
+const LEAVES: Drifter[] = [
+  [16, 50, 1.1, 14, 9, 4.6, -4],
+  [40, 230, 0.9, 16, 11, 5, -10],
+  [58, 130, 1.2, 13, 8, 4.2, -1],
+  [24, 320, 1, 15, 10, 5.4, -13],
+  [150, 30, 0.9, 16, 9, 4.8, -7],
+  [242, 70, 1.2, 14, 11, 4.4, -12],
+  [258, 200, 1, 15, 9, 5.2, -5],
+  [280, 130, 1.1, 13, 10, 4.6, -9],
+  [290, 290, 0.9, 16, 8, 5, -2],
+  [44, 380, 1, 14, 10, 4.4, -15],
+];
+
+/**
+ * Summer (夏): fireflies (蛍) over the hills as [x, y, pace (s), delay (s), drift x, drift y]:
+ * each glows up as it drifts a little way, then fades.
+ */
+const FIREFLIES: Array<[number, number, number, number, number, number]> = [
+  [14, 352, 5.2, -1, 6, -8],
+  [36, 300, 6.4, -3.5, -5, -6],
+  [58, 380, 4.8, -2, 7, -5],
+  [24, 410, 5.8, -4.6, -4, -9],
+  [70, 324, 6, -0.6, 5, -7],
+  [232, 318, 5.4, -2.8, -6, -6],
+  [256, 372, 6.2, -1.4, 5, -8],
+  [278, 296, 5, -3.9, -5, -7],
+  [292, 400, 5.6, -0.2, -4, -6],
+  [246, 420, 6.6, -5, 6, -5],
+];
+
+/**
+ * Little trees on the near hills, as [x, ridge y, scale], down the sides: cherry in blossom
+ * in spring, momiji in autumn.
+ */
+const GROVE: Array<[number, number, number]> = [
+  [10, 338, 1],
+  [32, 333, 0.8],
+  [54, 329, 1.1],
+  [240, 340, 0.9],
+  [264, 334, 1.1],
+  [288, 332, 0.85],
+];
+
+/**
+ * A falling leaf centred on (x, y): pointed at both ends, with a short stem. (At this size a
+ * many-pointed momiji reads as a star, so the leaves keep the simple shape.)
+ */
+function leaf(x: number, y: number, s: number) {
+  const t = y - 3.4 * s;
+  const b = y + 3.4 * s;
+  return (
+    `M${x} ${t}Q${x + 3 * s} ${y} ${x} ${b}Q${x - 3 * s} ${y} ${x} ${t}Z` +
+    `M${x - 0.35 * s} ${b - 0.4 * s}h${0.7 * s}v${1.6 * s}h${-0.7 * s}Z`
+  );
+}
+
+/**
+ * Things drifting down through the view, each falling at its own pace (wv-fall) and swaying
+ * its own way (wv-sway); `turn` makes each piece turn as it goes. Still, where each is drawn,
+ * under reduced motion.
+ */
+function Drift({
+  items,
+  turn,
+  piece,
+}: {
+  items: Drifter[];
+  turn?: boolean;
+  piece: (x: number, y: number, size: number, i: number) => ReactElement;
+}) {
+  return items.map(([x, y, size, fall, sway, swayPace, delay], i) => (
+    <g
+      key={`${x}-${y}`}
+      className="wv-sway"
+      style={
+        {
+          "--sway": `${sway}px`,
+          animationDuration: `${swayPace}s`,
+          animationDelay: `${delay}s`,
+        } as CSSProperties
+      }
+    >
+      <g
+        className="wv-fall"
+        style={
+          {
+            "--y": `${y}px`,
+            animationDuration: `${fall}s`,
+            animationDelay: `${delay}s`,
+          } as CSSProperties
+        }
+      >
+        {turn ? (
+          <g className="wv-turn" style={{ animationDuration: `${swayPace * 1.4}s` }}>
+            {piece(x, y, size, i)}
+          </g>
+        ) : (
+          piece(x, y, size, i)
+        )}
+      </g>
+    </g>
+  ));
+}
+
+/** A small round-crowned tree standing on the ridge at (x, y): a trunk and a few puffs. */
+function Tree({ x, y, s }: { x: number; y: number; s: number }) {
+  return (
+    <g>
+      <rect
+        x={x - 0.9 * s}
+        y={y - 7 * s}
+        width={1.8 * s}
+        height={8 * s}
+        style={{ fill: "var(--wv-trunk)" }}
+      />
+      <g style={{ fill: "var(--wv-crown)" }}>
+        <circle cx={x} cy={y - 11 * s} r={6 * s} />
+        <circle cx={x - 5 * s} cy={y - 7.5 * s} r={4.4 * s} />
+        <circle cx={x + 5 * s} cy={y - 8 * s} r={4.6 * s} />
+        <circle cx={x + 1 * s} cy={y - 15 * s} r={4 * s} />
+      </g>
+      <g style={{ fill: "var(--wv-crown-light)" }}>
+        <circle cx={x - 2.5 * s} cy={y - 13 * s} r={1.6 * s} />
+        <circle cx={x + 3 * s} cy={y - 10 * s} r={1.3 * s} />
+        <circle cx={x - 5 * s} cy={y - 8.5 * s} r={1.1 * s} />
+      </g>
+    </g>
+  );
+}
 
 /** A bird in flight, seen from afar: two soft wings. */
 const bird = (x: number, y: number, s: number) =>
@@ -218,6 +367,17 @@ export function WindowView({ className }: { className?: string }) {
         style={{ stroke: "var(--wv-snow)" }}
         opacity="0.7"
       />
+      {/* cherry trees in blossom in spring, momiji in autumn, down both sides */}
+      <g className="wv-kisetsu wv-haru wv-sakura">
+        {GROVE.map(([x, y, s]) => (
+          <Tree key={x} x={x} y={y} s={s} />
+        ))}
+      </g>
+      <g className="wv-kisetsu wv-aki wv-momiji">
+        {GROVE.map(([x, y, s]) => (
+          <Tree key={x} x={x} y={y} s={s} />
+        ))}
+      </g>
       {/* evening mist settling at the sill */}
       <rect y="300" width={W} height="135" fill="url(#wv-mist)" />
       {/* and two thin wisps of it, drifting along the foot of the hills */}
@@ -233,34 +393,46 @@ export function WindowView({ className }: { className?: string }) {
         />
       </g>
 
-      {/* winter: snow falling slowly, each flake swaying its own way (still, where it is, under
-          reduced motion) */}
+      {/* the season in the air: snow in winter, cherry petals in spring, momiji in autumn,
+          and fireflies over the hills in summer */}
       <g className="wv-kisetsu wv-fuyu" style={{ fill: "var(--wv-snow)" }}>
-        {SNOW.map(([x, y, r, fall, sway, swayPace, delay]) => (
+        <Drift items={SNOW} piece={(x, y, r) => <circle cx={x} cy={y} r={r} />} />
+      </g>
+      <g className="wv-kisetsu wv-haru" style={{ fill: "var(--wv-petal)" }}>
+        <Drift
+          items={PETALS}
+          turn
+          piece={(x, y, s) => <ellipse cx={x} cy={y} rx={2.8 * s} ry={1.6 * s} />}
+        />
+      </g>
+      <g className="wv-kisetsu wv-aki">
+        <Drift
+          items={LEAVES}
+          turn
+          piece={(x, y, s, i) => (
+            <path
+              d={leaf(x, y, s)}
+              style={{ fill: i % 2 ? "var(--wv-leaf-2)" : "var(--wv-leaf)" }}
+            />
+          )}
+        />
+      </g>
+      <g className="wv-kisetsu wv-natsu" style={{ fill: "var(--wv-firefly)" }}>
+        {FIREFLIES.map(([x, y, pace, delay, dx, dy]) => (
           <g
             key={`${x}-${y}`}
-            className="wv-sway"
+            className="wv-firefly"
             style={
               {
-                "--sway": `${sway}px`,
-                animationDuration: `${swayPace}s`,
+                "--dx": `${dx}px`,
+                "--dy": `${dy}px`,
+                animationDuration: `${pace}s`,
                 animationDelay: `${delay}s`,
               } as CSSProperties
             }
           >
-            <circle
-              className="wv-snow"
-              cx={x}
-              cy={y}
-              r={r}
-              style={
-                {
-                  "--y": `${y}px`,
-                  animationDuration: `${fall}s`,
-                  animationDelay: `${delay}s`,
-                } as CSSProperties
-              }
-            />
+            <circle cx={x} cy={y} r="4.5" opacity="0.3" />
+            <circle cx={x} cy={y} r="1.5" />
           </g>
         ))}
       </g>
