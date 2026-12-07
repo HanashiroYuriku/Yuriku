@@ -47,7 +47,7 @@ export function Hero({ name, hero }: HeroProps) {
           <h1 id="hero-title" className="mt-5 animate-rise [animation-delay:120ms]">
             <span
               lang="ja"
-              className="block font-mincho text-[2.6rem] leading-none font-bold tracking-[0.18em] text-jasmine drop-shadow-[0_2px_18px_rgb(43_35_80/0.45)] sm:text-6xl lg:text-7xl"
+              className="block font-mincho text-[2.6rem] leading-none font-bold tracking-[0.18em] text-jasmine drop-shadow-[0_2px_18px_rgb(43_35_80/0.45)] sm:text-6xl md:text-[min(3.75rem,7vw)] lg:text-7xl"
             >
               {name.kanji}
             </span>
@@ -77,7 +77,7 @@ export function Hero({ name, hero }: HeroProps) {
         <div className="relative mx-auto w-[min(80vw,22rem)] animate-rise [animation-delay:200ms] lg:w-[25rem]">
           {/* the moon rising beside the window */}
           <Moon
-            className="absolute -top-[1%] -left-[12%] w-[22%] md:top-[6%] md:-left-[28%] md:w-[25%]"
+            className="absolute -top-[1%] -left-[12%] w-[22%] md:top-[6%] md:-left-[28%] md:w-[25%] md:max-lg:-top-[2%] md:max-lg:w-[20%] lg:max-xl:top-0"
             say={moon}
             fullMoonNote={moon.fullMoon}
             harvestMoonNote={moon.harvestMoon}
@@ -85,7 +85,7 @@ export function Hero({ name, hero }: HeroProps) {
           {/* and today's page, hanging in the window's other upper corner (日めくり) */}
           <Himekuri
             calendar={hero.calendar}
-            className="absolute -top-[10%] -right-[8%] z-10 w-[4.5rem] md:top-[14%] md:-right-[6%] md:w-20 lg:-right-[24%]"
+            className="absolute -top-[10%] -right-[8%] z-10 w-[4.5rem] md:top-[14%] md:-right-[6%] md:w-20 xl:-right-[24%]"
           />
           <div className="motion-safe:animate-float">
             <figure className="hero-figure relative aspect-[3/4.35]">
