@@ -36,10 +36,10 @@ const STARS: Array<[number, number, number]> = [
 
 /** Each bird: where it starts (x, y), its size, how far it glides (px), and its pace (s). */
 const BIRDS: Array<[number, number, number, number, number, number]> = [
-  [46, 142, 1, 26, 17, 0],
-  [74, 132, 0.8, 30, 21, -6],
-  [28, 128, 0.65, 20, 14, -3],
+  [28, 156, 0.8, 18, 17, 0],
+  [46, 168, 0.65, 16, 14, -3],
   [262, 150, 0.6, -24, 19, -9],
+  [272, 118, 0.55, -16, 21, -6],
 ];
 
 /** A bird in flight, seen from afar: two soft wings. */
@@ -80,13 +80,15 @@ export function WindowView({ className }: { className?: string }) {
         ))}
       </g>
 
-      {/* the window's own moon, high on the left, clear of her hair and raised hand */}
-      <circle className="wv-moon-glow" cx="64" cy="78" r="72" fill="url(#wv-moon-glow)" />
-      <circle cx="64" cy="78" r="28" fill="#fffaf0" />
+      {/* the window's own moon: large and low behind her, half hidden by her hair, so it reads
+          as the backdrop rather than a second moon beside the real one */}
+      <circle className="wv-moon-glow" cx="98" cy="86" r="104" fill="url(#wv-moon-glow)" />
+      <circle cx="98" cy="86" r="46" fill="#fffaf0" />
       <g fill="#e6d6b6" opacity="0.35">
-        <circle cx="56" cy="71" r="6" />
-        <circle cx="73" cy="88" r="8" />
-        <circle cx="69" cy="66" r="3" />
+        <circle cx="84" cy="74" r="10" />
+        <circle cx="112" cy="102" r="13" />
+        <circle cx="70" cy="100" r="6" />
+        <circle cx="104" cy="66" r="5" />
       </g>
 
       {/* birds gliding over the sky, each its own way */}
