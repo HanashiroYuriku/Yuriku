@@ -171,6 +171,13 @@
   content-visibility: auto;
   contain-intrinsic-size: auto var(--est-height, 900px);
 }
+/* The hero cannot skip rendering (the page opens on it), so its animations pause instead while
+   it is scrolled out of view (data-offscreen, set by PauseOffscreen). */
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
 
 .twinkle {
   animation: twinkle 4s ease-in-out infinite;
@@ -765,7 +772,15 @@ html[data-kisetsu="fuyu"] .window-view .wv-fuyu {
 }
 /* snow, petals and leaves: each falls from the top of the window to the hills, wherever it is
    drawn (--y), swaying side to side on its own pace; petals and leaves also turn */
-.wv-fall {
+/* Only the season on show animates: the others' layers are hidden, and are given no
+   animation at all, so they cost nothing per frame. */
+:is(
+    html[data-kisetsu="haru"] .wv-haru,
+    html[data-kisetsu="natsu"] .wv-natsu,
+    html[data-kisetsu="aki"] .wv-aki,
+    html[data-kisetsu="fuyu"] .wv-fuyu
+  )
+  .wv-fall {
   animation: wv-fall 13s linear infinite;
 }
 @keyframes wv-fall {
@@ -782,7 +797,13 @@ html[data-kisetsu="fuyu"] .window-view .wv-fuyu {
     opacity: 0;
   }
 }
-.wv-sway {
+:is(
+    html[data-kisetsu="haru"] .wv-haru,
+    html[data-kisetsu="natsu"] .wv-natsu,
+    html[data-kisetsu="aki"] .wv-aki,
+    html[data-kisetsu="fuyu"] .wv-fuyu
+  )
+  .wv-sway {
   animation: wv-sway 4s ease-in-out infinite alternate;
 }
 @keyframes wv-sway {
@@ -796,6 +817,8 @@ html[data-kisetsu="fuyu"] .window-view .wv-fuyu {
 /* the near bough (春, 秋) sways a little from where it enters the window */
 .wv-bough {
   transform-origin: 0 152px;
+}
+:is(html[data-kisetsu="haru"] .wv-haru, html[data-kisetsu="aki"] .wv-aki) .wv-bough {
   animation: wv-bough 7s ease-in-out infinite alternate;
 }
 @keyframes wv-bough {
@@ -809,6 +832,8 @@ html[data-kisetsu="fuyu"] .window-view .wv-fuyu {
 .wv-turn {
   transform-box: fill-box;
   transform-origin: center;
+}
+:is(html[data-kisetsu="haru"] .wv-haru, html[data-kisetsu="aki"] .wv-aki) .wv-turn {
   animation: wv-turn 6s linear infinite;
 }
 @keyframes wv-turn {
@@ -819,6 +844,8 @@ html[data-kisetsu="fuyu"] .window-view .wv-fuyu {
 /* 夏: a firefly glows up as it drifts a little way, then fades; brighter at night */
 .wv-firefly {
   opacity: var(--wv-firefly-peak);
+}
+html[data-kisetsu="natsu"] .wv-natsu .wv-firefly {
   animation: wv-firefly 5.5s ease-in-out infinite;
 }
 @keyframes wv-firefly {
@@ -1042,8 +1069,9 @@ html[data-season="tanabata"] .tanzaku {
   .moon-wish-note {
     animation: none;
   }
+  /* !important: the season rules above are more specific than this */
   .window-view * {
-    animation: none;
+    animation: none !important;
   }
   *,
   *::before,

@@ -27,6 +27,8 @@ export function Hero({ name, hero }: HeroProps) {
     <section
       id="top"
       aria-labelledby="hero-title"
+      // its many animations pause once it is scrolled out of view (PauseOffscreen)
+      data-pause-offscreen=""
       className="relative isolate overflow-hidden pt-24 sky-dusk sm:pt-28"
     >
       <Stars className="h-[55%]" />

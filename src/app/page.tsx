@@ -5,6 +5,7 @@ import { NameMeaning } from "@/components/sections/NameMeaning";
 import { Profile } from "@/components/sections/Profile";
 import { Projects } from "@/components/sections/Projects";
 import { SiteHeader } from "@/components/sections/SiteHeader";
+import { PauseOffscreen } from "@/components/ui/PauseOffscreen";
 import { Works } from "@/components/sections/Works";
 import { site } from "@/content/site";
 import { structuredDataJson } from "@/lib/structured-data";
@@ -32,6 +33,8 @@ export default function Home() {
         />
         <Works section={site.works} opensInNewTab={site.ui.opensInNewTab} />
       </main>
+      {/* the hero's animations rest while it is out of view */}
+      <PauseOffscreen />
       <MizuhikiTie id="mizuhiki-footer" />
       <Footer
         footer={site.footer}
