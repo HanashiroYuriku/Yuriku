@@ -141,7 +141,20 @@ export function Skyline({
       <path d={nearPath} fill={nearColor} />
       <g className="castle-lamps" fill={lampColor}>
         {[...mainKeep.lamps, ...turret.lamps].map((l, i) => (
-          <rect key={i} x={l.x} y={l.y} width={l.w} height={l.h} opacity={0.9} rx={1.5} />
+          // at night each window flickers like a lantern, each on its own pace (globals.css)
+          <rect
+            key={i}
+            x={l.x}
+            y={l.y}
+            width={l.w}
+            height={l.h}
+            opacity={0.9}
+            rx={1.5}
+            style={{
+              animationDuration: `${2.8 + ((i * 0.7) % 2.1)}s`,
+              animationDelay: `${-i * 1.1}s`,
+            }}
+          />
         ))}
       </g>
     </svg>

@@ -896,11 +896,13 @@ html[data-time="night"] .window-view .wv-lamps {
   fill: var(--color-horizon-gold);
   filter: drop-shadow(0 0 1.5px rgb(246 217 168 / 0.9));
 }
-/* the lit castle windows flicker softly, like lanterns (still under reduced motion) */
-html[data-time="night"] .window-view .wv-lamps rect {
-  animation: wv-flicker 3s ease-in-out infinite;
+/* the lit castle windows, in her window and on the hero skyline, flicker softly like
+   lanterns (still under reduced motion) */
+html[data-time="night"] .window-view .wv-lamps rect,
+html[data-time="night"] .castle-lamps rect {
+  animation: lamp-flicker 3s ease-in-out infinite;
 }
-@keyframes wv-flicker {
+@keyframes lamp-flicker {
   0%,
   100% {
     opacity: 1;
