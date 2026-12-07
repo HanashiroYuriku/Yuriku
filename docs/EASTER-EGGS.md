@@ -24,7 +24,7 @@ new tab.
 | Footer Instagram lantern              | when the visitor comes back from her profile, Yuriku (deadpan) peeks out of a little round window (丸窓) above it: 「…ストーカーしてたでしょ？笑」 | `footer.links[].peek` |
 | Footer TikTok lantern                 | when the visitor comes back, Yuriku (gentle) peeks out above it: 「私の編集、どうだった？」                                                        | `footer.links[].peek` |
 | Footer mail lantern                   | the address is copied and Yuriku (smug) peeks out above it: 「メアド、コピーしといたよ〜」 (or shows the address if it could not be copied)        | `footer.links[].peek` |
-| 404 page                              | a moment after it opens, Yuriku (surprised) peeks out of a round window under the button: 「えっ、迷子？」                                         | `notFound.cameo`      |
+| 404 page                              | a moment after it opens, Yuriku (surprised) peeks out of a round window under the button and stays: 「えっ、迷子？」                               | `notFound.cameo`      |
 | Footer crescent                       | a star falls and 「願い事を… make a wish」 is written, then fades (no bubble)                                                                      | `footer.wish`         |
 
 All of them are real buttons: Tab to them, then Enter. Screen readers read the words.

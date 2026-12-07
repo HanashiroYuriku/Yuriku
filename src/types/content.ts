@@ -241,7 +241,7 @@ export type SiteContent = {
     title: string;
     body: string;
     cta: string;
-    /** She peeks out for a moment, surprised to find someone lost. */
+    /** She pops up a moment after the page opens, surprised to find someone lost, and stays. */
     cameo: Cameo;
   };
 };

@@ -151,7 +151,7 @@ characters still render, in the visitor's system Mincho font.
   shooting stars and low mist. Pressing the crescent drops a falling star and a fading
   「願い事を… make a wish」 note (the words are in `footer.wish`). The Instagram, TikTok
   and email links hang as paper lanterns (`footer.links`; the email one opens the mail app). `src/app/not-found.tsx` is a themed "path
-  that has not bloomed yet" page, where Yuriku peeks out for a moment, surprised to find
+  that has not bloomed yet" page, where Yuriku pops up a moment after it opens, surprised to find
   someone lost (`notFound.cameo`).
 - **Seasons.** The visitor's calendar marks four moments of the Japanese year
   (`src/lib/season.ts`): 花見 (25 March – 10 April) turns the petals to cherry blossom; 七夕
