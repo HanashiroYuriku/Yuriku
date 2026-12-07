@@ -297,23 +297,51 @@ function BoughBlossom() {
   );
 }
 
+/**
+ * A momiji (紅葉) leaf at (x, y), `r` from its heart to the top tip: five pointed lobes
+ * spread like a hand, the lowest two shorter, turned by `turn` radians. Returns the leaf and
+ * its stem.
+ */
+function momiji(x: number, y: number, r: number, turn: number) {
+  const up = -Math.PI / 2 + turn;
+  const at = (a: number, d: number) =>
+    `${(x + d * r * Math.cos(up + a)).toFixed(2)} ${(y + d * r * Math.sin(up + a)).toFixed(2)}`;
+  const lobes: Array<[number, number]> = [
+    [-1.8, 0.62],
+    [-0.88, 0.92],
+    [0, 1],
+    [0.88, 0.92],
+    [1.8, 0.62],
+  ];
+  let d = `M${at(Math.PI, 0.12)}L${at(-2.2, 0.3)}`;
+  lobes.forEach(([a, len], i) => {
+    const next = lobes[i + 1]?.[0] ?? 2.6;
+    d += `L${at(a - 0.3, 0.55 * len)}L${at(a, len)}L${at(a + 0.3, 0.55 * len)}`;
+    d += `L${at((a + next) / 2, 0.3)}`;
+  });
+  return { leaf: `${d}Z`, stem: `M${at(Math.PI, 0.1)}L${at(Math.PI - 0.15, 0.6)}` };
+}
+
 function BoughLeaves() {
+  const leaves = BOUGH_CLUSTERS.flatMap(([x, y, r]): Array<[number, number, number]> => [
+    [x, y, r * 1.45],
+    [x - r * 1.05, y + r * 0.65, r * 1.1],
+    [x + r * 1.1, y + r * 0.45, r * 1.05],
+  ]).map(([x, y, r], i) => ({ x, y, ...momiji(x, y, r, ((i * 1.3) % 2.4) - 1.2) }));
   return (
     <>
-      <g style={{ fill: "var(--wv-crown)" }}>
-        {BOUGH_CLUSTERS.map(([x, y, r]) => (
-          <g key={`${x}-${y}`}>
-            <circle cx={x} cy={y} r={r} />
-            <circle cx={x - r * 0.7} cy={y + r * 0.4} r={r * 0.65} />
-            <circle cx={x + r * 0.75} cy={y + r * 0.3} r={r * 0.6} />
-          </g>
+      <g fill="none" strokeWidth="0.8" strokeLinecap="round" style={{ stroke: "var(--wv-branch)" }}>
+        {leaves.map(({ x, y, stem }) => (
+          <path key={`${x}-${y}`} d={stem} />
         ))}
       </g>
-      <g style={{ fill: "var(--wv-crown-light)" }}>
-        {BOUGH_CLUSTERS.map(([x, y, r]) => (
-          <circle key={`${x}-${y}`} cx={x - r * 0.3} cy={y - r * 0.35} r={r * 0.3} />
-        ))}
-      </g>
+      {leaves.map(({ x, y, leaf }, i) => (
+        <path
+          key={`${x}-${y}`}
+          d={leaf}
+          style={{ fill: i % 2 ? "var(--wv-near-leaf-2)" : "var(--wv-near-leaf)" }}
+        />
+      ))}
     </>
   );
 }

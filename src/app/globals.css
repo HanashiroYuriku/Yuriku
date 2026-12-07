@@ -849,6 +849,8 @@ html[data-time="night"] .window-view {
 .window-view .wv-momiji {
   --wv-crown: #d8644f;
   --wv-crown-light: #f0a052;
+  --wv-near-leaf: #d8574a;
+  --wv-near-leaf-2: #ee9548;
 }
 html[data-kisetsu="natsu"] .window-view {
   --wv-hill-mid: #92a8cc;
@@ -876,6 +878,9 @@ html[data-time="night"] .window-view .wv-sakura {
 html[data-time="night"] .window-view .wv-momiji {
   --wv-crown: #8e4462;
   --wv-crown-light: #b86a5e;
+  /* the near bough's leaves catch the moonlight, like its blossom in spring */
+  --wv-near-leaf: #c2566a;
+  --wv-near-leaf-2: #d4855c;
 }
 html[data-time="night"][data-kisetsu="natsu"] .window-view {
   --wv-hill-mid: #26437a;
