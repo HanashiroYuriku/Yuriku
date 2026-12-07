@@ -6,6 +6,7 @@ import { Himekuri } from "@/components/ui/Himekuri";
 import { CrestTile } from "@/components/ornaments/CrestTile";
 import { Petals } from "@/components/ornaments/Petals";
 import { Skyline } from "@/components/ornaments/Skyline";
+import { WindowView } from "@/components/ornaments/WindowView";
 import { Stars } from "@/components/ornaments/Stars";
 import { Button } from "@/components/ui/Button";
 import { SayHello } from "@/components/ui/SayHello";
@@ -93,12 +94,14 @@ export function Hero({ name, hero }: HeroProps) {
                 className="absolute -inset-2.5 rounded-(--radius-arch) border border-gold/70"
                 aria-hidden="true"
               />
-              {/* the window itself: paper and soft dusk light, clipped to the arch */}
+              {/* the window itself: the view out over hills and the castle, clipped to the
+                  arch, with a soft light behind her */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 overflow-hidden rounded-(--radius-arch) bg-linear-to-b from-[#8f7ebd] via-mist to-[#f8e6ea] shadow-[0_30px_60px_-20px_rgb(28_23_51/0.6)] ring-2 ring-gold"
+                className="absolute inset-0 overflow-hidden rounded-(--radius-arch) shadow-[0_30px_60px_-20px_rgb(28_23_51/0.6)] ring-2 ring-gold"
               >
-                <div className="absolute inset-x-[10%] top-[18%] h-[60%] rounded-full bg-[radial-gradient(closest-side,rgb(246_217_168/0.55),transparent)]" />
+                <WindowView className="absolute inset-0 size-full" />
+                <div className="absolute inset-x-[10%] top-[18%] h-[60%] rounded-full bg-[radial-gradient(closest-side,rgb(246_217_168/0.3),transparent)]" />
               </div>
               {/* Yuriku steps out of the window: the cut-out rises above the arch.
                   No blur placeholder: Next's blur SVG forces alpha to opaque, so a

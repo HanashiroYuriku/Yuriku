@@ -36,7 +36,7 @@ function roof(cx: number, y: number, w: number, h: number): [string, number] {
 type Tier = { body: number; bodyH: number; roofW: number; roofH: number };
 
 /** A castle keep (天守): stone base, then stacked tiers, each with a body and a roof. */
-function keep(cx: number, baseY: number, baseW: number, baseH: number, tiers: Tier[]) {
+export function keep(cx: number, baseY: number, baseW: number, baseH: number, tiers: Tier[]) {
   const shapes: string[] = [];
   const lamps: Array<{ x: number; y: number; w: number; h: number }> = [];
   const topW = baseW * 0.8;
@@ -67,7 +67,7 @@ function keep(cx: number, baseY: number, baseW: number, baseH: number, tiers: Ti
 }
 
 /** A low hall with one roof. */
-function hall(cx: number, baseY: number, w: number, h: number) {
+export function hall(cx: number, baseY: number, w: number, h: number) {
   const bodyTop = baseY - h;
   const [r] = roof(cx, bodyTop + 3, w * 1.3, h * 0.9);
   return `M${cx - w / 2},${baseY}V${bodyTop}H${cx + w / 2}V${baseY}Z${r}`;

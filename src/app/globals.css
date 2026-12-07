@@ -671,6 +671,47 @@ html[data-time="night"] .sky-dusk {
       #8f7cc4 100%
     );
 }
+/* The view through Yuriku's window (WindowView.tsx): dusk by day, deep blue at night. */
+.window-view {
+  --wv-sky-0: #7a68b8;
+  --wv-sky-1: #a995d8;
+  --wv-sky-2: #e2c4dd;
+  --wv-sky-3: #f6dfdf;
+  --wv-moon-glow: #fff1d6;
+  --wv-bird: #4b3d84;
+  --wv-hill-far: #b9a7dd;
+  --wv-hill-mid: #a896d4;
+  --wv-hill-near: #9483c8;
+  --wv-castle: #fbf6ee;
+  --wv-mist: #f8e6ea;
+  --wv-lattice: var(--color-dusk);
+}
+.window-view .wv-stars {
+  opacity: 0;
+}
+.window-view .wv-lamps {
+  fill: var(--wv-castle);
+}
+html[data-time="night"] .window-view {
+  --wv-sky-0: #18245a;
+  --wv-sky-1: #2c3f8c;
+  --wv-sky-2: #5266b2;
+  --wv-sky-3: #8796d2;
+  --wv-moon-glow: #dfe6ff;
+  --wv-bird: #101838;
+  --wv-hill-far: #3d4b92;
+  --wv-hill-mid: #2f3b7c;
+  --wv-hill-near: #252f68;
+  --wv-castle: #dfe3f5;
+  --wv-mist: #b9c3ea;
+  --wv-lattice: #0f1533;
+}
+html[data-time="night"] .window-view .wv-stars {
+  opacity: 0.85;
+}
+html[data-time="night"] .window-view .wv-lamps {
+  fill: var(--color-horizon-gold);
+}
 html[data-time="night"] .moon-glow {
   transform: scale(1.25);
 }
