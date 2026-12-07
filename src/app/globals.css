@@ -778,7 +778,7 @@ html[data-kisetsu="fuyu"] .window-view .wv-fuyu {
 }
 /* the near bough (春, 秋) sways a little from where it enters the window */
 .wv-bough {
-  transform-origin: 0 28px;
+  transform-origin: 0 152px;
   animation: wv-bough 7s ease-in-out infinite alternate;
 }
 @keyframes wv-bough {
@@ -843,6 +843,8 @@ html[data-time="night"] .window-view {
 .window-view .wv-sakura {
   --wv-crown: #f4bfd0;
   --wv-crown-light: #fde6ee;
+  --wv-blossom: #f4bfd0;
+  --wv-blossom-heart: #e0789a;
 }
 .window-view .wv-momiji {
   --wv-crown: #d8644f;
@@ -867,6 +869,9 @@ html[data-time="night"] .window-view {
 html[data-time="night"] .window-view .wv-sakura {
   --wv-crown: #a57fae;
   --wv-crown-light: #d3b0cf;
+  /* the near bough's blossom catches the moonlight, so it stays pink, paler, close by */
+  --wv-blossom: #e8bfd6;
+  --wv-blossom-heart: #b0648f;
 }
 html[data-time="night"] .window-view .wv-momiji {
   --wv-crown: #8e4462;

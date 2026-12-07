@@ -224,29 +224,82 @@ function Drift({
  * Clusters along the near bough, as [x, y, radius]: blossom in spring, leaves in autumn.
  */
 const BOUGH_CLUSTERS: Array<[number, number, number]> = [
-  [6, 30, 5],
-  [22, 38, 6],
-  [48, 15, 6.5],
-  [38, 24, 4.5],
-  [64, 50, 5.5],
-  [86, 60, 7],
-  [74, 64, 4.5],
-  [56, 80, 6],
-  [62, 70, 4],
+  [4, 146, 7.5],
+  [18, 178, 7],
+  [10, 162, 5.5],
+  [30, 128, 8],
+  [50, 90, 7.5],
+  [40, 106, 6],
+  [62, 112, 7.5],
+  [74, 152, 8],
+  [66, 136, 6],
+  [88, 98, 7],
+  [110, 62, 7.5],
+  [100, 78, 5.5],
+  [114, 92, 6.5],
 ];
 
 /**
- * A bough reaching in close past the window's top-left corner, across the window's moon, so
- * the little trees on the hills read as far away. It sways a little.
+ * A cherry blossom (桜) at (x, y), `r` from the heart to the petal tips: five petals, each
+ * with the little notch at its tip, turned by `turn` radians.
  */
-function Bough() {
+function blossom(x: number, y: number, r: number, turn: number) {
+  const at = (a: number, d: number) =>
+    `${(x + d * Math.cos(a)).toFixed(2)} ${(y + d * Math.sin(a)).toFixed(2)}`;
+  return Array.from({ length: 5 }, (_, i) => {
+    const a = turn + (i * 2 * Math.PI) / 5;
+    return (
+      `M${x} ${y}Q${at(a - 0.6, 0.78 * r)} ${at(a - 0.14, r)}L${at(a, 0.82 * r)}` +
+      `L${at(a + 0.14, r)}Q${at(a + 0.6, 0.78 * r)} ${x} ${y}Z`
+    );
+  }).join("");
+}
+
+/**
+ * A bough reaching in close from the window's left side, under and across the window's moon
+ * (mostly against the sky, where it shows), so the little trees on the hills read as far away. It sways a little. In spring it is in
+ * blossom, three flowers to a cluster; in autumn it carries round clusters of momiji.
+ */
+function Bough({ kind }: { kind: "sakura" | "momiji" }) {
   return (
     <g className="wv-bough">
       <g fill="none" strokeLinecap="round" style={{ stroke: "var(--wv-branch)" }}>
-        <path d="M-6 28 Q28 32 56 50 Q72 60 92 60" strokeWidth="3.4" />
-        <path d="M28 34 Q38 22 50 14" strokeWidth="2" />
-        <path d="M56 50 Q62 66 56 82" strokeWidth="1.8" />
+        <path d="M-8 152 Q30 132 62 112 Q88 96 114 92" strokeWidth="4.2" />
+        <path d="M30 130 Q34 108 50 90" strokeWidth="2.4" />
+        <path d="M62 112 Q60 134 74 152" strokeWidth="2.2" />
+        <path d="M88 98 Q94 76 110 62" strokeWidth="2" />
+        <path d="M10 146 Q6 162 18 178" strokeWidth="2" />
       </g>
+      {kind === "sakura" ? <BoughBlossom /> : <BoughLeaves />}
+    </g>
+  );
+}
+
+function BoughBlossom() {
+  const flowers = BOUGH_CLUSTERS.flatMap(([x, y, r]): Array<[number, number, number]> => [
+    [x, y, r * 1.05],
+    [x - r * 0.95, y + r * 0.65, r * 0.75],
+    [x + r * 1.0, y + r * 0.45, r * 0.7],
+  ]).map(([x, y, r], i): [number, number, number, number] => [x, y, r, i * 0.7]);
+  return (
+    <>
+      <g style={{ fill: "var(--wv-blossom)" }}>
+        {flowers.map(([x, y, r, turn]) => (
+          <path key={`${x}-${y}`} d={blossom(x, y, r, turn)} />
+        ))}
+      </g>
+      <g style={{ fill: "var(--wv-blossom-heart)" }}>
+        {flowers.map(([x, y, r]) => (
+          <circle key={`${x}-${y}`} cx={x} cy={y} r={r * 0.2} />
+        ))}
+      </g>
+    </>
+  );
+}
+
+function BoughLeaves() {
+  return (
+    <>
       <g style={{ fill: "var(--wv-crown)" }}>
         {BOUGH_CLUSTERS.map(([x, y, r]) => (
           <g key={`${x}-${y}`}>
@@ -261,7 +314,7 @@ function Bough() {
           <circle key={`${x}-${y}`} cx={x - r * 0.3} cy={y - r * 0.35} r={r * 0.3} />
         ))}
       </g>
-    </g>
+    </>
   );
 }
 
@@ -438,10 +491,10 @@ export function WindowView({ className }: { className?: string }) {
 
       {/* and close by, a bough of the same across the top-left corner of the window */}
       <g className="wv-kisetsu wv-haru wv-sakura">
-        <Bough />
+        <Bough kind="sakura" />
       </g>
       <g className="wv-kisetsu wv-aki wv-momiji">
-        <Bough />
+        <Bough kind="momiji" />
       </g>
 
       {/* the season in the air: snow in winter, cherry petals in spring, momiji in autumn,
