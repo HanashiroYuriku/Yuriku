@@ -72,7 +72,7 @@ function tuft(
  * stalk with nodes and tufts of leaves. Drawn long and cut to the screen from the middle, so
  * a phone sees the middle tuft and a wide screen sees the sprays near both ends.
  */
-function Bamboo({ className }: { className?: string }) {
+function TanzakuBranch({ className }: { className?: string }) {
   const leaves = [
     ...tuft(150, "left"),
     ...tuft(480, "small"),
@@ -139,7 +139,7 @@ export function Works({ section, opensInNewTab }: WorksProps) {
           tone="dusk"
         />
         <ul className="relative mx-auto mt-16 flex max-w-2xl flex-wrap items-start justify-center gap-x-4 gap-y-14 sm:gap-x-16">
-          <Bamboo className="pointer-events-none absolute -top-6 left-1/2 h-[70px] w-screen -translate-x-1/2" />
+          <TanzakuBranch className="pointer-events-none absolute -top-6 left-1/2 h-[70px] w-screen -translate-x-1/2" />
           {section.links.map((link, i) => (
             <Reveal as="li" key={link.href} delay={i * 120}>
               <div
