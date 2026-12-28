@@ -28,7 +28,7 @@ Node 20 or newer.
 
 | What                                                   | Where                                                                                                                                                  |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| All copy, links, profile, projects                     | `src/content/site.ts` (typed by `src/types/content.ts`)                                                                                                |
+| All copy, links, profile                               | `src/content/site.ts` (typed by `src/types/content.ts`)                                                                                                |
 | Illustrations                                          | `public/images/yuriku/`                                                                                                                                |
 | Design tokens (colours, fonts, radii, shadows, motion) | `src/app/globals.css` (`@theme` block)                                                                                                                 |
 | Page sections                                          | `src/components/sections/`                                                                                                                             |
@@ -44,30 +44,18 @@ sitemap, robots.txt and the structured data all use it. The structured data list
 in Works and the footer as the same person's profiles (`sameAs`). On Vercel, add that domain
 under Project → Settings → Domains.
 
-## Add a project
+## Add or change a project
 
-Add an entry at the top of `projects.items` in `src/content/site.ts` (newest first). The page
-groups the cards by status (Maintained, Finished, Ongoing, On hold; see `STATUS_ORDER` in
-`src/components/sections/Projects.tsx`) and keeps this order within each group. Only
-`title`, `summary` and `tags` are required; the rest appear when present:
+Not in this repository. The personal projects live in one file, `projects.json` in the
+[GitHub profile repository](https://github.com/HanashiroYuriku/HanashiroYuriku), shared by the
+profile README, dionisius.seleniasync.com and this site. The "Sync projects" workflow copies it
+to `src/content/projects.json` every three hours; to sync right away, run that workflow from the
+Actions tab, or `node scripts/sync-projects.mjs` locally. `src/content/projects.ts` turns the
+list into cards.
 
-```ts
-{
-  id: "ayaka",
-  title: "Ayaka",
-  subtitle: "Go backend template",
-  category: "Yuriku's Project",
-  summary: "One or two sentences: what it is and why it matters.",
-  role: "Backend",
-  date: "April 2026",
-  status: "Maintained",
-  tags: ["Go", "PostgreSQL"],
-  features: ["Hexagonal architecture", "JWT authentication"], // folded under "Highlights"
-  license: "MIT License",
-  links: [{ label: "Repository", href: `${GITHUB_URL}/ayaka` }],
-  // image: { src: someStaticImport, alt: "…" },   // optional cover
-},
-```
+The page groups the cards by status (Maintained, Finished, Ongoing, On hold; see `STATUS_ORDER`
+in `src/components/sections/Projects.tsx`), newest first within each group. A project without a
+`url` gets no repository link.
 
 Cards are numbered with formal kanji numerals (壱, 弐, 参 … 拾壱) automatically. The first
 `projects.shown` cards (9) are always visible; the rest fold away under "More projects".
