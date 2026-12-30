@@ -235,7 +235,8 @@ npm run build
 
 ## License
 
-No license file yet.
+© Hanashiro Yuriku. All rights reserved. The code is public to read; the character, artwork and texts
+may not be reused without permission.
 
 ## Credits & Acknowledgements
 
