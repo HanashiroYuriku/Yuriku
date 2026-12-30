@@ -4,27 +4,51 @@ The home of Hanashiro Yuriku, themed **花城の夕暮れ — "Flower Castle at 
 over a white castle, drifting jasmine, and Yuriku stepping out of an arched castle window. It
 is one page with anchor navigation: Hero, Name (名の由来), Profile, Projects, Works and Footer.
 
-Built with Next.js (App Router, TypeScript strict), Tailwind CSS v4, `next/font` and
-`next/image`. It deploys to Vercel with no extra configuration.
+> **Status:** live at [yuriku.seleniasync.com](https://yuriku.seleniasync.com). Every section is finished, and the project list updates itself.
+>
+> **Using an AI agent?** This project includes an [AGENTS.md](AGENTS.md). Many agents read it by themselves. If yours does not, ask it: "Read AGENTS.md, then help me with this project."
 
-**The theme, colours, type, paper pieces and motion rules are in
-[docs/DESIGN.md](docs/DESIGN.md).** Read it before changing anything visual. Every hidden
-detail (what answers when pressed, what changes by date) is listed in
+## Technical Specifications
+
+- **Language:** [TypeScript](https://www.typescriptlang.org/) (strict)
+- **Framework:** [Next.js 16](https://nextjs.org/) (App Router), [React 19](https://react.dev/)
+- **Styling:** [Tailwind CSS 4](https://tailwindcss.com/), with the design tokens in `globals.css`
+- **Fonts and images:** `next/font` with a self-hosted Japanese subset, `next/image` (AVIF and WebP)
+- **Code Quality:** ESLint, Prettier with Tailwind class sorting
+- **Deployment:** Vercel, with no extra configuration
+- **CI:** GitHub Actions copies the shared project list every three hours
+
+## Features
+
+1. **Real moon:** the hero moon, the day calendar and the browser tab icon follow tonight's actual phase.
+2. **Sky by the visitor's clock:** at night the sky deepens and the castle windows light up.
+3. **Seasons:** the view through the window, the petals and the greetings change with the Japanese year.
+4. **Yuriku talks:** she answers in a speech bubble when the moon, a seal, a lantern or she herself is pressed.
+5. **Furigana on hover:** project cards and wishes show how their kanji are read.
+6. **One project list:** the projects come from the file that the GitHub profile and the portfolio use too.
+7. **Accessible:** everything that can be pressed works with the keyboard and a screen reader, and motion stops under `prefers-reduced-motion`.
+8. **Handmade ornaments:** all SVG drawings are original.
+
+Every hidden detail (what answers when pressed, what changes by date) is listed in
 [docs/EASTER-EGGS.md](docs/EASTER-EGGS.md).
 
-## Run it
+## Project Structure
 
-```bash
-npm install
-npm run dev          # http://localhost:3000
-npm run lint         # ESLint (Next.js config)
-npm run build        # production build; run lint and build before every commit
-npm run format       # Prettier (with Tailwind class sorting)
+```text
+hanashiro-yuriku/
+├── .github/workflows/     # Sync projects
+├── docs/                  # Design guide and easter eggs
+├── public/images/yuriku/  # Illustrations
+├── scripts/               # Cut-out, OG portrait, Japanese font subset, project sync
+├── src/
+│   ├── app/               # Page, metadata, icon, OG image, sitemap, 404
+│   ├── assets/            # Fonts
+│   ├── components/        # sections/, ui/ and ornaments/
+│   ├── content/           # All copy and the project list
+│   ├── lib/               # Moon, seasons, speech, structured data
+│   └── types/             # Types of the content
+└── AGENTS.md              # Guide for AI agents
 ```
-
-Node 20 or newer.
-
-## Where things live
 
 | What                                                   | Where                                                                                                                                                  |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -44,7 +68,25 @@ sitemap, robots.txt and the structured data all use it. The structured data list
 in Works and the footer as the same person's profiles (`sameAs`). On Vercel, add that domain
 under Project → Settings → Domains.
 
-## Add or change a project
+**The theme, colours, type, paper pieces and motion rules are in
+[docs/DESIGN.md](docs/DESIGN.md).** Read it before changing anything visual.
+
+## Getting Started
+
+**Prerequisites:** Node.js 20.9 or newer.
+
+```bash
+git clone https://github.com/HanashiroYuriku/Yuriku.git
+cd Yuriku
+npm install
+npm run dev          # http://localhost:3000
+```
+
+No environment variables are needed.
+
+## Changing the Content
+
+### Add or change a project
 
 Not in this repository. The personal projects live in one file, `projects.json` in the
 [GitHub profile repository](https://github.com/HanashiroYuriku/HanashiroYuriku), shared by the
@@ -60,7 +102,7 @@ in `src/components/sections/Projects.tsx`), newest first within each group. A pr
 Cards are numbered with formal kanji numerals (壱, 弐, 参 … 拾壱) automatically. The first
 `projects.shown` cards (9) are always visible; the rest fold away under "More projects".
 
-## Add a new illustration
+### Add a new illustration
 
 1. Put the file in `public/images/yuriku/`, e.g. `public/images/yuriku/summer-yukata.webp`.
    WebP, PNG or JPEG all work. A white or light background blends best, because pictures
@@ -99,7 +141,7 @@ too, and is better still.
 If you change the hero cut-out, run `npm run og:portrait` to refresh the JPEG copy used by the
 Open Graph image. The OG renderer cannot read WebP.
 
-## Japanese font
+### Japanese font
 
 Kanji and kana use a self-hosted Noto Serif JP subset (`src/assets/fonts/`). It holds only
 the characters that appear in `src/`, which keeps it at about 36 KB per weight instead of the
@@ -107,7 +149,7 @@ the characters that appear in `src/`, which keeps it at about 36 KB per weight i
 to the content, run `npm run fonts:jp`** to regenerate the subset. Until then, new
 characters still render, in the visitor's system Mincho font.
 
-## The moon and the sky
+## The Moon and the Sky
 
 - **Real phase.** The hero moon shows tonight's actual phase, worked out in the visitor's
   browser (`src/lib/moon.ts`). On a full moon a small 「今宵は満月」 appears beneath it.
@@ -151,7 +193,18 @@ characters still render, in the visitor's system Mincho font.
   `?time=night` or `?time=dusk`, and/or `?date=07-07` (or `?date=2026-12-31`) to the URL to
   see other phases, skies and seasons.
 
-## Notes
+## Development
+
+| Command                                   | Purpose                                      |
+| ----------------------------------------- | -------------------------------------------- |
+| `npm run dev`                             | Development server                           |
+| `npm run build` → `npm start`             | Production build, then run it                |
+| `npm run lint`                            | ESLint                                       |
+| `npm run format` / `npm run format:check` | Prettier                                     |
+| `npm run fonts:jp`                        | Rebuild the Japanese font subset             |
+| `npm run cutout -- <picture>`             | Make a transparent copy of an illustration   |
+| `npm run og:portrait`                     | Refresh the portrait of the Open Graph image |
+| `node scripts/sync-projects.mjs`          | Copy the shared project list now             |
 
 - Motion (petals, window float, star twinkle, moon halo and cloud, scroll reveals) is CSS only and
   switches off under `prefers-reduced-motion`.
@@ -159,8 +212,39 @@ characters still render, in the visitor's system Mincho font.
   Garamond and Inter (SIL Open Font License), used only to draw the OG image at build time.
 - All ornaments are original SVG drawn for this site.
 
-## Credits
+### Pre-Push Checklist
+
+Before committing and pushing, run the verification suite locally:
+
+```bash
+# 1. Format the code
+npm run format
+
+# 2. Check the code
+npm run lint
+
+# 3. Make sure the production build works
+npm run build
+```
+
+## Known Limitations
+
+- There are no automated tests.
+- New kanji and kana show in the visitor's system font until `npm run fonts:jp` has run.
+- The moon, the sky and the seasons follow the visitor's clock, so a wrong clock shows a wrong sky.
+
+## License
+
+© Hanashiro Yuriku. All rights reserved. The code is public to read; the character, artwork and texts
+may not be reused without permission.
+
+## Credits & Acknowledgements
 
 - **Hanashiro Yuriku** — designer. The persona, the concept and the art direction of this
   site.
 - **Claude** (Anthropic) — companion. Helped turn the design into code, step by step.
+- **Yuriku & Agents** — personal AI team, powered by Claude. Tokiha (Application Maintainer)
+  checks this README against the shared format, and its entry in the shared project list.
+
+**Disclaimer:** _Hanashiro Yuriku is an original character. This is a personal project and is not
+affiliated with any game, anime or company._
