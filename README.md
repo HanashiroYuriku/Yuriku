@@ -242,3 +242,8 @@ No license file yet.
 - **Hanashiro Yuriku** — designer. The persona, the concept and the art direction of this
   site.
 - **Claude** (Anthropic) — companion. Helped turn the design into code, step by step.
+- **Yuriku & Agents** — personal AI team, powered by Claude. Tokiha (Application Maintainer)
+  checks this README against the shared format, and its entry in the shared project list.
+
+**Disclaimer:** _Hanashiro Yuriku is an original character. This is a personal project and is not
+affiliated with any game, anime or company._
